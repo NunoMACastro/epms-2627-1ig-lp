@@ -13,6 +13,7 @@ Nesta área passas os teus algoritmos para Python e pões o computador a execut�
 | 05 Ciclo for e listas simples | [guia](05-ciclo-for-e-listas-simples.md) | [laboratório](laboratorios/05-ciclo-for-e-listas-simples-laboratorio.md) | [ficha](exercicios/05-ciclo-for-e-listas-simples-exercicios.md) | não tem |
 | 06 Funções e procedimentos | [guia](06-funcoes-e-procedimentos.md) | [laboratório](laboratorios/06-funcoes-e-procedimentos-laboratorio.md) | [ficha](exercicios/06-funcoes-e-procedimentos-exercicios.md) | não tem |
 | 07 Validar e depurar | [guia](07-validar-e-depurar.md) | [laboratório](laboratorios/07-validar-e-depurar-laboratorio.md) | [ficha](exercicios/07-validar-e-depurar-exercicios.md) | não tem |
+| 08 Decompor e documentar | [guia](08-decompor-e-documentar.md) | [laboratório](laboratorios/08-decompor-e-documentar-laboratorio.md) | [ficha](exercicios/08-decompor-e-documentar-exercicios.md) | não tem |
 
 Os guias, com a matéria de cada tema, estão nesta pasta. Os laboratórios estão em [laboratorios](laboratorios/README.md), e as fichas de exercícios, em [exercicios](exercicios/README.md).
 

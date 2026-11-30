@@ -15,5 +15,6 @@ Uma ficha não é um laboratório. O [laboratório](../laboratorios/README.md) g
 | 05 Ciclo for e listas simples | [ficha](05-ciclo-for-e-listas-simples-exercicios.md) |
 | 06 Funções e procedimentos | [ficha](06-funcoes-e-procedimentos-exercicios.md) |
 | 07 Validar e depurar | [ficha](07-validar-e-depurar-exercicios.md) |
+| 08 Decompor e documentar | [ficha](08-decompor-e-documentar-exercicios.md) |
 
 ![Rodapé](../../imagens/rodape.png)
