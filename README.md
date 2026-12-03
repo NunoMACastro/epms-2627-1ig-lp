@@ -34,5 +34,6 @@ Podes ler tudo aqui no GitHub, sem instalar nada. Se encontrares um erro num mat
 ## Outras pastas
 
 - [Exemplos](exemplos/): algoritmos para ler e seguir à mão. O primeiro é o dos [intervalos e validação](exemplos/algoritmos/intervalos-e-validacao/README.md).
+- [Consulta rápida de Markdown](consulta/markdown-formatacao-basica.md): os sinais que mais vais usar para escrever ficheiros `.md`, com o que escreves e o que aparece.
 
 ![Rodapé](imagens/rodape.png)
