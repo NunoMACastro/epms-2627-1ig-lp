@@ -1,8 +1,8 @@
 ![Cabeçalho](../../imagens/cabecalho.png)
 
-# Ficha de exercícios: Funções e procedimentos no mini projeto do jogo do galo
+# Ficha de exercícios: Funções e procedimentos no projeto do jogo do galo
 
-Neste mini projeto, juntas num só programa o que treinaste na [ficha principal do tema](06-funcoes-e-procedimentos-exercicios.md). Primeiro planeias o programa, e só depois o escreves. Os dois exercícios são obrigatórios. O plano fica no ficheiro `galo_plano.md` e o programa no script `galo.py`, os dois na tua pasta `lp-python`. Para rever: o [guia do tema](../06-funcoes-e-procedimentos.md) e o [laboratório](../laboratorios/06-funcoes-e-procedimentos-laboratorio.md).
+Neste projeto, juntas num só programa o que treinaste na [ficha principal do tema](06-funcoes-e-procedimentos-exercicios.md). Primeiro planeias o programa, e só depois o escreves. Os dois exercícios são obrigatórios. O plano fica no ficheiro `galo_plano.md` e o programa no script `galo.py`, os dois na tua pasta `lp-python`. Para rever: o [guia do tema](../06-funcoes-e-procedimentos.md) e o [laboratório](../laboratorios/06-funcoes-e-procedimentos-laboratorio.md).
 
 ## O jogo
 
