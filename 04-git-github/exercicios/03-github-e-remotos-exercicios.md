@@ -98,7 +98,7 @@ Os portáteis da escola têm uma só conta do Windows para todos os alunos. Para
 
 **e)** O teu nome e apelido, nos commits do jogo do galo, no repositório privado.
 
-Rever: [Na escola, entras no GitHub e sais no fim](../03-github-e-remotos.md#na-escola-entras-no-github-e-sais-no-fim), [Sais do GitHub com gh auth logout](../03-github-e-remotos.md#sais-do-github-com-gh-auth-logout) e [Um repositório privado no GitHub](../03-github-e-remotos.md#um-repositório-privado-no-github).
+Rever: [A conta e o email privado](../03-github-e-remotos.md#a-conta-e-o-email-privado), [Sais do GitHub com gh auth logout](../03-github-e-remotos.md#sais-do-github-com-gh-auth-logout) e [Um repositório privado no GitHub](../03-github-e-remotos.md#um-repositório-privado-no-github).
 
 ## Exercício 6: Duas pastas sincronizadas
 

@@ -36,7 +36,7 @@ Documentos/
 
 - O VS Code e o Git, como nos temas 01 e 02.
 - A pasta `jogo-do-galo`, do [laboratório do tema 02](02-historico-e-documentacao-laboratorio.md), com o README e a tag `v0.1`. Se te falta a tag, cria-a como na fase 6 desse laboratório. Se te falta a pasta, faz primeiro os laboratórios dos temas 01 e 02.
-- A GitHub CLI, para as fases do GitHub: confirma com `gh --version`, na PowerShell; deve responder com a versão do `gh`.
+- A GitHub CLI, o programa do GitHub para o terminal: confirma com `gh --version`, no terminal do VS Code. Deve responder com a versão do `gh`.
 - Um email que consigas abrir na aula, o da escola ou um teu, para criar a conta do GitHub.
 - Internet, a partir da fase 10.
 
@@ -449,9 +449,11 @@ Entras na tua conta do GitHub a partir do terminal, com a GitHub CLI, e confirma
    gh auth login
    ```
 
-   O `gh` faz algumas perguntas, uma de cada vez. Responde por esta ordem, e confirma cada resposta com Enter: GitHub.com; HTTPS; sim, o Git passa a usar a tua conta do GitHub; e entrar pelo browser.
+   O `gh` faz três perguntas, em inglês, uma de cada vez. Em cada pergunta, a resposta certa já vem escolhida: carrega em Enter. As respostas são GitHub.com, HTTPS e entrar pelo browser. Se o `gh` perguntar se deve autenticar o Git, chama o professor, porque o portátil não foi preparado.
 
-3. O `gh` mostra um código de uso único. Na janela privada do browser, onde tens o GitHub aberto, vai a `github.com/login/device`, escreve o código e confirma. Também o podes fazer no telemóvel, com a tua conta do GitHub. Se o browser se abrir numa janela normal, fecha-a sem entrares na conta.
+3. O `gh` mostra um código de uso único e fica à espera de um Enter. Carrega em Enter. O browser abre-se numa janela normal: fecha-a sem entrares na conta. Depois, na janela privada, onde tens o GitHub aberto, vai a `github.com/login/device`, escreve o código e confirma. Também o podes fazer no telemóvel, com a tua conta do GitHub.
+
+   O que deves ver: depois de confirmares o código, o terminal fica pronto para outro comando.
 
 4. Confirma com que conta entraste:
 
@@ -461,19 +463,19 @@ Entras na tua conta do GitHub a partir do terminal, com a GitHub CLI, e confirma
 
    O que deves ver: o teu nome de utilizador do GitHub. Se aparecer a conta de um colega, sozinha ou ao lado da tua, chama o professor.
 
-5. Se a aula acabar antes da fase 15, sai do GitHub antes de deixares o portátil, com os passos 1 a 3 da fase 15. Na aula seguinte, abre o GitHub numa janela privada e começa outra vez por esta fase.
+5. Se a aula acabar antes da fase 15, sai do GitHub antes de deixares o portátil, com os passos 1 a 3 da fase 15. Na aula seguinte, abre o GitHub numa janela privada, entra na tua conta e começa outra vez por esta fase.
 
 ### Paragem 13
 
 O `gh` tem a tua sessão aberta, e o Git vai usá-la para enviar o jogo.
 
-Pensa antes de continuares: porque é que o código se escreve numa janela privada, ou no telemóvel? A resposta: uma janela privada esquece o início de sessão quando a fechas, e o telemóvel é só teu. O browser do portátil não fica com a tua conta aberta para o colega seguinte.
+Pensa antes de continuares: porque é que se corre o `gh auth status` logo a seguir ao `gh auth login`? A resposta: para confirmares que a sessão aberta é a tua. Se um colega se esqueceu de sair, a conta dele também aparece.
 
 ## Fase 14: O primeiro envio para o GitHub
 
-Na pasta do jogo, trocas o email pelo privado, ligas o repositório ao GitHub e envias o jogo e a tag. Rever: [O primeiro envio para o GitHub](../03-github-e-remotos.md#o-primeiro-envio-para-o-github).
+Na pasta do jogo, trocas o email pelo privado, ligas o repositório ao GitHub e envias o jogo e a tag. No fim, envias um commit pelo painel. Rever: [O primeiro envio para o GitHub](../03-github-e-remotos.md#o-primeiro-envio-para-o-github).
 
-1. No GitHub, em Settings, escolhe Emails, no menu da esquerda, e copia o teu email privado, o que acaba em `@users.noreply.github.com`. No terminal da `jogo-do-galo`, troca o email do autor por ele, e confirma:
+1. No GitHub, abre as definições da tua conta, com a tua imagem, no canto de cima, à direita, e Settings. No menu da esquerda, escolhe Emails e copia o teu email privado, o que acaba em `@users.noreply.github.com`. No terminal da `jogo-do-galo`, troca o email do autor por ele, e confirma:
 
    ```bash
    git config user.email "12345678+UTILIZADOR@users.noreply.github.com"
@@ -482,14 +484,14 @@ Na pasta do jogo, trocas o email pelo privado, ligas o repositório ao GitHub e 
 
    No primeiro comando, escreve o teu email privado no lugar do exemplo, com o teu número e o teu nome de utilizador. O que deves ver: o teu email privado.
 
-2. No GitHub, abre a página do repositório `jogo-do-galo`, que ainda mostra o Quick setup, e copia o endereço HTTPS. Junta o remoto, com esse endereço, e confirma:
+2. No browser, abre o endereço `github.com/UTILIZADOR/jogo-do-galo`, com o teu nome de utilizador. É a página do repositório, que ainda mostra o Quick setup: copia o endereço HTTPS. Junta o remoto, com o teu endereço no lugar do exemplo, e confirma:
 
    ```bash
    git remote add origin https://github.com/UTILIZADOR/jogo-do-galo.git
    git remote -v
    ```
 
-   O que deves ver: o `origin`, com o teu endereço, duas vezes. Se o endereço começar por `git@github.com:`, copiaste o de SSH: vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+   O que deves ver: o `origin`, com o teu endereço, duas vezes. Se o endereço começar por `git@github.com:`, ou aparecer `error: remote origin already exists.`, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
 3. Envia o jogo:
 
@@ -525,9 +527,9 @@ Na pasta do jogo, trocas o email pelo privado, ligas o repositório ao GitHub e 
 
 ### Paragem 14
 
-O teu jogo está no GitHub, privado, com o histórico inteiro e a tag `v0.1`, e o professor está convidado.
+O teu jogo está no GitHub, privado, com o histórico inteiro e a tag `v0.1`.
 
-Pensa antes de continuares: como soube o GitHub que o envio era teu? A resposta: o Git usou a sessão que abriste com o `gh auth login`, na fase 13. Sem ela, o GitHub não aceitava o envio para o teu repositório privado.
+Pensa antes de continuares: como soube o GitHub que o envio era teu? A resposta: o Git usou a sessão que abriste com o `gh auth login`, na fase 13. Sem ela, o GitHub não aceitava o envio.
 
 ## Fase 15: Sais do GitHub com gh auth logout
 
@@ -549,7 +551,7 @@ No fim do trabalho com o GitHub, sais da tua conta no terminal e confirmas que n
 
    O que deves ver: nenhuma conta do GitHub. Se ainda aparecer a tua, repete o passo 1. Se aparecer a de um colega, chama o professor.
 
-3. Fecha a janela privada do browser, com o GitHub e o email. O browser esquece também os inícios de sessão no site do GitHub e no email.
+3. Fecha todas as janelas privadas do browser, com o GitHub e o email. Só assim o browser esquece os inícios de sessão no site do GitHub e no email.
 
 ### Paragem 15
 
@@ -595,7 +597,7 @@ As duas notas mudaram a mesma linha do mesmo ficheiro. Desfaz a junção com `gi
 
 ### O gh não é reconhecido
 
-A PowerShell responde que não conhece o `gh`, e o `gh --version` também falha. A GitHub CLI não está instalada neste portátil. Chama o professor.
+O terminal responde que não conhece o `gh`, e o `gh --version` também falha. A GitHub CLI não está instalada neste portátil. Chama o professor.
 
 ### Entraste no GitHub numa janela normal do browser
 
@@ -611,7 +613,7 @@ Copiaste o endereço de SSH. Troca-o pelo de HTTPS, com `git remote set-url orig
 
 ### O Git pede Username for 'https://github.com'
 
-O Git não tem a tua sessão do `gh`. Ainda não entraste, já saíste, ou respondeste que não à pergunta sobre o Git usar a tua conta. Também pode abrir o browser para entrares no GitHub. Não escrevas nada nem entres, porque esse início de sessão ficava guardado no portátil. Para o comando com Ctrl+C, no terminal, ou fecha a janela do browser. Depois repete a fase 13 e, a seguir, o envio que falhou.
+O Git não tem a tua sessão do `gh`: ainda não entraste, ou já saíste. Também pode abrir o browser para entrares no GitHub. Não escrevas nada nem entres, porque esse início de sessão ficava guardado no portátil. Interrompe o comando com Ctrl+C, no terminal, ou fecha a janela do browser. Confirma com o `gh auth status`: se não mostrar a tua conta, repete a fase 13 e, a seguir, o envio que falhou. Se a tua conta lá estiver e o Git continuar a pedir o nome, chama o professor.
 
 ### Repository not found
 
@@ -624,7 +626,7 @@ O GitHub pode pedir, ao criar a conta ou mais tarde, um segundo passo para entra
 ## Desafios
 
 1. Na janela de casa, muda uma linha do `galo_plano.md` e envia o commit. Na escola, traz esse commit só com o painel Source Control, e confirma no terminal que o `git log --oneline -1` é o mesmo nas duas janelas. Pista: o botão de sincronizar, na barra do fundo, mostra os commits por receber.
-2. Abre o GitHub numa janela privada e entra no `gh`, como na fase 13. No GitHub, abre o `README.md` do teu jogo, carrega no lápis, Edit this file, e muda uma frase. Faz o commit no GitHub e traz esse commit para a `jogo-do-galo`. No fim, sai como na fase 15. Pista: um commit feito no GitHub é como um commit feito noutro computador.
+2. Abre o GitHub numa janela privada, com a tua conta, e entra no `gh`, como na fase 13. No GitHub, abre o `README.md` do teu jogo, carrega no lápis, Edit this file, e muda uma frase. Faz o commit no GitHub e traz esse commit para a `jogo-do-galo`. No fim, sai como na fase 15. Pista: um commit feito no GitHub é como um commit feito noutro computador.
 
 ## Antes de terminares
 
@@ -633,7 +635,7 @@ O GitHub pode pedir, ao criar a conta ou mais tarde, um segundo passo para entra
 - [ ] O professor está convidado como colaborador do repositório.
 - [ ] O teu perfil do GitHub mostra só o nome de utilizador.
 - [ ] O `git config user.email` da `jogo-do-galo` é o teu email privado do GitHub, e o remoto tem o endereço HTTPS.
-- [ ] Saíste do GitHub com o `gh auth logout`, o `gh auth status` não mostra nenhuma conta, e a janela privada do browser está fechada.
+- [ ] Saíste do GitHub com o `gh auth logout`, o `gh auth status` não mostra nenhuma conta, e as janelas privadas do browser estão fechadas.
 - [ ] A palavra-passe do GitHub não está escrita em lado nenhum.
 
 ![Rodapé](../../imagens/rodape.png)

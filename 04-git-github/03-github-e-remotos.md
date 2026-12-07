@@ -255,7 +255,7 @@ O GitHub é o remoto que vais usar a sério. Cada aluno tem a sua conta, que cri
 
 O GitHub pede um email, uma palavra-passe e um nome de utilizador, o nome que aparece em todos os endereços da tua conta, como `github.com/ana-exemplo`. É público, e por isso escolhe um que não te importes de ver num endereço, sem a data de nascimento, a escola nem a morada. A palavra-passe é só tua: não a dês a ninguém, nem a escrevas num ficheiro.
 
-Na escola, abre o GitHub numa janela privada do browser, com Ctrl+Shift+N no Chrome e no Edge. Quando a fechas, o browser esquece o início de sessão. Assim, o colega que usar o portátil a seguir não fica com a tua conta aberta.
+Na escola, abre o GitHub numa janela privada do browser, com Ctrl+Shift+N no Chrome e no Edge. Quando fechas todas as janelas privadas, o browser esquece o início de sessão. Assim, o colega que usar o portátil a seguir não fica com a tua conta aberta.
 
 Cada commit leva o nome e o email do autor, e quem tem acesso ao repositório vê-os. Para o teu email verdadeiro não ficar no histórico, o GitHub dá-te um **email privado**, que não recebe mensagens e só serve para os commits. Tem esta forma, com um número teu e o teu nome de utilizador:
 
@@ -315,14 +315,15 @@ No início da aula, no terminal do VS Code, entras na tua conta:
 gh auth login
 ```
 
-O `gh auth login` faz algumas perguntas, uma de cada vez. Escolhe estas respostas, por esta ordem, e confirma cada uma com Enter:
+O `gh auth login` faz três perguntas, em inglês, uma de cada vez. Em cada uma, a resposta certa já vem escolhida, e basta carregar em Enter. As respostas são estas:
 
 1. GitHub.com, o site onde tens a conta;
 2. HTTPS, a forma de o Git falar com o GitHub;
-3. sim, o Git passa a usar a tua conta do GitHub;
-4. entrar pelo browser.
+3. entrar pelo browser.
 
-No fim, o `gh` mostra um **código de uso único**, que só serve uma vez. Escreve-o em `github.com/login/device`, numa janela privada do browser, ou no telemóvel. Se o `gh` abrir o browser numa janela normal, fecha-a sem entrar na conta. Uma janela normal ficava com a tua conta aberta para o colega seguinte.
+Se o `gh` perguntar se deve autenticar o Git, o portátil não está preparado: chama o professor. Num computador teu, em casa, essa pergunta aparece, e aí o Enter responde que sim, que é o certo.
+
+No fim, o `gh` mostra um **código de uso único**, que só serve uma vez. Depois espera que carregues em Enter, para abrir o browser. O browser abre-se numa janela normal. Fecha-a sem entrar na conta, porque uma janela normal ficava com a tua conta aberta para o colega seguinte. Escreve o código em `github.com/login/device`, numa janela privada do browser, ou no telemóvel. Depois de o confirmares, o `gh` acaba sozinho.
 
 Daí em diante, o `git push`, o `git pull` e o painel do VS Code usam a tua conta. Para confirmares que a sessão é a tua, corre:
 
@@ -354,7 +355,7 @@ gh auth logout
 gh auth status
 ```
 
-O `gh auth logout` apaga do portátil o teu início de sessão. Se houver mais de uma conta no portátil, pergunta de qual sais: escolhe a tua. Depois, o `gh auth status` já não mostra a tua conta. Fecha também a janela privada do browser, para o browser esquecer o GitHub e o email.
+O `gh auth logout` apaga do portátil o teu início de sessão. Se houver mais de uma conta no portátil, pergunta de qual sais: escolhe a tua. Depois, o `gh auth status` já não mostra a tua conta. Fecha também todas as janelas privadas do browser, para o browser esquecer o GitHub e o email.
 
 Fechar o terminal ou o VS Code não chega. Quem se esquece de sair deixa a sessão aberta a quem usar o portátil a seguir. Essa pessoa pode enviar commits para os teus repositórios, também os privados, e mudá-los. Se desconfiares que ficou aberta uma sessão tua, abre `github.com/settings/applications` numa janela privada e retira o acesso à GitHub CLI.
 
@@ -518,9 +519,9 @@ Como se corrige: vê o endereço com `git remote -v`. Se estiver errado, troca-o
 
 O que se vê: o `git push` pede `Username for 'https://github.com':`, ou abre o browser para entrares no GitHub.
 
-Porque acontece: o Git não tem a tua sessão do `gh`. Ainda não entraste, já saíste, ou respondeste que não à pergunta do `gh auth login` sobre o Git usar a tua conta.
+Porque acontece: o Git não tem a tua sessão do `gh`. Ainda não entraste, ou já saíste.
 
-Como se corrige: não escrevas nada nem entres no browser, porque esse início de sessão ficava guardado no portátil. Carrega em Ctrl+C, ou fecha a janela do browser. Depois corre o `gh auth status` e, se não mostrar a tua conta, entra com o `gh auth login`, como no início da aula.
+Como se corrige: não escrevas nada nem entres no browser, porque esse início de sessão ficava guardado no portátil. Carrega em Ctrl+C, ou fecha a janela do browser. Depois corre o `gh auth status`. Se não mostrar a tua conta, entra com o `gh auth login`, como no início da aula. Se mostrar a tua conta e o Git pedir na mesma o nome de utilizador, chama o professor.
 
 ### Repository not found
 
