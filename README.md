@@ -24,6 +24,7 @@ No fim da área de algoritmos há também dois projetos guiados, que fazes com a
 | --- | --- |
 | [Algoritmos](01-algoritmos/README.md) | UC00245, Desenvolver algoritmos |
 | [Python](02-python/README.md) | UC00606, Desenvolver programas em linguagem estruturada |
+| [Git e GitHub](04-git-github/README.md) | UC00617, Utilizar serviços Git e GitHub |
 
 ## Como estudar
 
