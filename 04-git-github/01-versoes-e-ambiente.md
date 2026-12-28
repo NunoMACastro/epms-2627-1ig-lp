@@ -2,7 +2,7 @@
 
 # Versões e ambiente
 
-Neste guia aprendes a guardar versões dos teus programas com o Git, e vês por onde passa uma alteração até ficar guardada. No fim, fazes o mesmo com os botões do VS Code, com o armazém do jogo de construção como exemplo.
+Neste guia aprendes a guardar versões dos teus programas com o Git, e vês por onde passa uma alteração até ficar guardada. Vês também como se faz o mesmo com os botões do VS Code. O exemplo é uma Pokédex, um programa que mostra os Pokémon, as criaturas que apanhas num jogo.
 
 Usa o terminal do VS Code, os comandos e os caminhos das pastas. Rever: [O terminal trabalha numa pasta](../02-python/01-do-algoritmo-ao-programa.md#o-terminal-trabalha-numa-pasta). Para praticar: [laboratório](laboratorios/01-versoes-e-ambiente-laboratorio.md) e [ficha de exercícios](exercicios/01-versoes-e-ambiente-exercicios.md).
 
@@ -13,7 +13,7 @@ Usa o terminal do VS Code, os comandos e os caminhos das pastas. Rever: [O termi
 3. [Parte 3: As três zonas](#parte-3-as-três-zonas)
 4. [Parte 4: O primeiro commit](#parte-4-o-primeiro-commit)
 5. [Parte 5: O Git no VS Code](#parte-5-o-git-no-vs-code)
-6. [Exemplo guiado: o armazém no Git](#exemplo-guiado-o-armazém-no-git)
+6. [Exemplo guiado: a Pokédex no Git](#exemplo-guiado-a-pokédex-no-git)
 
 ## Parte 1: O controlo de versões
 
@@ -22,7 +22,7 @@ Usa o terminal do VS Code, os comandos e os caminhos das pastas. Rever: [O termi
 Esta é a pasta de um trabalho de grupo ao fim de uma semana:
 
 ```text
-trabalho/
+jogo-do-grupo/
 ├── jogo.py
 ├── jogo-final.py
 ├── jogo-final-a-serio.py
@@ -83,16 +83,16 @@ git init -b main
 A resposta é uma linha como esta, com o caminho da tua pasta:
 
 ```text
-Initialized empty Git repository in C:/Users/aluno/Documents/armazem/.git/
+Initialized empty Git repository in C:/Users/aluno/Documents/pokedex/.git/
 ```
 
-Quer dizer "criei um repositório vazio". Um **repositório** é uma pasta com memória. É a pasta de sempre, com uma pasta escondida lá dentro, chamada `.git`, onde o Git guarda todas as versões:
+Quer dizer "criei um repositório vazio": ainda não tem versões guardadas, e os teus ficheiros continuam na pasta. Um **repositório** é uma pasta com memória. É a pasta de sempre, com uma pasta escondida lá dentro, chamada `.git`, onde o Git guarda todas as versões:
 
 ```text
-armazem/
+pokedex/
 ├── .git/                 a memória do Git, escondida
-├── armazem.py
-└── armazem_plano.md
+├── pokedex.py
+└── pokedex_plano.md
 ```
 
 O `init` (de *initialize*, iniciar) cria a pasta `.git`. O `-b main` dá o nome `main` ao histórico desta pasta, o mesmo nome que o GitHub usa.
@@ -107,12 +107,12 @@ Para evitar os problemas mais comuns:
 
 ### A pasta de trabalho, a área de preparação e o histórico
 
-Imagina que corrigiste um erro no `armazem.py` e começaste a escrever o plano, que ainda não acabaste. Queres guardar a correção, mas não o plano a meio. Se o Git guardasse tudo o que mudou, guardava as duas coisas juntas.
+Imagina que corrigiste um erro no `pokedex.py` e começaste a escrever o plano, que ainda não acabaste. Queres guardar a correção, mas não o plano a meio. Se o Git guardasse tudo o que mudou, guardava as duas coisas juntas.
 
 Por isso, o Git funciona como uma fotografia de grupo: primeiro escolhes quem entra no enquadramento, e só depois carregas no botão. Cada alteração passa por três zonas:
 
 - A **pasta de trabalho** é a pasta que vês e editas no VS Code, onde mudas os ficheiros.
-- A **área de preparação** é a lista do que vai entrar no próximo commit. É o enquadramento da fotografia.
+- A **área de preparação** guarda uma cópia do que vai entrar no próximo commit, como estava quando a preparaste. É o enquadramento da fotografia.
 - O **histórico** é a sequência dos commits guardados, dentro da pasta `.git`.
 
 ```mermaid
@@ -123,7 +123,7 @@ flowchart LR
 
 O diagrama mostra o caminho de uma alteração. O comando `git add` copia-a da pasta de trabalho para a área de preparação. O comando `git commit` guarda no histórico o que está na área de preparação.
 
-No caso do início, pões só o `armazem.py` na área de preparação e guardas. O plano fica na pasta de trabalho, à espera de estar pronto.
+No caso do início, pões só o `pokedex.py` na área de preparação e fazes o commit. O plano fica na pasta de trabalho, à espera de estar pronto.
 
 Repara que há três coisas diferentes. Guardar o ficheiro, com Ctrl+S, muda-o só na pasta de trabalho. O `git add` prepara-o. Só o commit o guarda no histórico.
 
@@ -131,7 +131,7 @@ Repara que há três coisas diferentes. Guardar o ficheiro, com Ctrl+S, muda-o s
 
 Para saberes em que zona está cada ficheiro, pergunta ao Git com `git status`. É o comando que mais vais usar: antes de cada comando, para saberes de onde partes, e depois, para confirmares o que mudou.
 
-Logo a seguir ao `git init` na pasta do armazém, a resposta é esta:
+Logo a seguir ao `git init` na pasta da Pokédex, a resposta é esta:
 
 ```text
 On branch main
@@ -140,8 +140,8 @@ No commits yet
 
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
-	armazem.py
-	armazem_plano.md
+	pokedex.py
+	pokedex_plano.md
 
 nothing added to commit but untracked files present (use "git add" to track)
 ```
@@ -178,7 +178,7 @@ Escritos assim, os comandos guardam a identidade só nesta pasta. Os portáteis 
 
 A identidade que usas depende da pasta:
 
-- num **repositório de treino**, uma cópia de uma pasta só para experimentar, que podes estragar à vontade, usa uma identidade inventada, como a do exemplo;
+- num **repositório de treino**, usa uma identidade inventada, como a do exemplo. É uma cópia de uma pasta, só para experimentares, e podes estragá-la à vontade;
 - no repositório do teu projeto, usa o teu nome e apelido e o email `nome.apelido@example.com`. No lugar de `nome.apelido`, escreve o teu nome e apelido, sem acentos.
 
 O domínio `example.com` existe só para exemplos e não recebe emails. Assim, o teu email verdadeiro não fica no histórico, que mais tarde vai para o GitHub. No tema 03, trocas este email pelo que o GitHub te der.
@@ -209,18 +209,33 @@ O nome começa por um ponto e não tem extensão. Cria-o no VS Code, porque o Wi
 
 ### O comando git add escolhe o que entra no commit
 
-O comando `git add` põe um ficheiro na área de preparação. Escreves a seguir o nome do ficheiro. Na pasta do armazém, já com o `.gitignore`, preparas primeiro o `.gitignore` e depois o programa:
+O comando `git add` põe um ficheiro na área de preparação. Escreves a seguir o nome do ficheiro. Na pasta da Pokédex, já com o `.gitignore`, preparas primeiro o `.gitignore` e depois o programa:
 
 ```bash
 git add .gitignore
-git add armazem.py
+git add pokedex.py
 ```
 
-Prevê: depois destes dois comandos, em que grupo do `git status` aparece o `armazem_plano.md`?
+Prevê: depois destes dois comandos, em que grupo do `git status` aparece o `pokedex_plano.md`?
 
-O `.gitignore` e o `armazem.py` passam para `Changes to be committed`, com `new file` à frente. O `armazem_plano.md` fica em `Untracked files`, porque não estava em nenhum comando. Nada foi guardado ainda: escolheste quem entra na fotografia, mas ainda não carregaste no botão.
+```text
+On branch main
 
-O `git add` copia o ficheiro como está nesse momento. Se o mudares depois do `git add`, a mudança nova fica só na pasta de trabalho, e tens de o preparar outra vez. Se fizeres o commit sem isso, o commit leva a versão preparada, e a mudança nova continua em `Changes not staged for commit`.
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   .gitignore
+	new file:   pokedex.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	pokedex_plano.md
+```
+
+O `.gitignore` e o `pokedex.py` passaram para `Changes to be committed`, com `new file` à frente. O `pokedex_plano.md` ficou em `Untracked files`, porque não estava em nenhum comando. Nada foi guardado ainda: escolheste quem entra na fotografia, mas ainda não carregaste no botão.
+
+O `git add` copia o ficheiro como está nesse momento. Se o mudares depois do `git add`, a mudança nova fica só na pasta de trabalho, e tens de o preparar outra vez. Se fizeres o commit sem o segundo `git add`, ele leva a versão que preparaste, e a mudança nova continua em `Changes not staged for commit`.
 
 Nas aulas, preparas um ficheiro de cada vez, com um `git add` para cada um, e confirmas com o `git status`. Assim, nenhum ficheiro entra no histórico sem o teres visto.
 
@@ -239,7 +254,7 @@ O `git status` diz que ficheiros estão preparados, mas não diz o que têm. Ant
 git diff --cached
 ```
 
-Depois de preparares o `.gitignore` e o `armazem.py`, a resposta é esta:
+Depois de preparares o `.gitignore` e o `pokedex.py`, a resposta é esta:
 
 ```text
 diff --git a/.gitignore b/.gitignore
@@ -252,25 +267,25 @@ index 0000000..3d84104
 +.DS_Store
 +Thumbs.db
 +desktop.ini
-diff --git a/armazem.py b/armazem.py
+diff --git a/pokedex.py b/pokedex.py
 new file mode 100644
-index 0000000..ed28c54
+index 0000000..75d95f1
 --- /dev/null
-+++ b/armazem.py
++++ b/pokedex.py
 @@ -0,0 +1,8 @@
-+# armazem.py: o inventário do armazém de um jogo de construção.
++# pokedex.py: os Pokémon que apanhaste num jogo, e quantos são de cada um.
 +
-+materiais = ["troncos", "tábuas", "pedra"]
-+quantidades = [12, 30, 45]
++nomes = ["Pidgey", "Rattata", "Magikarp"]
++capturas = [12, 30, 45]
 +
-+# Escreve cada material com a quantidade que há no armazém.
-+for i in range(len(materiais)):
-+    print(materiais[i] + ":", quantidades[i])
++# Escreve cada Pokémon e quantos apanhaste.
++for i in range(len(nomes)):
++    print(nomes[i] + ":", capturas[i])
 ```
 
-Aqui, cada ficheiro começa por um cabeçalho de seis linhas. A primeira, `diff --git`, diz o nome do ficheiro, e a linha `+++` repete-o. As linhas `new file mode` e `index` são informação do Git, que não precisas de ler. A linha com `@@` diz onde está a mudança: aqui, as linhas 1 a 8 do ficheiro novo. Como os dois ficheiros são novos, todas as linhas têm `+` à frente: vão todas entrar. O `armazem_plano.md` não aparece, porque não está na área de preparação.
+Aqui, cada ficheiro começa por um cabeçalho de seis linhas. A primeira, `diff --git`, diz o nome do ficheiro. As linhas `---` e `+++` dizem o nome antes e depois da mudança, e num ficheiro novo a primeira diz `/dev/null`. São do cabeçalho, e não contam como linhas mudadas. As linhas `new file mode` e `index` são informação do Git, que não precisas de ler. A linha com `@@` diz onde está a mudança: aqui, as linhas 1 a 8 do ficheiro novo. Como os dois ficheiros são novos, todas as linhas têm `+` à frente: vão todas entrar. O `pokedex_plano.md` não aparece, porque não está na área de preparação.
 
-Depois do primeiro commit, quando mudas um ficheiro que o Git já segue, o `git diff --cached` mostra só o que mudou. Uma linha com `+` à frente foi acrescentada, e uma linha com `-` foi apagada. Uma linha alterada aparece duas vezes: a antiga, com `-`, e a nova, com `+`. As linhas sem sinal à frente não mudaram e estão lá para dar contexto.
+Depois do primeiro commit, quando mudas e preparas um ficheiro que o Git já segue, o `git diff --cached` mostra só o que mudou. Uma linha com `+` à frente foi acrescentada, e uma linha com `-` foi apagada. Uma linha alterada aparece duas vezes: a antiga, com `-`, e a nova, com `+`. As linhas sem sinal à frente não mudaram e estão lá para dar contexto. Aparecem só as que estão à volta da mudança, e não o ficheiro inteiro.
 
 Se o `git diff --cached` não mostrar nada, a área de preparação está vazia: faltou o `git add`.
 
@@ -281,32 +296,38 @@ Se a resposta não couber no terminal, a última linha fica `:` ou `(END)`, e o 
 Com a área de preparação confirmada, o commit guarda-a no histórico:
 
 ```bash
-git commit -m "Guarda a primeira versão do armazém"
+git commit -m "Guarda a primeira versão da Pokédex"
 ```
 
 O `-m` (de *message*, mensagem) dá a mensagem do commit, entre aspas. A resposta diz o que ficou guardado:
 
 ```text
-[main (root-commit) 75d35a4] Guarda a primeira versão do armazém
+[main (root-commit) 2946444] Guarda a primeira versão da Pokédex
  2 files changed, 12 insertions(+)
  create mode 100644 .gitignore
- create mode 100644 armazem.py
+ create mode 100644 pokedex.py
 ```
 
-O `main` é o histórico onde o commit entrou, e `root-commit` diz que é o primeiro. O `75d35a4` é o início do código que identifica o commit, e o teu vai ser outro. A segunda linha diz que mudaram 2 ficheiros, com 12 linhas acrescentadas. Cada `create mode` é um ficheiro que entrou no histórico pela primeira vez.
+O `main` é o histórico onde o commit entrou, e `root-commit` diz que é o primeiro. O `2946444` é o início do código que identifica o commit, e o teu vai ser outro. A segunda linha diz que mudaram 2 ficheiros, com 12 linhas acrescentadas. Cada `create mode` é um ficheiro que entrou no histórico pela primeira vez.
 
 A mensagem diz o que a alteração faz, para quem ler o histórico daqui a um mês, que podes ser tu. Uma boa mensagem:
 
 - começa por um verbo, como "Acrescenta", "Corrige", "Muda" ou "Tira";
-- diz o quê e onde: "Corrige a quantidade de pedra no armazém", e não "Correções";
+- diz o quê e onde: "Corrige as capturas do Magikarp", e não "Correções";
 - nunca é "update", "alterações", "teste" ou "asdf", que não dizem nada.
 
 Cada commit leva uma só alteração com sentido. Uma correção no programa e um plano novo são duas alterações, e por isso dois commits. O número de commits não mede o trabalho. Um commit por cada linha é tão difícil de ler como um só commit no fim do ano.
 
-Para veres a lista dos commits, usa o `git log` (o registo dos commits) com a opção `--oneline` (numa linha). Mostra-os do mais recente para o mais antigo:
+Para veres a lista dos commits, usa o `git log` (o registo dos commits) com a opção `--oneline` (numa linha):
+
+```bash
+git log --oneline
+```
+
+Mostra-os do mais recente para o mais antigo:
 
 ```text
-75d35a4 (HEAD -> main) Guarda a primeira versão do armazém
+2946444 (HEAD -> main) Guarda a primeira versão da Pokédex
 ```
 
 Cada linha tem o código do commit e a mensagem. O `(HEAD -> main)` marca o commit mais recente.
@@ -341,160 +362,109 @@ Atenção a estes casos:
 - Num ficheiro com `U`, o Discard Changes apaga o ficheiro da pasta, porque não há nenhum commit dele para onde voltar. Só o recuperas da Reciclagem.
 - Se carregares em Commit sem nada em Staged Changes, o VS Code pergunta se queres preparar todas as alterações e fazer o commit. Os botões são Yes, Always e Never. Fecha a pergunta e prepara os ficheiros um a um. Nunca carregues em Always, porque o VS Code passa a fazê-lo sempre, para todos os alunos que usam o portátil.
 
-## Exemplo guiado: o armazém no Git
+## Exemplo guiado: a Pokédex no Git
 
-Neste exemplo, o armazém do jogo de construção entra no Git, com três commits. A pasta `armazem` tem dois ficheiros: o programa, `armazem.py`, e o plano, `armazem_plano.md`. O programa escreve cada material e a quantidade que há:
+Neste exemplo, a Pokédex entra no Git, com três commits. A pasta `pokedex` tem dois ficheiros: o programa, `pokedex.py`, e o plano, `pokedex_plano.md`. O programa escreve cada Pokémon e quantos apanhaste:
 
 ```python
-# armazem.py: o inventário do armazém de um jogo de construção.
+# pokedex.py: os Pokémon que apanhaste num jogo, e quantos são de cada um.
 
-materiais = ["troncos", "tábuas", "pedra"]
-quantidades = [12, 30, 45]
+nomes = ["Pidgey", "Rattata", "Magikarp"]
+capturas = [12, 30, 45]
 
-# Escreve cada material com a quantidade que há no armazém.
-for i in range(len(materiais)):
-    print(materiais[i] + ":", quantidades[i])
+# Escreve cada Pokémon e quantos apanhaste.
+for i in range(len(nomes)):
+    print(nomes[i] + ":", capturas[i])
 ```
 
 O plano diz, em português, o que o programa faz e que dados usa:
 
 ```text
-# Plano do armazém
+# Plano da Pokédex
 
-O programa mostra cada material do armazém e a quantidade que há.
+O programa mostra cada Pokémon e quantos apanhaste.
 
-Os dados são duas listas, pela mesma ordem: os nomes dos materiais e as quantidades.
+Os dados são duas listas, pela mesma ordem: os nomes dos Pokémon e as capturas de cada um.
 ```
 
-### Passo 1: Criar o repositório
+### Passo 1: Do zero aos dois primeiros commits
 
-A pasta `armazem` está aberta no VS Code, e o terminal também. O `git --version` confirma que o Git está instalado. Depois:
+A pasta `pokedex` está aberta no VS Code, e o terminal também. A tabela junta os comandos das partes 2 a 4, pela ordem em que se usam, com uma identidade inventada:
 
-```bash
-git init -b main
-git status
-```
+| O que se faz | O que o Git responde | Onde ficam os ficheiros |
+| --- | --- | --- |
+| `git init -b main` | `Initialized empty Git repository in` e o caminho | Os dois só na pasta de trabalho, em `Untracked files` |
+| `git config user.name "Ana Exemplo"` e `git config user.email "ana.exemplo@example.com"` | Nada | Como estavam |
+| Cria-se o `.gitignore`, com as quatro linhas da parte 4 | Nada, porque não é um comando do Git | São agora três em `Untracked files` |
+| `git add .gitignore` e `git add pokedex.py` | Nada | O `.gitignore` e o programa na área de preparação, e o plano na pasta de trabalho |
+| `git diff --cached` | As 4 linhas do `.gitignore` e as 8 do programa, com `+` | Como estavam |
+| `git commit -m "Guarda a primeira versão da Pokédex"` | `root-commit`, 2 ficheiros e 12 linhas | O `.gitignore` e o programa no histórico |
+| `git add pokedex_plano.md` e `git diff --cached` | As 5 linhas do plano, com `+` | O plano na área de preparação |
+| `git commit -m "Acrescenta o plano da Pokédex"` | 1 ficheiro e 5 linhas | Os três no histórico |
 
-O `git init` responde `Initialized empty Git repository in` e o caminho da pasta. O `git status` dá a resposta da secção do `git status`: `No commits yet` e os dois ficheiros em `Untracked files`. A pasta de trabalho tem tudo, e a área de preparação e o histórico estão vazios.
+O plano fica num commit à parte, porque é outra alteração. Entre um comando e o outro, o `git status` confirma em que zona está cada ficheiro. No fim, responde `nothing to commit, working tree clean`: a pasta de trabalho é igual ao último commit.
 
-### Passo 2: A identidade e o .gitignore
+### Passo 2: Uma alteração, do status ao commit
 
-Neste exemplo, a identidade é inventada:
-
-```bash
-git config user.name "Ana Exemplo"
-git config user.email "ana.exemplo@example.com"
-git config user.name
-```
-
-O último comando responde `Ana Exemplo`, e a identidade está guardada nesta pasta.
-
-No painel Explorer do VS Code, cria-se um ficheiro novo, com New File, chamado `.gitignore`. Lá dentro ficam as quatro linhas da secção do `.gitignore`. O `git status` passa a mostrar também o `.gitignore` em `Untracked files`, porque é um ficheiro novo como os outros.
-
-### Passo 3: O primeiro commit, com o programa e o .gitignore
-
-O primeiro commit guarda o programa e o `.gitignore`. O plano fica para um commit à parte, porque é outra alteração. Os ficheiros preparam-se um de cada vez:
-
-```bash
-git add .gitignore
-git add armazem.py
-git status
-```
-
-```text
-On branch main
-
-No commits yet
-
-Changes to be committed:
-  (use "git rm --cached <file>..." to unstage)
-	new file:   .gitignore
-	new file:   armazem.py
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	armazem_plano.md
-```
-
-Os dois ficheiros estão na área de preparação, e o plano ficou de fora, como se queria. O `git diff --cached` mostra as 4 linhas do `.gitignore` e as 8 do `armazem.py`, todas com `+` à frente. São as 12 linhas que vão entrar. Segue-se o commit:
-
-```bash
-git commit -m "Guarda a primeira versão do armazém"
-```
-
-A resposta é a da secção do commit: `root-commit`, 2 ficheiros e 12 linhas.
-
-### Passo 4: O plano num commit à parte
-
-```bash
-git add armazem_plano.md
-git commit -m "Acrescenta o plano do armazém"
-git status
-```
-
-O commit responde `1 file changed, 5 insertions(+)`. O `git status` responde `nothing to commit, working tree clean`: a pasta de trabalho é igual ao último commit.
-
-### Passo 5: Uma alteração, do status ao commit
-
-Chegou ferro ao armazém. Em `armazem.py`, as duas listas passam a ter o ferro, com 20 unidades:
+Apanhaste 20 Zubat, que ainda não estavam na Pokédex. As duas listas do `pokedex.py` ganham um elemento cada uma:
 
 ```python
-materiais = ["troncos", "tábuas", "pedra", "ferro"]
-quantidades = [12, 30, 45, 20]
+nomes = ["Pidgey", "Rattata", "Magikarp", "Zubat"]
+capturas = [12, 30, 45, 20]
 ```
 
-Guardado o ficheiro, o programa corre e escreve uma linha a mais, `ferro: 20`. O `git status` mostra o `armazem.py` em `Changes not staged for commit`, com `modified` à frente. O ficheiro é seguido e mudou, mas ainda não foi preparado. O `git diff --cached`, nesta altura, não mostra nada, porque a área de preparação está vazia.
+Guardado o ficheiro, o programa corre e escreve uma linha a mais, `Zubat: 20`. O `git status` mostra o `pokedex.py` em `Changes not staged for commit`, com `modified` à frente. O ficheiro é seguido e mudou, mas ainda não foi preparado. O `git diff --cached`, nesta altura, não mostra nada, porque a área de preparação está vazia.
 
 Prepara-se o ficheiro e confirma-se o que vai entrar:
 
 ```bash
-git add armazem.py
+git add pokedex.py
 git diff --cached
 ```
 
 ```text
-diff --git a/armazem.py b/armazem.py
-index ed28c54..ecccd91 100644
---- a/armazem.py
-+++ b/armazem.py
+diff --git a/pokedex.py b/pokedex.py
+index 75d95f1..87bddb6 100644
+--- a/pokedex.py
++++ b/pokedex.py
 @@ -1,7 +1,7 @@
- # armazem.py: o inventário do armazém de um jogo de construção.
+ # pokedex.py: os Pokémon que apanhaste num jogo, e quantos são de cada um.
  
--materiais = ["troncos", "tábuas", "pedra"]
--quantidades = [12, 30, 45]
-+materiais = ["troncos", "tábuas", "pedra", "ferro"]
-+quantidades = [12, 30, 45, 20]
+-nomes = ["Pidgey", "Rattata", "Magikarp"]
+-capturas = [12, 30, 45]
++nomes = ["Pidgey", "Rattata", "Magikarp", "Zubat"]
++capturas = [12, 30, 45, 20]
  
- # Escreve cada material com a quantidade que há no armazém.
- for i in range(len(materiais)):
+ # Escreve cada Pokémon e quantos apanhaste.
+ for i in range(len(nomes)):
 ```
 
 As duas listas antigas aparecem com `-`, e as novas com `+`. As linhas sem sinal não mudaram. É só isso que vai entrar, e por isso guarda-se:
 
 ```bash
-git commit -m "Acrescenta o ferro ao inventário"
+git commit -m "Acrescenta o Zubat à Pokédex"
 ```
 
 A resposta diz `1 file changed, 2 insertions(+), 2 deletions(-)`. Uma linha alterada conta como uma linha apagada e uma acrescentada.
 
-A tabela mostra o caminho do `armazem.py` pelas três zonas, comando a comando:
+A tabela mostra o caminho do `pokedex.py` pelas três zonas, comando a comando:
 
-| Depois de | O `git status` mostra o `armazem.py` em | A alteração está |
+| Depois de | O `git status` mostra o `pokedex.py` em | A alteração está |
 | --- | --- | --- |
 | Editar e guardar o ficheiro | `Changes not staged for commit` | Só na pasta de trabalho |
-| `git add armazem.py` | `Changes to be committed` | Na área de preparação |
+| `git add pokedex.py` | `Changes to be committed` | Na área de preparação |
 | `git commit` | Não aparece: `nothing to commit, working tree clean` | No histórico |
 
-### Passo 6: Os três commits
+### Passo 3: Os três commits
 
 ```bash
 git log --oneline
 ```
 
 ```text
-0760247 (HEAD -> main) Acrescenta o ferro ao inventário
-5a6fa8f Acrescenta o plano do armazém
-75d35a4 Guarda a primeira versão do armazém
+9870e93 (HEAD -> main) Acrescenta o Zubat à Pokédex
+80582da Acrescenta o plano da Pokédex
+2946444 Guarda a primeira versão da Pokédex
 ```
 
 Três commits, do mais recente para o mais antigo, e cada mensagem diz o que mudou. Os códigos de um repositório teu vão ser outros.
@@ -541,11 +511,27 @@ Porque acontece: escreveste o `git commit` sem o `-m` e a mensagem, ou carregast
 
 Como se corrige: no terminal com as linhas `~`, carrega em Esc, escreve `:q!` e carrega em Enter. No separador `COMMIT_EDITMSG`, fecha-o sem escrever nada. Nos dois casos, o commit é cancelado. Repete-o com o `-m "mensagem"`, ou com a mensagem escrita na caixa Message.
 
+### fatal: pathspec did not match any files
+
+O que se vê: o `git add` responde `fatal: pathspec`, o nome do ficheiro e `did not match any files`.
+
+Porque acontece: o nome está mal escrito, ou o terminal está noutra pasta, e o ficheiro não está nela.
+
+Como se corrige: vê o fim da linha do terminal. Se a pasta for a certa, copia o nome tal como o `git status` o mostra. Se não for, abre a pasta certa no VS Code e um terminal novo.
+
+### warning: LF will be replaced by CRLF
+
+O que se vê: no Windows, o `git add` responde com um aviso que diz `LF will be replaced by CRLF`.
+
+Porque acontece: o Windows marca o fim de cada linha de uma maneira, e os outros sistemas de outra. O Git avisa que vai mudar essa marca.
+
+Como se corrige: não é um erro, e o ficheiro ficou preparado. Continua.
+
 ### Author identity unknown
 
 O que se vê: o commit falha, com `Author identity unknown` e `Please tell me who you are`.
 
-Porque acontece: a identidade não está configurada nesta pasta.
+Porque acontece: a identidade não está configurada nesta pasta. Num Mac, o commit pode não falhar: o Git usa o nome da conta do computador e avisa com `configured automatically`.
 
 Como se corrige: a mensagem do Git sugere os comandos com `--global`. Não os copies, porque num portátil partilhado a identidade ficava para o colega seguinte. Escreve-os sem `--global`, como diz a linha `Omit --global to set the identity only in this repository`, e repete o commit.
 
@@ -573,7 +559,7 @@ Como se corrige: não faças nenhum commit e chama o professor, que tira o repos
 - GitHub: o site onde se guardam cópias de pastas com Git, para as partilhar e trabalhar em equipa.
 - Repositório: uma pasta com uma pasta `.git` lá dentro, onde o Git guarda todas as versões.
 - Pasta de trabalho: a pasta que vês e editas, onde mudas os ficheiros.
-- Área de preparação: a lista do que vai entrar no próximo commit.
+- Área de preparação: a zona com uma cópia do que vai entrar no próximo commit, como estava quando fizeste o `git add`.
 - Histórico: a sequência dos commits guardados, dentro da pasta `.git`.
 - Ficheiro seguido: um ficheiro que já foi preparado com `git add`, e que o Git compara sempre com o último commit.
 - Repositório de treino: uma cópia de uma pasta, só para experimentar, que se pode estragar à vontade.

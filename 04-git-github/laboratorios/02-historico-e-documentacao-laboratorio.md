@@ -72,7 +72,7 @@ Vês as linhas que um commit acrescentou, a partir do código dele. Rever: [O gi
 
 1. No `git log --oneline`, encontra o commit "Acrescenta o plano do jogo do galo". Seleciona o código dele com o rato, no terminal, e copia-o, com Ctrl+C, ou Cmd+C no Mac. No Windows, se o Ctrl+C não copiar, carrega com o botão direito no texto selecionado.
 
-2. Escreve `git show`, um espaço, e cola o código. No exemplo:
+2. Escreve `git show`, um espaço, e cola o código, com Ctrl+V, ou Cmd+V no Mac. No exemplo:
 
    ```bash
    git show 693121f
@@ -139,7 +139,7 @@ O teu jogo tem um README, guardado num commit.
 
 Mudas dois ficheiros, preparas só um, e vês o que cada forma do `git diff` mostra. Rever: [O git diff e o git diff --cached comparam zonas diferentes](../02-historico-e-documentacao.md#o-git-diff-e-o-git-diff---cached-comparam-zonas-diferentes).
 
-1. No `README.md`, antes de "Como correr", acrescenta uma secção nova, com uma frase tua que diga como se escolhe uma casa no teu jogo. No exemplo:
+1. No `README.md`, antes de "Como correr", acrescenta uma secção nova, com uma frase tua que diga como se escolhe uma casa no teu jogo. Se ainda não o programaste, escreve como vai ser. No exemplo:
 
    ```text
    ## Como se joga
@@ -192,7 +192,7 @@ Na cópia de treino, fazes um commit com um erro na mensagem e corriges o últim
    O que deves ver, no exemplo:
 
    ```text
-   1ae6c4c Acrescenta as notas de treino e a ligação no plnao
+   1ae6c4c (HEAD -> main) Acrescenta as notas de treino e a ligação no plnao
    c05dc17 Acrescenta uma nota feita no painel
    ```
 
@@ -223,7 +223,7 @@ Na cópia de treino, fazes um commit com um erro na mensagem e corriges o últim
 
 ### Paragem 5
 
-O último commit da cópia de treino tem a mensagem certa e os dois ficheiros da mesma alteração. A cópia de treino tem cinco commits: os dois `--amend` não acrescentaram nenhum.
+O último commit da cópia de treino tem a mensagem certa e os dois ficheiros da mesma alteração. O histórico dela ganhou um só commit nesta fase: os dois `--amend` não acrescentaram nenhum.
 
 ## Fase 6: Uma tag dá nome a uma versão
 
@@ -234,7 +234,7 @@ De volta à pasta do jogo, marcas a versão de hoje com uma tag anotada. Rever: 
 2. O jogo ainda não está acabado, e por isso a versão é `v0.1`. Cria a tag:
 
    ```bash
-   git tag -a v0.1 -m "Primeira versão com o plano e o README"
+   git tag -a v0.1 -m "Versão a meio, com o plano e o README"
    git tag
    ```
 
@@ -269,7 +269,7 @@ O Git está a mostrar a resposta aos bocados, porque não cabia no terminal. Lê
 
 ### fatal: ambiguous argument
 
-O `git show` não encontrou o código que escreveste. Copiaste-o mal, ou estás noutra pasta. Corre o `git log --oneline` nesta pasta e copia o código outra vez, com o rato.
+O `git show` não encontrou o código que escreveste. Copiaste-o mal, ou estás noutra pasta. Corre o `git log --oneline` nesta pasta e copia o código outra vez, com o rato. Com um código de 40 caracteres, a resposta é `fatal: bad object`, e corrige-se da mesma maneira.
 
 ### O Ctrl+C não copia o código no terminal
 
@@ -285,15 +285,15 @@ O ficheiro já está na área de preparação, ou é novo e o Git ainda não o s
 
 ### O git commit --amend abre um editor
 
-Escreveste o `--amend` sem o `-m`. No terminal com as linhas `~`, carrega em Esc, escreve `:q!` e carrega em Enter. No separador `COMMIT_EDITMSG`, fecha-o sem mudar nada. O último commit não muda de mensagem. Repete o `--amend` com o `-m`.
+Escreveste o `--amend` sem o `-m`. No terminal com as linhas `~`, carrega em Esc, escreve `:q!` e carrega em Enter. No separador `COMMIT_EDITMSG`, fecha-o sem mudar nada. A mensagem fica igual, mas o commit é refeito com o que estiver preparado. Repete o `--amend` com o `-m`.
 
 ### Fizeste o --amend na pasta do jogo
 
-O último commit do jogo foi substituído. Enquanto o jogo não foi para o GitHub, não estraga nada: confirma com o `git log --oneline` que a mensagem está como querias. Daqui em diante, faz o `--amend` só na `treino-git`.
+O último commit do jogo foi substituído. Enquanto o jogo não foi para o GitHub, não estraga nada: confirma com o `git log --oneline` que a mensagem está como querias. Daqui em diante, não faças o `--amend` na pasta do jogo.
 
 ### fatal: tag 'v0.1' already exists
 
-Já criaste esta tag. Vê-a com o `git log --oneline`. Se a versão é outra, dá-lhe outro nome, como `v0.2`.
+Já criaste esta tag. Vê-a com o `git log --oneline`. Se a versão é outra, dá-lhe outro nome, como `v0.2`. Se te enganaste na mensagem ou no commit, apaga-a com `git tag -d v0.1` e cria-a outra vez, antes de o jogo ir para o GitHub.
 
 ### A última linha aparece com - e com +
 
@@ -302,12 +302,12 @@ No `git diff` do plano, a antiga última linha aparece com `-` e outra vez com `
 ## Desafios
 
 1. No README do jogo, acrescenta uma secção "O que faz", com uma lista numerada dos passos de um jogo, do início ao fim. Guarda-a num commit e cria a tag `v0.2`. Pista: uma lista numerada escreve-se com `1.`, `2.` e `3.` no início das linhas, como na consulta rápida de Markdown.
-2. No jogo, descobre o que mudou entre a tag `v0.1` e o commit mais recente, num só comando. Pista: o `git diff` aceita dois nomes de versões, separados por um espaço, e uma tag é um nome de versão.
+2. Depois do desafio 1, descobre o que mudou no jogo entre a `v0.1` e a `v0.2`, num só comando. Pista: o `git diff` aceita dois nomes de versões, separados por um espaço, e uma tag é um nome de versão.
 
 ## Antes de terminares
 
 - [ ] A pasta `jogo-do-galo` tem o `README.md`, com o título, a frase do que é, "Como se joga", "Como correr" e a tabela dos ficheiros.
-- [ ] O histórico do jogo tem os commits do README e do plano, em separado, e a tag `v0.1` no último.
+- [ ] O histórico do jogo tem os commits do README e do plano, em separado, e a tag `v0.1` no commit do plano.
 - [ ] O último commit da `treino-git` tem a mensagem certa, o plano e o `notas.md`, corrigido com o `--amend`.
 - [ ] Nenhum `--amend` foi feito na pasta do jogo.
 - [ ] O `git status` das duas pastas diz `nothing to commit, working tree clean`.

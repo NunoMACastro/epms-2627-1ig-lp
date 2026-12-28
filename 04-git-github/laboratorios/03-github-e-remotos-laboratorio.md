@@ -4,15 +4,15 @@
 
 ## O que vais construir
 
-Pões o teu jogo do galo num repositório privado do GitHub, com o histórico inteiro e a tag `v0.1`. Antes, treinas numa cópia do jogo, com uma pasta que faz de GitHub, como se trabalhasses na escola e em casa. No fim, a pasta Documentos fica assim:
+Pões o teu jogo do galo num repositório privado do GitHub, com a tag `v0.1`. Nas fases 1 a 9, treinas numa cópia, sem Internet, e podes parar aí. Nas 10 a 15, o jogo vai para o GitHub. No fim, a pasta Documentos fica assim:
 
 ```text
 Documentos/
-├── github-de-treino.git/   a pasta que faz de GitHub no treino
+├── github-de-treino.git/   faz de GitHub no treino
 ├── jogo-do-galo/           o teu jogo, agora também no GitHub
 ├── lp-python/
-├── treino-casa/            o clone, que faz de computador de casa
-├── treino-escola/          a cópia do jogo, que faz de computador da escola
+├── treino-casa/            faz de computador de casa
+├── treino-escola/          faz de computador da escola
 └── treino-git/             a cópia de treino dos temas 01 e 02
 ```
 
@@ -48,7 +48,7 @@ Documentos/
 
 3. Faz a cópia de treino. Na pasta Documentos, copia a pasta `jogo-do-galo` inteira e muda o nome da cópia para `treino-escola`. A cópia leva a pasta `.git` escondida, e por isso é um repositório com o histórico inteiro do jogo e a tag.
 
-4. Abre a `treino-escola` no VS Code, e um terminal novo. O que deves ver: a linha do terminal acaba em `treino-escola`.
+4. Na mesma janela do VS Code, abre a `treino-escola`, e um terminal novo. O que deves ver: a linha do terminal acaba em `treino-escola`.
 
 5. A cópia trouxe a tua identidade, e no treino usas uma inventada. Guarda-a só nesta pasta e confirma:
 
@@ -134,7 +134,7 @@ Envias o histórico inteiro da cópia para o remoto de treino e vês o que muda 
    1c3e133 Guarda a primeira versão do jogo do galo
    ```
 
-   O `main` e o `origin/main` estão no commit mais recente. Os teus códigos, e talvez as tuas mensagens, são outros.
+   O `main` e o `origin/main` estão no commit mais recente. Os teus códigos, e talvez as tuas mensagens, são outros. Se fizeste commits depois da `v0.1`, a tag aparece mais abaixo, no commit dela.
 
    O remoto já tem o commit mais recente, e um `--amend` deixava lá o antigo, com o novo só no teu computador. Por isso, um engano nesse commit corrige-se com outro commit.
 
@@ -271,7 +271,7 @@ A escola e a casa têm o mesmo histórico e os mesmos ficheiros.
 
 Esqueces de propósito o `git push` no fim de um trabalho, para veres um envio recusado, e resolve-lo. Rever: [Antes de começar, pull; no fim, push](../03-github-e-remotos.md#antes-de-começar-pull-no-fim-push).
 
-1. Na janela da escola, no fim do `galo_plano.md`, numa linha nova, escreve `Nota da escola: o tabuleiro tem nove casas.` e guarda. Faz o commit, e não envies:
+1. Na janela da escola, no fim do `galo_plano.md`, numa linha nova, escreve `Nota da escola: o tabuleiro tem três linhas e três colunas.` e guarda. Faz o commit, e não envies:
 
    ```bash
    git add galo_plano.md
@@ -307,7 +307,7 @@ Esqueces de propósito o `git push` no fim de um trabalho, para veres um envio r
    git status
    ```
 
-   O que deves ver: o `git status` diz `Your branch and 'origin/main' have diverged,` e, na linha seguinte, `and have 1 and 1 different commits each, respectively.`. A escola tem um commit que o remoto não tem, e o remoto tem um que a escola não tem. Com um `git push` no passo 1, o `git pull` de casa já trazia a nota da escola, e as duas histórias não se separavam.
+   O que deves ver: o `git status` diz `Your branch and 'origin/main' have diverged,` e, na linha seguinte, `and have 1 and 1 different commits each, respectively.`. A escola tem um commit que o remoto não tem, e o remoto tem um que a escola não tem. Se tivesses feito o `git push` no passo 1, o `git pull` de casa trazia a nota da escola, e as duas histórias não se separavam.
 
 6. Junta as duas histórias:
 
@@ -367,13 +367,13 @@ Fazes um commit no painel do VS Code, na janela da escola, e sincronizas com o r
 
 ### Paragem 9
 
-As três cópias de treino têm o mesmo histórico, com o commit do painel.
+A `treino-escola`, a `treino-casa` e a `github-de-treino.git` têm o mesmo histórico, com o commit do painel. O treino acaba aqui, e é um bom sítio para parares: a fase 10 começa um trabalho novo, com a tua conta do GitHub.
 
 ## Fase 10: A conta e o email privado
 
 Crias a tua conta do GitHub e vais buscar o email privado que vais usar nos commits do jogo. A partir daqui, precisas de Internet. Rever: [A conta e o email privado](../03-github-e-remotos.md#a-conta-e-o-email-privado).
 
-1. Fecha a janela do VS Code da `treino-casa`. Abre uma janela privada do browser, com Ctrl+Shift+N, no Chrome e no Edge, ou Cmd+Shift+N no Mac. É nesta janela que usas o GitHub até ao fim do laboratório. Quando fechas todas as janelas privadas, o browser esquece o início de sessão, e o colega seguinte não fica com a tua conta aberta. Abre `github.com` e carrega em Sign up.
+1. Se ainda tens abertas as janelas do treino, fecha a da `treino-casa`. Abre uma janela privada do browser, com Ctrl+Shift+N, no Chrome e no Edge, ou Cmd+Shift+N no Mac. É nesta janela que usas o GitHub até ao fim do laboratório. Quando fechas todas as janelas privadas, o browser esquece o início de sessão, e o colega seguinte não fica com a tua conta aberta. Abre `github.com` e carrega em Sign up.
 
 2. Preenche o email, uma palavra-passe e o nome de utilizador. O GitHub diz, por baixo de cada campo, se o valor serve. Escolhe um nome de utilizador sem a data de nascimento, a escola nem a morada, e uma palavra-passe que não uses em mais nenhum sítio. Escolhe o país e deixa desligada a caixa de receber novidades por email. Se o browser se oferecer para guardar a palavra-passe, carrega em Nunca, ou Never: senão, ficava no portátil para o colega seguinte. Continua até ao fim do registo. O GitHub pede que resolvas um pequeno puzzle e que escrevas o código que mandou para o teu email. Abre o email noutro separador da mesma janela privada.
 
@@ -413,7 +413,7 @@ Crias no GitHub o repositório privado do teu jogo, vazio, e convidas o professo
 
 ### Paragem 12
 
-O repositório do teu jogo existe no GitHub, privado e vazio, e o professor está convidado.
+O repositório do teu jogo existe no GitHub, privado e vazio, e o professor está convidado. Se parares antes da fase 13, fecha todas as janelas privadas. Quando voltares, abre outra e entra na tua conta.
 
 ## Fase 13: Entras no GitHub com gh auth login
 
@@ -427,7 +427,7 @@ Entras na tua conta do GitHub a partir do terminal, com a GitHub CLI, e confirma
    gh auth login
    ```
 
-   O `gh` faz três perguntas, em inglês, uma de cada vez. Em cada pergunta, a resposta certa já vem escolhida: carrega em Enter. As respostas são GitHub.com, HTTPS e entrar pelo browser. Se o `gh` perguntar se deve autenticar o Git, chama o professor, porque o portátil não foi preparado.
+   O `gh` faz três perguntas, em inglês, uma de cada vez. Em cada pergunta, a resposta certa já vem escolhida: carrega em Enter. As respostas são `GitHub.com`, `HTTPS` e `Login with a web browser`. Se aparecer também `Authenticate Git with your GitHub credentials?`, chama o professor, porque o portátil não foi preparado.
 
 3. O `gh` mostra um código de uso único e fica à espera de um Enter. Carrega em Enter. O browser abre-se numa janela normal: fecha-a sem entrares na conta. Depois, na janela privada, onde tens o GitHub aberto, vai a `github.com/login/device`, escreve o código e confirma. Também o podes fazer no telemóvel, com a tua conta do GitHub.
 
@@ -527,11 +527,15 @@ No fim do trabalho com o GitHub, sais da tua conta no terminal e confirmas que n
 
 3. Fecha todas as janelas privadas do browser, com o GitHub e o email. Só assim o browser esquece os inícios de sessão no site do GitHub e no email.
 
-   Numa aula em que mudes o jogo, começa pelo `gh auth login`, o `gh auth status` e o `git pull`. Guarda cada alteração com o `git status`, o `git add`, o `git diff --cached` e o commit. Acaba com o `git push`, o `gh auth logout` e o `gh auth status`.
-
 ### Paragem 15
 
 O teu jogo está no GitHub, e o portátil não ficou com nenhuma sessão tua aberta, nem no `gh` nem no browser.
+
+Em cada aula em que mudes o jogo, a ordem é esta:
+
+1. No início, `gh auth login`, `gh auth status` e `git pull`.
+2. Em cada alteração, `git status`, `git add`, `git diff --cached` e o commit.
+3. No fim, `git push`, `gh auth logout` e `gh auth status`.
 
 ## Se alguma coisa falhar
 
@@ -548,11 +552,11 @@ Esqueceste o `../` no `git init --bare`, e a pasta ficou dentro da cópia de tre
 
 ### error: remote origin already exists.
 
-O repositório já tem um remoto `origin`. Vê o endereço com `git remote -v`. Para trocar um endereço errado, usa `git remote set-url origin` e o endereço certo.
+O repositório já tem um remoto `origin`. Vê o endereço com `git remote -v`. Se estiver certo, continua. Para trocar um endereço errado, usa `git remote set-url origin` e o endereço certo.
 
 ### error: src refspec v0.1 does not match any
 
-A tag `v0.1` não existe nesta pasta. Confirma com o `git tag`. Se a lista estiver vazia, a tag ficou por fazer no laboratório do tema 02. Cria-a nesta pasta, com `git tag -a v0.1 -m "Primeira versão com o plano e o README"`, e repete o envio. Cria-a também na `jogo-do-galo`, da mesma maneira, porque é de lá que a envias para o GitHub.
+A tag `v0.1` não existe nesta pasta. Confirma com o `git tag`. Se a lista estiver vazia, a tag ficou por fazer no laboratório do tema 02. Cria-a nesta pasta, com `git tag -a v0.1 -m "Versão a meio, com o plano e o README"`, e repete o envio. Cria-a também na `jogo-do-galo`, da mesma maneira, porque é de lá que a envias para o GitHub.
 
 ### A última linha aparece com - e com +
 
@@ -600,7 +604,7 @@ O GitHub pode pedir, ao criar a conta ou mais tarde, um segundo passo para entra
 
 ## Desafios
 
-1. Na janela de casa, muda uma linha do `galo_plano.md` e envia o commit. Na escola, traz esse commit só com o painel Source Control, e confirma no terminal que o `git log --oneline -1` é o mesmo nas duas janelas. Pista: o botão de sincronizar, na barra do fundo, mostra os commits por receber.
+1. Abre outra vez a `treino-casa` e a `treino-escola`, cada uma na sua janela. Em casa, muda uma linha do `galo_plano.md` e envia o commit. Na escola, traz esse commit só com o painel Source Control, e confirma no terminal que o `git log --oneline -1` é o mesmo nas duas janelas. Pista: o botão de sincronizar, na barra do fundo, começa por um `git pull`, mesmo sem nenhum número ao lado.
 2. Abre o GitHub numa janela privada, com a tua conta, e entra no `gh`, como na fase 13. No GitHub, abre o `README.md` do teu jogo, carrega no lápis, Edit this file, e muda uma frase. Faz o commit no GitHub e traz esse commit para a `jogo-do-galo`. No fim, sai como na fase 15. Pista: um commit feito no GitHub é como um commit feito noutro computador.
 
 ## Antes de terminares

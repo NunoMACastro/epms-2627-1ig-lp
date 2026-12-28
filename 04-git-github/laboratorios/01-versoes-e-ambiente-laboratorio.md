@@ -179,7 +179,7 @@ Pões dois ficheiros na área de preparação, um de cada vez, e vês o `git sta
    	galo_plano.md
    ```
 
-   O `.gitignore` passou para a área de preparação, e os ficheiros do jogo ficaram onde estavam. No Windows, pode aparecer antes um aviso que acaba em `LF will be replaced by CRLF`: vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+   O `.gitignore` passou para a área de preparação, e os ficheiros do jogo ficaram onde estavam. No Windows, pode aparecer antes um aviso que diz `LF will be replaced by CRLF`: vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
 2. Prepara o programa:
 
@@ -204,7 +204,7 @@ Vês, linha a linha, o que está na área de preparação, antes de o guardares.
    git diff --cached
    ```
 
-   O que deves ver: primeiro o `.gitignore`, com as quatro linhas que escreveste, e depois o `galo.py`, com as linhas todas do teu programa. Cada linha tem `+` à frente, porque os dois ficheiros são novos e vão entrar inteiros. O `galo_plano.md` não aparece, porque não está na área de preparação. Se não aparecer nada, a área de preparação está vazia, porque faltou o `git add`. Um commit nesse momento não guardava nada.
+   O que deves ver: primeiro o `.gitignore`, com as quatro linhas que escreveste, e depois o `galo.py`, com as linhas todas do teu programa. Cada linha tem `+` à frente, porque os dois ficheiros são novos e vão entrar inteiros. O `galo_plano.md` não aparece, porque não está na área de preparação. Se aparecer `\ No newline at end of file`, o ficheiro não acaba com um Enter: não é um erro, e podes continuar. Se não aparecer nada, a área de preparação está vazia, porque faltou o `git add`. Um commit nesse momento não guardava nada.
 
 2. Se o teu programa é comprido, a última linha do terminal fica `:` ou `(END)`. Anda com as setas, para leres o resto, e sai com a tecla `q`. O que deves ver: a linha do terminal outra vez, a acabar em `treino-git`.
 
@@ -219,13 +219,13 @@ Fazes os dois primeiros commits: o programa e, à parte, o plano. Rever: [Um com
 1. Faz o commit, com uma mensagem que diz o que ele guarda:
 
    ```bash
-   git commit -m "Guarda a primeira versão do programa do jogo do galo"
+   git commit -m "Guarda a primeira versão do jogo do galo"
    ```
 
-   O que deves ver, no exemplo:
+   O que deves ver, com um `galo.py` de 3 linhas:
 
    ```text
-   [main (root-commit) c80ea78] Guarda a primeira versão do programa do jogo do galo
+   [main (root-commit) ea283bc] Guarda a primeira versão do jogo do galo
     2 files changed, 7 insertions(+)
     create mode 100644 .gitignore
     create mode 100644 galo.py
@@ -266,8 +266,8 @@ Fazes os dois primeiros commits: o programa e, à parte, o plano. Rever: [Um com
    O que deves ver: `nothing to commit, working tree clean`, e depois dois commits, o mais recente em cima, como no exemplo:
 
    ```text
-   5a2c9e9 (HEAD -> main) Acrescenta o plano do jogo do galo
-   c80ea78 Guarda a primeira versão do programa do jogo do galo
+   150403d (HEAD -> main) Acrescenta o plano do jogo do galo
+   ea283bc Guarda a primeira versão do jogo do galo
    ```
 
 ### Paragem 7
@@ -286,7 +286,7 @@ Acompanhas uma alteração pelas três zonas, e vês o que acontece quando mudas
    git add galo_plano.md
    ```
 
-3. Numa linha nova, a seguir à que escreveste, acrescenta `Os commits desta pasta são só para treinar.` e guarda. Antes de correres o `git status`, prevê: em que grupo aparece agora o `galo_plano.md`? Depois corre-o. O que deves ver:
+3. Numa linha nova, a seguir à que escreveste, acrescenta `Os commits desta pasta são só para treinar.` e guarda. Antes de correres o `git status`, prevê: em que grupo, ou grupos, aparece agora o `galo_plano.md`? Depois corre-o. O que deves ver:
 
    ```text
    On branch main
@@ -304,7 +304,7 @@ Acompanhas uma alteração pelas três zonas, e vês o que acontece quando mudas
 
 4. Confirma com o `git diff --cached`. O que deves ver: a linha `+Esta é a cópia de treino do plano.`, e, por cima dela, as últimas linhas do teu plano, sem sinal. A segunda linha não aparece, porque ainda não a preparaste. Um commit feito agora guardava só a primeira, e a segunda ficava na pasta de trabalho. Se a última linha antiga do plano aparecer duas vezes, com `-` e com `+`, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
-5. Prepara outra vez o ficheiro, confirma e guarda:
+5. Prepara outra vez o ficheiro, confirma e faz o commit:
 
    ```bash
    git add galo_plano.md
@@ -312,7 +312,7 @@ Acompanhas uma alteração pelas três zonas, e vês o que acontece quando mudas
    git commit -m "Acrescenta duas notas de treino ao plano"
    ```
 
-   O que deves ver: o `git diff --cached` mostra agora as duas linhas com `+`. O commit responde `1 file changed`, o número de linhas que acrescentaste e, se o plano acabava sem mudança de linha, `1 deletion(-)`.
+   O que deves ver: o `git diff --cached` mostra agora as duas linhas com `+`. O commit responde `1 file changed` e `2 insertions(+)`. Se o plano acabava sem mudança de linha, o Git conta também a antiga última linha: `3 insertions(+), 1 deletion(-)`.
 
 ### Paragem 8
 
@@ -340,7 +340,7 @@ O histórico da pasta de treino tem quatro commits, um deles feito no painel Sou
 
 ## Fase 10: O jogo do galo no Git
 
-Passas o jogo para uma pasta só dele e fazes lá o que treinaste, com a tua identidade. Acabas com dois commits: o programa e o plano. Rever: [Exemplo guiado: o armazém no Git](../01-versoes-e-ambiente.md#exemplo-guiado-o-armazém-no-git).
+Passas o jogo para uma pasta só dele e guardas lá dois commits, o programa e o plano. Os passos dizem o que fazer, e os comandos são os que já treinaste. Rever: [Exemplo guiado: a Pokédex no Git](../01-versoes-e-ambiente.md#exemplo-guiado-a-pokédex-no-git).
 
 1. Cria a pasta `jogo-do-galo` em Documentos e move para lá o `galo.py` e o `galo_plano.md` da `lp-python`. Desta vez é mover, e não copiar. O que deves ver: os dois ficheiros dentro da `jogo-do-galo`, e já não na `lp-python`. A partir de agora, o jogo continua nesta pasta, e há uma só cópia dele.
 
@@ -356,44 +356,19 @@ Passas o jogo para uma pasta só dele e fazes lá o que treinaste, com a tua ide
 
 4. Corre o `git status`. O que deves ver: `fatal: not a git repository`. A pasta do jogo ainda não é um repositório, como devia.
 
-5. Cria o repositório e guarda a tua identidade, só nesta pasta. No lugar de `Nome Apelido`, escreve o teu nome e apelido; no email, o teu nome e apelido sem acentos, como `joana.silva@example.com`:
+5. Cria o repositório, como na [fase 2](#fase-2-um-repositório-é-uma-pasta-com-memória). O que deves ver: `Initialized empty Git repository in` e o caminho da pasta do jogo.
 
-   ```bash
-   git init -b main
-   git config user.name "Nome Apelido"
-   git config user.email "nome.apelido@example.com"
-   git config user.name
-   ```
+6. Guarda a tua identidade só nesta pasta, com os dois comandos da [fase 3](#fase-3-a-identidade-do-autor). O nome é o teu nome e apelido. O email é `nome.apelido@example.com`, com o teu nome e o teu apelido, em minúsculas e sem acentos, como `joana.silva@example.com`. Confirma com `git config user.name`. O que deves ver: o teu nome.
 
-   O que deves ver: `Initialized empty Git repository in` e o caminho da pasta do jogo, e no fim o teu nome.
+7. Cria o `.gitignore`, com as mesmas quatro linhas da [fase 4](#fase-4-o-gitignore-diz-o-que-fica-de-fora), e guarda.
 
-6. Cria o `.gitignore`, como na fase 4, com as mesmas quatro linhas, e guarda.
+8. Faz um commit com o programa e o `.gitignore`, com os comandos das fases [5](#fase-5-o-comando-git-add-escolhe-o-que-entra-no-commit), [6](#fase-6-o-git-diff---cached-mostra-o-que-vai-entrar-no-commit) e [7](#fase-7-um-commit-guarda-uma-alteração-com-sentido). Prepara um ficheiro de cada vez, confirma o que vai entrar e só depois faz o commit, com a mensagem `Guarda a primeira versão do jogo do galo`. O que deves ver: o `git diff --cached` mostra o `.gitignore` e o teu programa, com todas as linhas com `+`. O commit responde com `root-commit`, `2 files changed` e um `create mode` para cada ficheiro.
 
-7. Guarda primeiro o programa, com o `.gitignore`, como na fase 7:
-
-   ```bash
-   git add .gitignore
-   git add galo.py
-   git diff --cached
-   git commit -m "Guarda a primeira versão do jogo do galo"
-   ```
-
-   O que deves ver: o `git diff --cached` mostra o `.gitignore` e o teu programa, com todas as linhas com `+`. O commit responde com `root-commit`, `2 files changed` e um `create mode` para cada ficheiro.
-
-8. Guarda o plano num commit à parte:
-
-   ```bash
-   git add galo_plano.md
-   git diff --cached
-   git commit -m "Acrescenta o plano do jogo do galo"
-   git status
-   ```
-
-   O que deves ver: o `git diff --cached` mostra o teu plano, e o commit responde `1 file changed`. O `git status` diz `nothing to commit, working tree clean`.
+9. Guarda o plano num commit à parte, pelo mesmo caminho, com a mensagem `Acrescenta o plano do jogo do galo`. No fim, corre o `git status`. O que deves ver: o `git diff --cached` mostra o teu plano, e o commit responde `1 file changed`. O `git status` diz `nothing to commit, working tree clean`.
 
    Cada mudança futura no jogo guarda-se pelo mesmo caminho. Vês o `git status`, preparas os ficheiros um a um, confirmas com o `git diff --cached` e fazes o commit.
 
-9. Corre o `git log --oneline`. O que deves ver: dois commits, `Acrescenta o plano do jogo do galo` em cima e `Guarda a primeira versão do jogo do galo` em baixo.
+10. Corre o `git log --oneline`. O que deves ver: dois commits, `Acrescenta o plano do jogo do galo` em cima e `Guarda a primeira versão do jogo do galo` em baixo.
 
 ### Paragem 10
 
@@ -422,7 +397,7 @@ Se aparece na fase 2, passo 1, ou na fase 10, passo 4, está certo. Noutro passo
 
 ### Author identity unknown
 
-O commit falhou porque a pasta não tem identidade. A mensagem do Git sugere os comandos com `--global`: não os copies. Faz a fase 3 nesta pasta, sem `--global`, e repete o commit. Na pasta do jogo, usa a tua identidade, como no passo 5 da fase 10.
+O commit falhou porque a pasta não tem identidade. A mensagem do Git sugere os comandos com `--global`: não os copies. Faz a fase 3 nesta pasta, sem `--global`, e repete o commit. Na pasta do jogo, usa a tua identidade, como no passo 6 da fase 10.
 
 ### O terminal enche-se de linhas começadas por ~
 
@@ -434,7 +409,7 @@ A resposta do Git não cabia no terminal e está a ser mostrada aos bocados. Usa
 
 ### fatal: pathspec '...' did not match any files
 
-O `git add` não encontrou o nome que escreveste, e não preparou nada. O nome está mal escrito: o do programa é `galo.py` e o do plano é `galo_plano.md`, com traço baixo. Copia o nome tal como o `git status` o mostra e repete o `git add`.
+O `git add` não encontrou o nome que escreveste, e não preparou nada. Há duas razões possíveis. O terminal pode estar noutra pasta: vê o fim da linha dele. Ou o nome está mal escrito: o do programa é `galo.py` e o do plano é `galo_plano.md`, com traço baixo. Copia o nome tal como o `git status` o mostra e repete o `git add`.
 
 ### warning: in the working copy of '...', LF will be replaced by CRLF
 
