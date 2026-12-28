@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Do algoritmo ao programa
 
-Praticas a passagem de um algoritmo para Python, os três tipos de erro e a depuração com método. Praticas também as fases do ciclo de vida e a escolha da ferramenta. Os exercícios 1 a 6 são obrigatórios. Trabalha na tua pasta `lp-python`, com o comando do teu registo da execução, e escreve as respostas em comentários, com `#`. Para rever: o [guia do tema](../01-do-algoritmo-ao-programa.md) e o [laboratório](../laboratorios/01-do-algoritmo-ao-programa-laboratorio.md).
+Praticas a passagem de um algoritmo para Python, os três tipos de erro e a depuração com método. Praticas também as fases do ciclo de vida e a escolha da ferramenta. Os exercícios 1 a 6 são obrigatórios. Trabalha na pasta `lp-python`, e escreve as respostas dos exercícios 3, 5 e 6 num ficheiro `respostas-01.md`, com o número do exercício. Para rever: o [guia do tema](../01-do-algoritmo-ao-programa.md) e o [laboratório](../laboratorios/01-do-algoritmo-ao-programa-laboratorio.md).
 
 ## Exercício 1: Prever o ecrã
 
@@ -57,7 +57,7 @@ Matraquilhos
 Equipas de dois jogadores.
 ```
 
-Fez três versões, e nenhuma dá o resultado esperado. Para cada uma, diz que tipo de erro é, em que linha está e como o soubeste, e como se corrige. Escreve as respostas num ficheiro `erros.py`, só com comentários, com uma parte para cada versão.
+Fez três versões, e nenhuma dá o resultado esperado. Para cada uma, diz que tipo de erro é, em que linha está e como o soubeste, e como se corrige.
 
 Versão A:
 
@@ -137,7 +137,13 @@ Final às 16h00.
 Entrega dos prémios às 17h00.
 ```
 
-Corrige-o até dar o resultado esperado, depurando com método. Escreve os cinco passos num comentário no fim do `horario.py`. São o esperado, o obtido e o tipo de erro; a hipótese; o que a confirmou; o que mudaste; e o que apareceu depois.
+Corrige-o até dar o resultado esperado, depurando com método. No fim do `horario.py`, deixa estas três linhas, com o que descobriste:
+
+```python
+# Caso: o que devia aparecer e o que apareceu.
+# Causa: porque é que acontece.
+# Mudei: a linha, antes e depois.
+```
 
 Rever: [Depurar com método, agora no computador](../01-do-algoritmo-ao-programa.md#depurar-com-método-agora-no-computador), [As regras de escrita do Python](../01-do-algoritmo-ao-programa.md#as-regras-de-escrita-do-python) e [Os três tipos de erro](../01-do-algoritmo-ao-programa.md#os-três-tipos-de-erro).
 
@@ -159,7 +165,7 @@ A Rita fez o ecrã de abertura de um jogo de memória, que um colega lhe pediu. 
 - E. Um mês depois, acrescentou uma regra nova que o colega lhe pediu.
 - F. Viu que faltava uma linha e acrescentou o `print` que faltava.
 
-Num ficheiro `fases.py`, só com comentários, escreve as letras pela ordem em que a Rita as fez, uma por linha. Ao lado de cada letra, escreve a fase do ciclo de vida a que pertence.
+Escreve as letras pela ordem em que a Rita as fez, uma por linha. Ao lado de cada letra, escreve a fase do ciclo de vida a que pertence.
 
 Rever: [O ciclo de vida de um programa](../01-do-algoritmo-ao-programa.md#o-ciclo-de-vida-de-um-programa).
 
@@ -172,7 +178,7 @@ Começa pela coisa que se faz antes de haver código. Depois procura a que se fa
 
 ## Exercício 6: Onde se programa, certo ou errado
 
-Quatro colegas disseram estas frases na sala. Para cada uma, diz se está certa ou errada, e porquê, numa ou duas frases. Se estiver errada, diz o que farias tu. Escreve as respostas num ficheiro `ferramentas.py`, só com comentários.
+Quatro colegas disseram estas frases na sala. Para cada uma, diz se está certa ou errada, e porquê, numa ou duas frases. Se estiver errada, diz o que farias tu.
 
 1. A Beatriz: "Abri o meu `ola.py` no Bloco de Notas e as cores desapareceram todas. O ficheiro estragou-se."
 2. A Inês: "Copiei para o VS Code um programa de uma apresentação que encontrei na internet. O texto ficou igual ao da apresentação, letra a letra, por isso tem de correr."
@@ -216,15 +222,15 @@ Sem o correres, prevê o que aparece no ecrã. Depois copia-o para um ficheiro `
 
 ### Desafio 2: Aspas simples e aspas dentro do texto
 
-Na consola do Python, descobre se o Python aceita um texto entre aspas simples, como `print('Olá')`. Descobre também como se escreve um `print` que mostre esta frase, com as aspas incluídas: `O árbitro gritou "golo"`. Escreve o que experimentaste e o que aconteceu, também nas tentativas que deram erro, num ficheiro `aspas.py`, só com comentários.
+Na consola do Python, descobre se o Python aceita um texto entre aspas simples, como `print('Olá')`. Descobre também como se escreve um `print` que mostre esta frase, com as aspas incluídas: `O árbitro gritou "golo"`. Escreve no `respostas-01.md` o que experimentaste e o que aconteceu, também nas tentativas que deram erro.
 
 ## Critérios de conclusão
 
 - O `marcador.py` tem, no fim de cada linha em que te enganaste, um comentário com a explicação, ou diz que acertaste em todas.
 - O `menu.py` corre e escreve o menu, com as três opções numeradas, uma por linha.
-- O `erros.py` tem, para cada versão do exercício 3, o tipo de erro, a linha, como o soubeste e a correção.
-- O `horario.py` corrigido dá o resultado esperado, com os cinco passos da depuração num comentário no fim.
-- O `fases.py` tem as seis letras por ordem, cada uma com a sua fase.
-- O `ferramentas.py` tem, para cada frase, se está certa ou errada e porquê.
+- O `horario.py` corrigido dá o resultado esperado, com as três linhas sobre o erro num comentário no fim.
+- O `respostas-01.md` tem o exercício 3, com o tipo de cada erro, a linha, como o soubeste e a correção.
+- Tem também o exercício 5, com as seis letras por ordem e a fase de cada uma.
+- No exercício 6, diz se cada frase está certa ou errada, e porquê.
 
 ![Rodapé](../../imagens/rodape.png)

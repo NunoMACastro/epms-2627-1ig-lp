@@ -76,7 +76,7 @@ Escreves um programa num ficheiro e mandas o interpretador executá-lo, no termi
    SyntaxError: unterminated string literal (detected at line 3)
    ```
 
-   A última linha quer dizer "erro de sintaxe: texto por terminar, detetado na linha 3". O caminho do ficheiro, na primeira linha, é outro no teu computador. Repara que o "Olá, Python!" da linha 2 também não apareceu.
+   A última linha quer dizer "erro de sintaxe: texto por terminar, detetado na linha 3". O caminho do ficheiro, na primeira linha, é outro no teu computador. Repara que o "Olá, Python!" da linha 2 também não apareceu. O interpretador confirma o ficheiro todo antes de executar. Ao encontrar um erro de sintaxe, recusa o programa e não executa nenhuma linha.
 
 7. Corrige: volta a pôr a aspa, guarda e corre outra vez, até veres as duas linhas.
 
@@ -84,13 +84,11 @@ Escreves um programa num ficheiro e mandas o interpretador executá-lo, no termi
 
 O `ola.py` corre e escreve as duas linhas, e sabes que comando funciona no teu computador.
 
-Pensa antes de continuares: porque é que, com o erro na linha 3, nem o "Olá, Python!" da linha 2 apareceu? A resposta: o interpretador confirma o ficheiro todo antes de executar. Ao encontrar um erro de sintaxe, recusa o programa e não executa nenhuma linha.
-
 ## Fase 2: A consola do Python
 
 Confirmas a versão do teu Python, guardas o registo da execução e experimentas a consola. A consola executa uma linha de cada vez, sem ficheiro. Rever: [A consola do Python](../01-do-algoritmo-ao-programa.md#a-consola-do-python) e [O registo da execução](../01-do-algoritmo-ao-programa.md#o-registo-da-execução).
 
-1. No terminal, escreve o teu comando seguido de `--version` e carrega em Enter:
+1. No terminal, escreve o teu comando seguido de `--version`:
 
    ```bash
    python --version
@@ -132,7 +130,7 @@ Confirmas a versão do teu Python, guardas o registo da execução e experimenta
 
    A segunda linha não tem `print`, e a consola mostra o texto com aspas simples, para dizer que é um texto.
 
-5. Provoca um erro de propósito: escreve na consola `python ola.py` e carrega em Enter. O que deves ver:
+5. Provoca um erro de propósito: escreve na consola `python ola.py`. O que deves ver:
 
    ```text
    >>> python ola.py
@@ -144,13 +142,11 @@ Confirmas a versão do teu Python, guardas o registo da execução e experimenta
 
    Na consola só se escreve Python, e `python ola.py` é um comando do terminal. O número em `<python-input-2>` depende das linhas que já escreveste.
 
-6. Sai da consola: escreve `exit()` e carrega em Enter. O que deves ver: a linha do terminal outra vez, a acabar em `lp-python`.
+6. Sai da consola: escreve `exit()`. O que deves ver: a linha do terminal outra vez, a acabar em `lp-python`. A consola serve para experimentar uma linha. Um programa que queres guardar e voltar a correr escreve-se num ficheiro `.py`.
 
 ### Paragem 2
 
 O registo da execução está no fim do `ola.py`, e não apareceu nenhum ficheiro novo na pasta.
-
-Pensa antes de continuares: quando usas a consola, e quando usas um ficheiro `.py`? A resposta: a consola serve para experimentar uma linha; um programa que queres guardar e voltar a correr escreve-se num ficheiro.
 
 ## Fase 3: O IDE: as ferramentas numa só janela
 
@@ -164,7 +160,7 @@ Percorres as ferramentas que o VS Code junta na mesma janela, com o `ola.py`, e 
 
 4. Olha para o editor. A margem da esquerda tem os números das linhas, e o comentário, a palavra `print` e os textos têm cores diferentes. São o realce de sintaxe, e não ficam guardados no ficheiro.
 
-5. Vê um erro antes de correres. Na linha 3, apaga a aspa que fecha o texto, sem guardar. O que deves ver: o `)` do fim passa à cor dos textos, e no separador aparece a bola cheia das alterações por guardar. Com a extensão, aparece também uma linha ondulada perto do erro, ao fim de uns segundos.
+5. Vê um erro antes de correres. Na linha 3, apaga a aspa que fecha o texto, sem guardar. O que deves ver: o `)` do fim passa à cor dos textos, e no separador aparece a bola cheia das alterações por guardar. Com a extensão, aparece também uma linha ondulada perto do erro, ao fim de uns segundos. O programa não correu: o editor só lê o texto e pinta-o. Quem executa é o interpretador, quando corres o programa.
 
 6. Abre o painel dos problemas, no menu View, com a opção Problems. O que deves ver: um ou dois problemas na linha 3. Carrega nele, e o cursor salta para a linha. Sem a extensão, a lista fica vazia. Depois desfaz a alteração com Ctrl+Z, ou Cmd+Z, até a bola voltar a ser um X. No mapa, escreve "sublinhado" no editor e "problemas" no painel de baixo.
 
@@ -177,8 +173,6 @@ Percorres as ferramentas que o VS Code junta na mesma janela, com o `ola.py`, e 
 ### Paragem 3
 
 O teu mapa da janela tem nove ferramentas, cada uma na sua zona, e o `ola.py` está como estava. Corre com o comando e com o botão.
-
-Pensa antes de continuares: no passo 5, o VS Code mostrou a aspa por fechar antes de correres. Quer isto dizer que executou o programa? A resposta: não. O editor só lê o texto e pinta-o. Quem executa é o interpretador, quando corres o programa.
 
 ## Fase 4: Do `Escreve:` ao `print`
 
@@ -229,8 +223,6 @@ Escreve: "O duelo acaba quando alguém ganha três rondas."
 
 O `abertura.py` mostra o ecrã de abertura do duelo de dados, igual ao resultado esperado.
 
-Pensa antes de continuares: se trocares a ordem de duas linhas `print`, o que muda no ecrã? A resposta: as duas linhas aparecem trocadas, porque o Python executa pela ordem do ficheiro.
-
 ## Fase 5: Os três tipos de erro
 
 Provocas um erro de execução e um erro de lógica no `abertura.py`, e comparas com o erro de sintaxe da fase 1. Cada tipo reconhece-se pelo que acontece no ecrã. Rever: [Os três tipos de erro](../01-do-algoritmo-ao-programa.md#os-três-tipos-de-erro).
@@ -262,7 +254,7 @@ Provocas um erro de execução e um erro de lógica no `abertura.py`, e comparas
    DUELO DE DADOS
    ```
 
-   Não há mensagem nem nada sublinhado, mas o nome do jogo aparece no fim. Só dás pelo erro porque comparas com o resultado esperado da fase 4.
+   Não há mensagem nem nada sublinhado, mas o nome do jogo aparece no fim, porque o Python executa pela ordem do ficheiro. Só dás pelo erro porque comparas com o resultado esperado da fase 4.
 
 4. Corrige: corta outra vez a linha do título, da mesma maneira. Põe o cursor na linha 3, a primeira das regras, e cola: a linha entra por cima dela. Guarda, corre e compara com o resultado esperado.
 
@@ -281,8 +273,6 @@ print("O duelo acaba quando alguém ganha três rondas.")
 ```
 
 Os dois comentários dizem o que é o ficheiro, e os cinco `print` seguem a ordem do pseudocódigo.
-
-Pensa antes de terminares: qual dos três erros é o mais difícil de encontrar? A resposta: o de lógica, porque não há mensagem nem sublinhado. Só se encontra comparando o obtido com o esperado, decidido antes de correr.
 
 ## Se alguma coisa falhar
 

@@ -2,7 +2,7 @@
 
 # Do algoritmo ao programa
 
-Neste guia passas da algoritmia para a programação. Vês o que é um programa, onde se escreve, como se corre e como se reconhece cada tipo de erro. Os programas deste tema só escrevem texto no ecrã, numa sequência de instruções. Assim, as novidades são a linguagem e as ferramentas, e não o problema.
+Neste guia passas da algoritmia para a programação. Vês o que é um programa, onde se escreve, como se corre e como se reconhece cada tipo de erro. Os programas deste tema só escrevem texto no ecrã, numa sequência de instruções.
 
 Usa o que fizeste na algoritmia. Rever: [O que é um algoritmo](../01-algoritmos/01-do-problema-ao-algoritmo.md#o-que-é-um-algoritmo), [Ler e escrever](../01-algoritmos/02-pseudocodigo.md#ler-e-escrever), [O resultado esperado decide-se antes de executar](../01-algoritmos/05-testar-depurar-e-melhorar.md#o-resultado-esperado-decide-se-antes-de-executar) e [Depurar com método](../01-algoritmos/05-testar-depurar-e-melhorar.md#depurar-com-método). Para praticar: [laboratório](laboratorios/01-do-algoritmo-ao-programa-laboratorio.md) e [ficha de exercícios](exercicios/01-do-algoritmo-ao-programa-exercicios.md).
 
@@ -24,7 +24,7 @@ Usa o que fizeste na algoritmia. Rever: [O que é um algoritmo](../01-algoritmos
 
 Na algoritmia, quem executava os algoritmos eras tu, com papel e lápis. Com três casos de teste, leva uns minutos. Com os resultados de todos os jogos de uma liga, ninguém o faria à mão. Um computador executa milhões de instruções por segundo, mas não percebe português nem o pseudocódigo das aulas.
 
-Para dar instruções a um computador, usa-se uma **linguagem de programação**. É uma linguagem com poucas palavras e regras rigorosas, em que cada instrução quer dizer uma só coisa. Um algoritmo escrito numa linguagem destas é um programa. O mesmo passo, em pseudocódigo e em Python:
+Para lhe dar instruções, usa-se uma linguagem de programação, com poucas palavras e regras rigorosas. Nela, cada instrução quer dizer uma só coisa. Um algoritmo escrito numa linguagem destas é um programa. O mesmo passo, em pseudocódigo e em Python:
 
 ```text
 Escreve: "Olá"
@@ -34,7 +34,7 @@ Escreve: "Olá"
 print("Olá")
 ```
 
-O Python é a linguagem deste módulo, na versão 3. Escolheu-se para começar porque se lê quase como o pseudocódigo das aulas.
+O Python é a linguagem deste módulo, na versão 3, e lê-se quase como o pseudocódigo das aulas. Rever: [Algoritmia e programação](../01-algoritmos/01-do-problema-ao-algoritmo.md#algoritmia-e-programação).
 
 Quem executa o programa é o **interpretador**, um programa que lê o teu e confirma que está bem escrito. Depois executa as instruções uma a uma, de cima para baixo. Faz o que tu fazias com a tabela de trace, mas não se cansa nem adivinha. Executa o que está escrito, mesmo quando não é o que querias dizer. Um computador "com o Python instalado" é um computador com o interpretador.
 
@@ -50,11 +50,13 @@ As fases por que passa um programa formam o **ciclo de vida do software**:
 4. Testes: correr o programa com os casos de teste e comparar o obtido com o esperado. O que falhar corrige-se antes de o programa estar em uso.
 5. Manutenção: mudar o programa depois de estar em uso, para corrigir um erro ou acrescentar uma regra.
 
-Na algoritmia, trabalhaste a análise, o desenho e os testes no papel. Com o Python, juntas a implementação, os testes no computador e a manutenção. Saltar a análise é o erro típico. Sem saber o que o programa tem de fazer, não há resultado esperado, e sem ele não há forma de testar.
+Saltar a análise é o erro típico. Sem saber o que o programa tem de fazer, não há resultado esperado, e sem ele não há forma de testar.
 
 ### Em cascata ou aos bocados
 
-À forma de decidir por que ordem e quantas vezes se fazem as fases chama-se metodologia de desenvolvimento. Na forma **em cascata**, cada fase faz-se uma só vez, por inteiro, antes da seguinte. Um erro da análise só aparece nos testes, no fim. Na forma **incremental**, o programa cresce aos bocados, e cada bocado passa por todas as fases: escreves poucas linhas, corres, testas e só depois continuas. Os erros aparecem cedo, perto da linha que os causou. Nas aulas trabalhas de forma incremental.
+À forma de decidir por que ordem e quantas vezes se fazem as fases chama-se metodologia de desenvolvimento. Na forma **em cascata**, cada fase faz-se uma só vez, por inteiro, antes da seguinte. Um erro da análise só aparece nos testes, no fim. Na forma **incremental**, o programa cresce aos bocados, e cada bocado passa por todas as fases: escreves poucas linhas, corres, testas e só depois continuas.
+
+Num ecrã de abertura com dez linhas, a diferença vê-se no primeiro erro. Em cascata, escreves as dez e corres no fim, e o erro pode estar em qualquer uma. De forma incremental, corres a cada duas linhas, e o erro está quase sempre nas duas últimas que escreveste. Nas aulas trabalhas de forma incremental.
 
 ## Correr um programa
 
@@ -79,9 +81,11 @@ graph LR
 
 O diagrama mostra o caminho de um programa, do editor até ao resultado.
 
-O **terminal** é a janela onde dás ordens ao computador, escritas. Cada ordem é um **comando**. O terminal trabalha sempre dentro de uma pasta, e mostra-a antes do cursor, como `C:\Users\aluno\Documents\lp-python>`. A esse endereço da pasta chama-se caminho. Os ficheiros de um trabalho ficam numa pasta, a pasta do projeto, que se abre inteira no VS Code. Os nomes escrevem-se em minúsculas, sem espaços nem acentos, como `lp-python` e `ola.py`.
-
 O VS Code e o Python são dois programas diferentes, instalados à parte. Um computador com o VS Code e sem o Python deixa-te escrever programas, mas não os consegue executar.
+
+### O terminal trabalha numa pasta
+
+O **terminal** é a janela onde dás ordens ao computador, escritas. Cada ordem é um **comando**. O terminal trabalha sempre dentro de uma pasta, e mostra-a antes do cursor, como `C:\Users\aluno\Documents\lp-python>`. A esse endereço da pasta chama-se caminho. Os ficheiros de um trabalho ficam numa pasta, a pasta do projeto, que se abre inteira no VS Code. Os nomes escrevem-se em minúsculas, sem espaços nem acentos, como `lp-python` e `ola.py`.
 
 ### O comando que põe o interpretador a trabalhar
 
@@ -102,7 +106,7 @@ Olá, Python!
 O meu primeiro programa correu.
 ```
 
-A palavra `python` chama o interpretador, e `ola.py` diz-lhe que ficheiro deve executar. O interpretador executa as linhas de cima para baixo. A primeira linha começa com `#` e não aparece: é um comentário.
+A palavra `python` chama o interpretador, e `ola.py` diz-lhe que ficheiro deve executar. A primeira linha começa com `#` e não aparece: é um comentário.
 
 O comando muda de computador para computador: `python` ou `py` no Windows, `python3` no macOS e no Linux. Quando descobrires qual funciona no teu, é esse que usas sempre. Neste guia escreve-se `python`.
 
@@ -132,9 +136,7 @@ O que escreves na consola não fica guardado, e por isso ela serve para experime
 
 ## Do editor de texto ao editor de código
 
-O programa escreve-se num editor, mas qual? O Word, que usas nos trabalhos da escola, serve? E o Bloco de Notas?
-
-Um ficheiro `.py` tem **texto simples**: só os caracteres que escreveste, sem negrito, tipos de letra nem cores guardadas. O Bloco de Notas é um editor de texto simples, e serve. O Word não serve. Guarda a formatação no ficheiro e troca as aspas retas, `"`, por aspas curvas, `“` e `”`, que o Python não reconhece.
+O programa escreve-se num editor, e nem todos servem. Um ficheiro `.py` tem texto simples: só os caracteres que escreveste, sem negrito, tipos de letra nem cores guardadas. O Bloco de Notas é um editor de texto simples, e serve. O Word, que usas nos trabalhos da escola, não serve. Guarda a formatação no ficheiro e troca as aspas retas, `"`, por aspas curvas, `“` e `”`, que o Python não reconhece.
 
 Um **editor de código** é um editor de texto simples feito para escrever programas. O VS Code é um. Mostra o número de cada linha na margem e fecha sozinho as aspas e os parênteses. Também pinta cada parte do programa de uma cor, o realce de sintaxe. Se faltar a aspa que fecha um texto, o resto da linha fica da cor dos textos, e vês o erro. As cores não ficam guardadas no ficheiro.
 
@@ -187,16 +189,13 @@ print("São dez perguntas.")
 print("Cada resposta certa vale um ponto.")
 ```
 
-| Linha | Instrução | O que aparece no ecrã |
-| ---: | --- | --- |
-| 1 | `# quiz.py: ...` | nada: é um comentário |
-| 2 | `print("QUIZ DE GEOGRAFIA")` | `QUIZ DE GEOGRAFIA` |
-| 3 | `print("São dez perguntas.")` | `São dez perguntas.` |
-| 4 | `print("Cada resposta certa vale um ponto.")` | `Cada resposta certa vale um ponto.` |
+```text
+QUIZ DE GEOGRAFIA
+São dez perguntas.
+Cada resposta certa vale um ponto.
+```
 
-Cada `Escreve:` passou a uma linha com `print`, pela mesma ordem, e o texto entre aspas ficou igual, com os acentos e os espaços.
-
-Um **comentário** é uma nota para quem lê o código, a seguir a um `#` fora das aspas, que o Python não executa. Os programas das aulas começam todos por um comentário com o nome do ficheiro e para que serve.
+Cada `Escreve:` passou a uma linha com `print`, pela mesma ordem, e o texto entre aspas ficou igual, com os acentos e os espaços. A linha 1 não aparece no ecrã. É um **comentário**, uma nota para quem lê o código, a seguir a um `#` fora das aspas, que o Python não executa.
 
 ### As regras de escrita do Python
 
@@ -208,7 +207,7 @@ O pseudocódigo aceitava uma frase clara, se a lógica estivesse certa. O Python
 4. Escreve-se uma instrução por linha, encostada à margem esquerda.
 5. Um comentário começa num `#` fora das aspas e vai até ao fim da linha. Pode ter uma linha só para ele, ou vir no fim de uma instrução, como em `print("Olá")  # cumprimenta`.
 
-A estrutura de um programa deste tema é sempre a mesma. Primeiro, um comentário que diz o que é o ficheiro; depois, as instruções, pela ordem em que se executam.
+Os programas das aulas começam todos por um comentário com o nome do ficheiro e para que serve. Neste tema, a seguir vêm só as instruções, pela ordem em que se executam.
 
 ## Os três tipos de erro
 
@@ -230,7 +229,7 @@ print("Cada resposta certa vale um ponto.")
 SyntaxError: unterminated string literal (detected at line 3)
 ```
 
-Não aparece nenhuma linha. É um erro de sintaxe: como o interpretador confirma o ficheiro todo antes de executar, uma regra quebrada faz recusar o programa inteiro. A mensagem quer dizer "texto por terminar, detetado na linha 3".
+Não aparece nenhuma linha. É um **erro de sintaxe**: uma regra de escrita do Python quebrada. O interpretador confirma o ficheiro todo antes de executar, e recusa o programa inteiro. A mensagem quer dizer "texto por terminar, detetado na linha 3".
 
 Segundo caso: a linha 4 tem `Print`, com P maiúsculo.
 
@@ -254,7 +253,7 @@ São dez perguntas.
 Cada resposta certa vale dois pontos.
 ```
 
-O programa correu até ao fim, sem mensagem, mas a última linha não é a esperada. É um **erro de lógica**: o programa corre e dá um resultado diferente do esperado. Só o encontras porque escreveste o resultado esperado antes de correr.
+O programa correu até ao fim, sem mensagem, mas a última linha não é a esperada. É um erro de lógica, como os da algoritmia: o programa corre e dá um resultado diferente do esperado. Só o encontras porque escreveste o resultado esperado antes de correr. Rever: [Um algoritmo que parece certo ainda não está provado](../01-algoritmos/05-testar-depurar-e-melhorar.md#um-algoritmo-que-parece-certo-ainda-não-está-provado).
 
 | Tipo de erro | Corre alguma linha? | Há mensagem? | Como o encontras |
 | --- | --- | --- | --- |
@@ -303,7 +302,9 @@ Os cinco passos de depurar com método, da algoritmia, são os mesmos no computa
 | 4. Corrigir a causa | Mudas só o que causou o erro, uma coisa de cada vez, e guardas |
 | 5. Voltar a testar tudo | Corres outra vez e comparas todas as linhas com o esperado |
 
-O caso que falhou, com o esperado e o obtido, fica num comentário no fim do ficheiro, com a hipótese e o que mudaste. Fica no fim para as linhas do programa não mudarem de número.
+Rever: [Depurar com método](../01-algoritmos/05-testar-depurar-e-melhorar.md#depurar-com-método).
+
+Quando um exercício pede que escrevas sobre um erro, são três linhas num comentário, no fim do ficheiro. Dizem o caso, com o esperado e o obtido, a causa e o que mudaste. Ficam no fim para as linhas do programa não mudarem de número.
 
 ## O registo da execução
 
@@ -435,7 +436,6 @@ Copiaste o programa de um documento, e o `^` aponta para uma aspa curva. O proce
 
 ## Palavras novas deste guia
 
-- Linguagem de programação: uma linguagem com poucas palavras e regras rigorosas, em que cada instrução quer dizer uma só coisa.
 - Interpretador: o programa que lê o teu, confirma que está bem escrito e executa as instruções, uma a uma.
 - Ciclo de vida do software: as fases por que passa um programa: análise, desenho, implementação, testes e manutenção.
 - Em cascata: cada fase faz-se uma só vez, por inteiro, antes da seguinte.
@@ -443,13 +443,12 @@ Copiaste o programa de um documento, e o `^` aponta para uma aspa curva. O proce
 - Terminal: a janela onde se escrevem comandos para o computador, um por linha.
 - Comando: uma ordem escrita no terminal, como `python ola.py`.
 - Consola do Python: o modo em que o Python executa uma linha de cada vez, a seguir ao `>>>`.
-- Texto simples: texto só com os caracteres escritos, sem formatação guardada no ficheiro.
 - Editor de código: um editor de texto simples feito para escrever programas.
 - IDE: um programa que junta numa só janela as ferramentas para escrever, correr e corrigir programas.
 - Extensão: um programa pequeno que se acrescenta ao VS Code para lhe dar ferramentas novas.
 - Comentário: uma nota para quem lê o código, a seguir a um `#` fora das aspas, que o Python não executa.
+- Erro de sintaxe: uma regra de escrita do Python quebrada, que faz o interpretador recusar o programa inteiro.
 - Erro de execução: um erro que para o programa numa linha que não se consegue executar.
-- Erro de lógica: um erro sem mensagem, em que o programa corre e dá um resultado diferente do esperado.
 - Traceback: a mensagem de um erro de execução, que se lê de baixo para cima.
 - Registo da execução: a nota com o comando, a versão do Python e o que apareceu ao correr um programa.
 
