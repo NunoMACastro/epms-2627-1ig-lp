@@ -2,125 +2,240 @@
 
 # Ficha de exercícios: Decisões e validação
 
-Praticas as condições, os operadores lógicos, os intervalos e as fronteiras, até escreveres e testares um algoritmo que aceita ou recusa um pedido. Os exercícios 1 a 5 são obrigatórios, e o 5 continua o 4. Resolves em papel, numa folha que entregas, com os algoritmos em pseudocódigo ou em frases claras que não deixem dúvidas. Para rever: o [guia do tema](../03-decisoes-e-validacao.md).
+Praticas as condições e as seleções, desde o `Se` sozinho até um algoritmo que valida o que lê e decide. Os exercícios 1 a 13 são obrigatórios. Trabalhas em papel, e escreves os algoritmos em pseudocódigo ou em frases claras, que digam os limites e o que acontece em cada caso. Os limites podem ir em constantes ou escritos na condição. Até ao exercício 9, os valores lidos fazem sempre sentido, e não se validam. Seguir um algoritmo com vários valores é escrever uma linha por valor, com o que dá cada condição e o que aparece no ecrã. Para rever: o [guia do tema](../03-decisoes-e-validacao.md).
 
-## Exercício 1: Calcular comparações
+## Comparar e decidir
 
-Numa papelaria, um funcionário está a registar um pedido de cadernos. Neste momento, `stock` vale 6, `quantidade` vale 6 e `resposta` vale `"N"`. Foi o que o cliente respondeu à pergunta "Quer saco? (S/N)".
+### Exercício 1: Calcular comparações
 
-Nas alíneas a) a d), escreve a comparação com os valores no lugar das variáveis e o resultado, `true` ou `false`. Por exemplo, `stock > 0` fica `6 > 0`, e o resultado é `true`.
+Uma pizza chegou cortada em 6 fatias, e à mesa são 6 pessoas. `fatias` vale 6, `pessoas` vale 6 e `resposta` vale `"N"`, a resposta à pergunta "Queres molho picante? (S/N)".
 
-a) `quantidade <= stock`
+Nas alíneas a) a d), escreve a comparação com os valores no lugar das variáveis, e o resultado, `true` ou `false`. Por exemplo, `fatias > 0` fica `6 > 0`, que dá `true`.
 
-b) `quantidade < stock`
+a) `pessoas <= fatias`
 
-c) `stock != 0`
+b) `pessoas < fatias`
+
+c) `fatias != 0`
 
 d) `resposta == "S"`
 
-e) Com `stock` a valer 6, as alíneas a) e b) deram resultados diferentes. Que outros valores de `quantidade` fazem as duas darem resultados diferentes? Experimenta pelo menos três valores e explica o que descobriste.
+e) As alíneas a) e b) deram resultados diferentes. Com `fatias` a valer 6, há outros valores de `pessoas` que também as façam discordar? Experimenta pelo menos três, abaixo e acima de 6, e explica o que descobriste.
 
 Rever: [Operadores de comparação](../03-decisoes-e-validacao.md#operadores-de-comparação) e [Fronteiras e casos de teste](../03-decisoes-e-validacao.md#fronteiras-e-casos-de-teste).
 
 <details>
 <summary>Pista</summary>
 
-Lê cada operador por palavras antes de calcular. O `<` lê-se "é menor do que", e o `<=` lê-se "é menor ou igual a". Na alínea d), compara os dois textos carácter a carácter. Na alínea e), experimenta um valor abaixo de 6, o próprio 6 e um valor acima.
+Lê cada operador por palavras antes de calcular. O `<` lê-se "é menor do que", e o `<=` lê-se "é menor ou igual a". Na alínea d), compara os dois textos carácter a carácter. Na alínea e), experimenta um valor abaixo de 6 e um valor acima.
 
 </details>
 
-## Exercício 2: Juntar condições com `e`, `ou` e `não`
+### Exercício 2: O comboio
 
-Copia as duas tabelas para a folha e preenche-as. Em cada linha, calcula primeiro a comparação sozinha, e só depois o resultado final. A primeira linha da alínea a) já está feita, para veres a forma.
+Escreve um algoritmo que lê quantos minutos faltam para o comboio e escreve "Despacha-te" quando faltam menos de 10. Com 10 ou mais, não escreve nada. Segue-o com 9, 10 e 11.
 
-a) O armazém só prepara um pedido se o cliente o tiver confirmado e se houver stock que chegue. O stock do artigo é 20. A variável `confirmado` é do tipo `bool`, e a condição é `confirmado e quantidade <= stock`.
+Rever: [Seleção simples](../03-decisoes-e-validacao.md#seleção-simples).
 
-| confirmado | quantidade | `quantidade <= stock` | `confirmado e quantidade <= stock` |
+### Exercício 3: A fase seguinte
+
+Num torneio de voleibol, passa à fase seguinte a equipa que tem pelo menos 6 pontos. Escreve um algoritmo que lê os pontos de uma equipa e escreve "Passa à fase seguinte" ou "Fica pelo caminho". Segue-o com 5, 6 e 7.
+
+Rever: [Seleção composta](../03-decisoes-e-validacao.md#seleção-composta).
+
+### Exercício 4: A poção
+
+Uma poção dá 20 pontos de vida a um Pokémon, mas a vida nunca passa do máximo, que neste é 50. Escreve um algoritmo que lê a vida do Pokémon e mostra com quanta vida fica depois da poção. Com 10 fica com 30, com 30 fica com 50, e com 45 fica com 50.
+
+Rever: [Um bloco que muda uma variável](../03-decisoes-e-validacao.md#um-bloco-que-muda-uma-variável).
+
+<details>
+<summary>Pista</summary>
+
+Faz primeiro as contas dos três casos à mão. Em qual deles a soma não serve?
+
+</details>
+
+## Mais do que dois caminhos
+
+### Exercício 5: As evoluções do Charmander
+
+O Charmander é um Pokémon que evolui duas vezes: passa a Charmeleon no nível 16 e a Charizard no nível 36. Este algoritmo lê o nível e escreve o nome:
+
+```text
+Escreve: "Nível? "
+int nivel = ler valor
+Se nivel < 16
+    Escreve: "Charmander"
+Senão se nivel < 36
+    Escreve: "Charmeleon"
+Senão
+    Escreve: "Charizard"
+```
+
+a) Que nome aparece com cada um destes níveis: 5, 15, 16, 35, 36 e 80?
+
+b) Com o nível 5, a condição do `Senão se` também é verdadeira. Porque é que não aparece "Charmeleon"?
+
+Rever: [Seleção encadeada](../03-decisoes-e-validacao.md#seleção-encadeada).
+
+<details>
+<summary>Pista</summary>
+
+Para cada nível, começa na primeira condição e desce, uma de cada vez.
+
+</details>
+
+### Exercício 6: O tempo de ecrã
+
+No fim do dia, um telemóvel mostra uma cor conforme os minutos de ecrã. Com menos de 60, é "Verde". De 60 a 179, é "Amarelo". Com 180 ou mais, é "Vermelho". Escreve um algoritmo que lê os minutos e escreve a cor. Segue-o com 59, 60, 179 e 180.
+
+Rever: [Seleção encadeada](../03-decisoes-e-validacao.md#seleção-encadeada).
+
+## Duas perguntas numa condição
+
+### Exercício 7: Juntar condições com `e`, `ou` e `não`
+
+Copia as duas tabelas para a folha e preenche-as. A primeira linha da alínea a) já está feita.
+
+a) À noite, só vês um episódio se já tiveres feito os trabalhos de casa e se ele couber no tempo que tens. Hoje, `tempoLivre` vale 20 minutos. `trabalhosFeitos` é do tipo `bool`, e a condição é `trabalhosFeitos e duracao <= tempoLivre`.
+
+| trabalhosFeitos | duracao | `duracao <= tempoLivre` | `trabalhosFeitos e duracao <= tempoLivre` |
 | --- | ---: | --- | --- |
-| `true` | 8 | `8 <= 20` dá `true` | `true e true` dá `true` |
+| `true` | 18 | `18 <= 20` dá `true` | `true e true` dá `true` |
 | `true` | 25 | | |
-| `false` | 8 | | |
+| `false` | 18 | | |
 | `false` | 25 | | |
 
-b) Um artigo vai para a lista de compras ao fornecedor se o stock estiver abaixo de 5. Também vai se houver uma reserva de um cliente por satisfazer. A variável `reservado` é do tipo `bool`, e a condição é `stock < 5 ou reservado`.
+b) Uma música entra na tua lista se tiver menos de 3 minutos ou se for da tua banda preferida. `bandaPreferida` é do tipo `bool`, e a condição é `minutos < 3 ou bandaPreferida`.
 
-| stock | reservado | `stock < 5` | `stock < 5 ou reservado` |
+| minutos | bandaPreferida | `minutos < 3` | `minutos < 3 ou bandaPreferida` |
 | ---: | --- | --- | --- |
-| 3 | `false` | | |
-| 12 | `false` | | |
-| 12 | `true` | | |
-| 3 | `true` | | |
+| 2 | `false` | | |
+| 5 | `false` | | |
+| 5 | `true` | | |
+| 2 | `true` | | |
 
-c) Com o stock a valer 20, o funcionário quer um aviso quando um pedido não cabe no stock. Escreveu a condição `não (quantidade <= stock)`.
-
-1. Calcula-a com `quantidade` a valer 25 e com `quantidade` a valer 20.
-2. Escreve a mesma condição sem `não`, e confirma que dá os mesmos dois resultados.
+c) Queres um aviso quando o episódio não cabe no tempo que tens, e a condição é `não (duracao <= tempoLivre)`. Calcula-a com `duracao` a valer 25 e a valer 20. Depois escreve-a sem `não`, e confirma que dá os mesmos dois resultados.
 
 Rever: [Operador `e`](../03-decisoes-e-validacao.md#operador-e), [Operador `ou`](../03-decisoes-e-validacao.md#operador-ou) e [Operador `não`](../03-decisoes-e-validacao.md#operador-não).
 
 <details>
 <summary>Pista</summary>
 
-Escreve primeiro o resultado da comparação na terceira coluna. Depois procura, na tabela de verdade do guia, a linha com os mesmos dois valores. Na alínea c), calcula primeiro o que está dentro dos parênteses, e só depois aplica o `não`.
+Escreve primeiro o resultado da comparação, na terceira coluna. Depois procura, na tabela de verdade do guia, a linha com os mesmos dois valores. Na alínea c), calcula primeiro o que está dentro dos parênteses.
 
 </details>
 
-## Exercício 3: De palavras para condições
+### Exercício 8: O bilhete do concerto
 
-Cada alínea descreve uma regra de uma loja. Escreve cada caso de teste com o resultado da condição, na forma "valor: resultado", como "7: true".
+Num concerto, paga bilhete reduzido quem for estudante ou tiver menos de 12 anos. Escreve um algoritmo que lê a idade e se a pessoa é estudante, com "S" ou "N", e escreve "Bilhete reduzido" ou "Bilhete normal". Segue-o com 11 e "N", com 12 e "N", e com 30 e "S".
 
-a) Uma encomenda tem desconto de volume quando tem mais de 100 unidades. Variável: `unidades`. Escreve a condição de desconto, diz se o 100 está incluído ou excluído, e escreve os três casos de teste deste limite.
+Rever: [Operador `ou`](../03-decisoes-e-validacao.md#operador-ou) e, para comparar textos, [Operadores de comparação](../03-decisoes-e-validacao.md#operadores-de-comparação).
 
-b) Uma encomenda vai pelo correio normal se pesar pelo menos 2 kg e menos de 10 kg. Variável: `peso`, um número inteiro de quilogramas. Escreve a condição do correio normal e diz quais são os dois limites e se estão incluídos. Depois escreve os seis casos de teste, três por cada limite.
+## Intervalos e validação
 
-c) Escreve a condição de uma encomenda que não vai pelo correio normal, isto é, com um peso fora do intervalo da alínea b). Calcula-a para os mesmos seis casos e confirma que dá sempre o contrário da condição da alínea b).
+### Exercício 9: De palavras para condições
 
-d) A regra "os clientes que fizeram entre 10 e 20 compras este ano recebem um vale de desconto" não chega para escrever a condição. Diz o que falta saber e escreve a pergunta que farias a quem pediu o algoritmo. Não escrevas a condição.
+Escreve cada caso de teste com o resultado da condição, como "150: true".
+
+a) Uma publicação aparece nas tendências quando tem mais de 100 comentários. Variável: `comentarios`. Escreve a condição e os três casos de teste do limite. Quais deles são os casos de fronteira?
+
+b) O passe júnior dos autocarros é para quem tem pelo menos 6 anos e menos de 13. Variável: `idade`, em anos completos. Escreve a condição e os seis casos de teste, três por cada limite.
+
+c) Escreve, sem usar `não`, a condição de quem não pode ter o passe júnior. Confirma que dá sempre o contrário da alínea b), nos mesmos seis casos.
+
+d) Um jogo anuncia: "quem jogar entre 10 e 20 dias este mês ganha uma skin", um aspeto novo para a personagem. A frase não chega para escrever a condição. Escreve a pergunta que farias a quem fez a regra.
 
 Rever: [Intervalos](../03-decisoes-e-validacao.md#intervalos), [O contrário de um intervalo](../03-decisoes-e-validacao.md#o-contrário-de-um-intervalo) e [Fronteiras e casos de teste](../03-decisoes-e-validacao.md#fronteiras-e-casos-de-teste).
 
 <details>
 <summary>Pista</summary>
 
-Desenha uma reta pequena para cada regra e marca os valores que a regra aceita. Em cada extremo, lê a regra com o próprio número: uma encomenda de exatamente 10 kg pesa "menos de 10 kg"? Para a alínea c), marca na reta os valores que ficam de fora, e pergunta-te que comparações os descrevem.
+Desenha uma reta pequena para cada regra e marca os valores que a regra aceita. Em cada limite, lê a regra com o próprio número: quem tem 13 anos tem "menos de 13"? Para a alínea c), marca na reta os valores que ficam de fora, e pergunta-te que comparações os descrevem.
 
 </details>
 
-## Exercício 4: Planear a decisão de um pedido
+### Exercício 10: A camisola
 
-> Um armazém de material escolar leva as encomendas às escolas numa carrinha. Antes de aceitar um pedido para a próxima viagem, o funcionário escreve quantas caixas ainda cabem na carrinha. A esse número chama-se a capacidade livre. Depois escreve quantas caixas tem o pedido. O pedido é aceite se tiver pelo menos 1 caixa e não ultrapassar a capacidade livre. Se o pedido tiver menos de 1 caixa, o algoritmo escreve "Quantidade inválida". Se ultrapassar a capacidade livre, escreve "Pedido recusado: não cabe na carrinha". Nos outros casos, escreve "Pedido aceite". Podes assumir que a capacidade livre escrita pelo funcionário é sempre um inteiro maior ou igual a zero. Por isso, o algoritmo não a valida.
+Na equipa de basquetebol da escola, as camisolas têm números de 1 a 99. Escreve um algoritmo que lê o número que um jogador quer e escreve "Número aceite" ou "Número inválido". Segue-o com 0, 1, 2, 98, 99 e 100.
 
-Neste exercício ainda não escreves o algoritmo. Preparas o que te vai deixar escrevê-lo e testá-lo no exercício 5.
+Rever: [Validar os dados antes de os usar](../03-decisoes-e-validacao.md#validar-os-dados-antes-de-os-usar).
 
-a) Desenha a reta da quantidade de caixas do pedido para uma capacidade livre de 40, como a [reta da escala](../03-decisoes-e-validacao.md#a-reta-da-escala) do exemplo guiado. Marca as regiões, a resposta de cada região e as fronteiras.
+## Tudo junto
 
-b) Desenha a árvore de casos, como a [árvore da nota](../03-decisoes-e-validacao.md#a-árvore-da-nota). Ao lado de cada pergunta, escreve a condição, em pseudocódigo ou numa frase clara. A primeira pergunta é a da validação da quantidade.
+### Exercício 11: A poção certa
 
-c) Constrói a tabela de casos esperados para uma capacidade livre de 40. Usa o valor abaixo, o próprio limite e o valor acima de cada limite. Acrescenta um sétimo caso, com a carrinha cheia: capacidade livre 0 e um pedido de 1 caixa.
+Há três poções, umas mais fortes do que outras. Se faltarem até 20 pontos de vida a um Pokémon, chega a Poção. Se faltarem mais de 20 e até 60, é preciso a Super Poção. Com mais de 60, é preciso a Hiper Poção. Este algoritmo devia dizer qual usar, mas tem um erro:
+
+```text
+Escreve: "Quantos pontos de vida faltam? "
+int faltam = ler valor
+Se faltam > 20
+    Escreve: "Super Poção"
+Senão se faltam > 60
+    Escreve: "Hiper Poção"
+Senão
+    Escreve: "Poção"
+```
+
+Encontra o erro, corrige-o e escreve o relatório em três linhas:
+
+- o caso: um valor que mostra o erro, o que devia aparecer e o que aparece;
+- a causa;
+- o que mudaste, antes e depois.
+
+Rever: [Seleção encadeada](../03-decisoes-e-validacao.md#seleção-encadeada) e [Fronteiras e casos de teste](../03-decisoes-e-validacao.md#fronteiras-e-casos-de-teste).
+
+<details>
+<summary>Pista</summary>
+
+Escreve primeiro o que o enunciado manda para um valor de cada lado de cada limite. Só depois segue o algoritmo com esses valores, e compara.
+
+</details>
+
+### Exercício 12: Planear a entrada no teleférico
+
+> Um teleférico leva pessoas ao cimo de uma montanha, em várias viagens. Antes de deixar entrar um grupo, o funcionário escreve quantos lugares livres há e, depois, quantas pessoas tem o grupo. O grupo entra se tiver pelo menos 1 pessoa e não ultrapassar os lugares livres. Com menos de 1 pessoa, o algoritmo escreve "Número inválido". Se o grupo ultrapassar os lugares livres, escreve "Grupo recusado: não cabe". Nos outros casos, escreve "Grupo aceite". O número de lugares livres é sempre um inteiro igual ou maior do que zero, e por isso não se valida.
+
+Aqui planeias o algoritmo, que escreves no exercício 13.
+
+a) Desenha a reta do número de pessoas do grupo, com 40 lugares livres. Marca as regiões, a resposta de cada uma e as fronteiras.
+
+b) Desenha a árvore de casos, com a condição de cada pergunta.
+
+c) Constrói a tabela de casos esperados para 40 lugares livres, com os três casos de cada limite. Junta um sétimo caso, com o teleférico cheio: 0 lugares livres e um grupo de 1 pessoa.
 
 Rever: [A reta com as regiões](../03-decisoes-e-validacao.md#a-reta-com-as-regiões), [Validar os dados antes de os usar](../03-decisoes-e-validacao.md#validar-os-dados-antes-de-os-usar) e [A árvore de casos e a tabela de casos esperados](../03-decisoes-e-validacao.md#a-árvore-de-casos-e-a-tabela-de-casos-esperados).
 
 <details>
 <summary>Pista</summary>
 
-Começa pela reta, e marca os sítios onde a resposta muda. Um desses sítios depende de um valor que o funcionário escreve. Experimenta desenhar a reta também para uma capacidade livre de 25, e vê o que muda. Para a árvore, sublinha no enunciado as mensagens que o algoritmo pode escrever. Depois compara com a árvore da nota: porque é que lá as duas regiões inválidas foram parar à mesma ponta?
+Um dos sítios onde a resposta muda depende de um valor que o funcionário escreve. Experimenta desenhar a reta também para 25 lugares livres, e vê o que muda. Para a árvore, sublinha no enunciado as mensagens que o algoritmo pode escrever. Depois compara com a [árvore da nota](../03-decisoes-e-validacao.md#a-árvore-da-nota): porque é que lá as duas regiões inválidas foram parar à mesma ponta?
 
 </details>
 
-## Exercício 5: Escrever o algoritmo do pedido e segui-lo com quatro casos
+### Exercício 13: Escrever o algoritmo do teleférico
 
-Continuas o problema do exercício 4, com a tua árvore e a tua tabela ao lado.
+a) Escreve o algoritmo do exercício 12, a partir da tua árvore. O número mínimo de pessoas de um grupo é uma constante.
 
-a) Escreve o algoritmo, em pseudocódigo ou em frases claras. O algoritmo lê primeiro a capacidade livre e depois a quantidade de caixas do pedido. Em pseudocódigo, usa uma constante para o número mínimo de caixas de um pedido. A cadeia de `Se`, `Senão se` e `Senão` segue a tua árvore, pergunta a pergunta. Em frases, segue a árvore pela mesma ordem, e diz os limites e o que acontece em cada caso.
+b) Segue o teu algoritmo com estes quatro casos e completa a tabela. Se uma condição não chegar a ser avaliada, escreve isso.
 
-b) Segue o teu algoritmo com quatro casos da tua tabela do exercício 4. São o valor imediatamente abaixo do limite de baixo, o limite de cima, o valor imediatamente acima dele e a carrinha cheia. Faz uma tabela de resumo, como a do trace dos casos de fronteira, no exemplo guiado. Para cada caso, escreve o valor de cada condição avaliada, `true` ou `false`, o ramo executado e a mensagem que aparece. Quando uma condição não chega a ser avaliada, escreve "não é avaliada". No fim, compara cada mensagem com a que a tua tabela espera. Se algum caso não coincidir, encontra a condição responsável e corrige-a.
+| Lugares livres | Pessoas | 1.ª condição | 2.ª condição | Ramo executado | Mensagem |
+| ---: | ---: | --- | --- | --- | --- |
+| 40 | 0 | | | | |
+| 40 | 40 | | | | |
+| 40 | 41 | | | | |
+| 0 | 1 | | | | |
 
-Rever: [O pseudocódigo](../03-decisoes-e-validacao.md#o-pseudocódigo), [O trace dos casos de fronteira](../03-decisoes-e-validacao.md#o-trace-dos-casos-de-fronteira) e [Comparar com o previsto](../03-decisoes-e-validacao.md#comparar-com-o-previsto).
+Se uma mensagem não for a que previste no exercício 12, encontra a condição errada e corrige-a.
+
+Rever: [O pseudocódigo](../03-decisoes-e-validacao.md#o-pseudocódigo) e [O trace dos casos de fronteira](../03-decisoes-e-validacao.md#o-trace-dos-casos-de-fronteira).
 
 <details>
 <summary>Pista</summary>
 
-Cada pergunta da tua árvore é uma condição da cadeia, pela mesma ordem. Cada ponta é um ramo, com a sua mensagem recuada por baixo. Escreve primeiro as duas leituras, pela ordem que o enunciado pede. Na alínea b), calcula primeiro a condição do `Se`. Só passas à do `Senão se` se a do `Se` der `false`, e só chegas ao `Senão` se as duas derem `false`.
+Cada pergunta da tua árvore é uma condição da cadeia, pela mesma ordem. Cada ponta é um ramo, com a sua mensagem recuada por baixo.
 
 </details>
 
@@ -128,109 +243,109 @@ Cada pergunta da tua árvore é uma condição da cadeia, pela mesma ordem. Cada
 
 ### Desafio 1: Uma regra nova de cada vez
 
-Cada alínea muda uma regra ao problema dos exercícios 4 e 5, e parte do teu algoritmo do exercício 5, e não da alínea anterior. Em cada alínea, diz que linhas do teu algoritmo mudam e que casos da tua tabela de casos esperados mudam, saem ou entram.
+Cada alínea muda uma regra ao problema do teleférico, e parte do teu algoritmo do exercício 13, e não da alínea anterior.
 
-a) O armazém deixa de aceitar pedidos pequenos: um pedido passa a ter de ter pelo menos 5 caixas. Um pedido com menos de 5 caixas continua a receber a mensagem "Quantidade inválida". Quantas linhas do teu algoritmo mudam? Que casos novos precisas? O que acontece a um pedido de 5 caixas quando a capacidade livre é 3?
+a) O teleférico passa a levar só grupos de 5 pessoas ou mais. Um grupo mais pequeno recebe "Número inválido". Que linhas do teu algoritmo mudam? Que casos mudam, saem ou entram na tua tabela? O que acontece a um grupo de 5 pessoas quando há 3 lugares livres?
 
-b) A carrinha leva no máximo 60 caixas. A capacidade livre escrita pelo funcionário pode agora vir errada, e o algoritmo passa a confirmá-la: tem de estar entre 0 e 60, inclusive. Se não estiver, o algoritmo escreve "Capacidade inválida" e não analisa o pedido. Onde entra esta nova condição na cadeia, e porquê? Encontra um par de valores, uma capacidade e uma quantidade, que mostre o que corre mal se a puseres no sítio errado. Se a capacidade e a quantidade estiverem as duas erradas, que mensagem escreve o teu algoritmo? Justifica a escolha.
+b) O teleférico tem 60 lugares, e o funcionário pode enganar-se nos lugares livres. O algoritmo passa a validá-los: têm de estar entre 0 e 60, inclusive. Se não estiverem, escreve "Lugares inválidos". Onde entra a nova condição na cadeia, e porquê? Encontra um par de valores que mostre o que corre mal se a puseres no sítio errado. Se os lugares e as pessoas estiverem os dois errados, que mensagem aparece? Justifica a escolha.
 
-c) O armazém passa a aceitar pedidos em parte. Se o pedido não couber todo na carrinha, a carrinha leva as caixas que couberem, e as outras ficam pendentes para a viagem seguinte. Nesse caso, o algoritmo escreve "Aceite em parte: ", seguido do número de caixas que seguem, " caixas; ficam pendentes ", e do número de caixas que ficam. Escreve a nova versão e testa-a com a carrinha cheia, capacidade livre 0, e um pedido de 5 caixas. A mensagem faz sentido? Se não fizer, o que mudavas?
+c) Um grupo que não caiba todo passa a dividir-se: entram as pessoas que couberem, e as outras esperam pela viagem seguinte. O algoritmo escreve "Entram ", o número das que entram, ", esperam " e o número das que esperam. Escreve a nova versão e testa-a com o teleférico cheio e um grupo de 5 pessoas. A mensagem faz sentido? Se não fizer, o que mudavas?
 
 Rever: [Validar os dados antes de os usar](../03-decisoes-e-validacao.md#validar-os-dados-antes-de-os-usar), [Seleção encadeada](../03-decisoes-e-validacao.md#seleção-encadeada) e, para a mensagem com contas da alínea c), [Ler e escrever](../02-pseudocodigo.md#ler-e-escrever), no guia 02.
 
 ### Desafio 2: O contrário de uma condição com `e` ou com `ou`
 
-a) Uma encomenda é entregue pela carrinha da loja se a zona de entrega for a 1 ou a 2: `zona == 1 ou zona == 2`. Escreve, sem usar `não`, a condição de uma encomenda que não é entregue pela carrinha.
+a) Cada Pokémon tem um tipo, como fogo, água ou planta. Num treino, só entram os de fogo ou os de água: `tipo == "fogo" ou tipo == "água"`. Escreve, sem usar `não`, a condição de um Pokémon que não entra no treino.
 
-b) Um artigo vai para a montra da papelaria se houver stock e se custar 5 euros ou menos. O preço guarda-se em cêntimos, e a condição é `stock > 0 e precoEmCentimos <= 500`. Escreve, sem usar `não`, a condição de um artigo que não vai para a montra.
+b) Um Pokémon combate se estiver no nível 20 ou acima e se ainda tiver vida: `nivel >= 20 e vida > 0`. Escreve, sem usar `não`, a condição de um Pokémon que não combate.
 
-c) Confirma as duas respostas com valores. Na alínea a), com `zona` a valer 2 e a valer 3. Na alínea b), com `stock` 7 e `precoEmCentimos` 300, com `stock` 0 e `precoEmCentimos` 300, e com `stock` 7 e `precoEmCentimos` 800. Em cada caso, a condição original e a tua têm de dar resultados opostos.
+c) Confirma as duas respostas com valores. Na alínea a), com `tipo` a valer `"água"` e a valer `"planta"`. Na alínea b), com nível 20 e 30 de vida, com nível 20 e 0 de vida, e com nível 19 e 30 de vida. Em cada caso, a condição original e a tua têm de dar resultados opostos.
 
 Rever: [Operador `não`](../03-decisoes-e-validacao.md#operador-não) e [O contrário de um intervalo](../03-decisoes-e-validacao.md#o-contrário-de-um-intervalo).
 
 <details>
 <summary>Pista</summary>
 
-Se na alínea a) escreveste `zona != 1 ou zona != 2`, calcula-a com a zona 2. Dá o contrário da original?
+Se na alínea a) escreveste `tipo != "fogo" ou tipo != "água"`, calcula-a com o tipo água. Dá o contrário da original?
 
 </details>
 
 ### Desafio 3: Limites que a frase não diz
 
-a) Uma encomenda é de tamanho médio quando o número de unidades tem três algarismos. Variável: `unidades`, um inteiro positivo. A frase não diz nenhum número. Descobre os dois limites e explica numa frase como chegaste a eles.
+a) Um Pokémon entra no torneio dos médios quando o nível tem dois algarismos. Variável: `nivel`, um inteiro a partir de 1. A frase não diz nenhum número. Descobre os dois limites e explica numa frase como chegaste a eles.
 
-b) Escreve a condição de uma encomenda de tamanho médio e os seis casos de teste, cada um com o resultado da condição.
+b) Escreve a condição de um Pokémon do torneio dos médios e os seis casos de teste, cada um com o resultado da condição.
 
-c) Volta à regra das compras da alínea d) do exercício 3. Há quatro respostas possíveis à tua pergunta, conforme o 10 e o 20 contem ou não. Para cada uma, escreve a condição que usarias.
+c) Volta à regra da skin, na alínea d) do exercício 9. Há quatro respostas possíveis à tua pergunta, conforme o 10 e o 20 contem ou não. Para cada uma, escreve a condição que usarias.
 
 Rever: [Intervalos](../03-decisoes-e-validacao.md#intervalos) e [Fronteiras e casos de teste](../03-decisoes-e-validacao.md#fronteiras-e-casos-de-teste).
 
 <details>
 <summary>Pista</summary>
 
-Na alínea a), qual é o menor número que se escreve com três algarismos? E o maior?
+Na alínea a), qual é o menor número que se escreve com dois algarismos? E o maior?
 
 </details>
 
 ### Desafio 4: Quatro versões do mesmo algoritmo
 
-> Uma loja online de material escolar cobra portes de envio às encomendas de valor inferior a 5000 cêntimos. A partir de 5000 cêntimos, inclusive, os portes são grátis. O valor da encomenda é um número inteiro de cêntimos e tem de ser maior do que zero. Se não for, o algoritmo escreve "Valor inválido". As outras duas mensagens são "Paga portes" e "Portes grátis".
+> Uma aplicação entrega comida em casa. Os pedidos de valor inferior a 1500 cêntimos pagam a entrega. A partir de 1500 cêntimos, inclusive, a entrega é grátis. O valor do pedido é um número inteiro de cêntimos e tem de ser maior do que zero. Se não for, o algoritmo escreve "Valor inválido". As outras duas mensagens são "Paga entrega" e "Entrega grátis".
 
-a) Antes de leres as versões, constrói a tabela de casos esperados deste problema, a partir do enunciado. Usa os valores abaixo, no e acima de cada limite.
+a) Antes de leres as versões, constrói a tabela de casos esperados deste problema, com os três casos de cada limite.
 
-Quatro alunos escreveram quatro versões do algoritmo. Pode haver versões certas e versões erradas. As versões são diferentes só na seleção. Todas começam com estas três linhas, e a seleção de cada versão vem logo a seguir:
+Quatro alunos escreveram quatro versões do algoritmo. Pode haver versões certas e versões erradas. Todas começam com estas três linhas, e a seleção de cada versão vem logo a seguir:
 
 ```text
-const LIMITE_PORTES_GRATIS = 5000
-Escreve: "Valor da encomenda em cêntimos? "
-int valorEncomenda = ler valor
+const LIMITE_ENTREGA_GRATIS = 1500
+Escreve: "Valor do pedido em cêntimos? "
+int valorPedido = ler valor
 ```
 
 Versão A:
 
 ```text
-Se valorEncomenda < 0
+Se valorPedido < 0
     Escreve: "Valor inválido"
-Senão se valorEncomenda < LIMITE_PORTES_GRATIS
-    Escreve: "Paga portes"
+Senão se valorPedido < LIMITE_ENTREGA_GRATIS
+    Escreve: "Paga entrega"
 Senão
-    Escreve: "Portes grátis"
+    Escreve: "Entrega grátis"
 ```
 
 Versão B:
 
 ```text
-Se valorEncomenda <= 0
+Se valorPedido <= 0
     Escreve: "Valor inválido"
-Senão se valorEncomenda < LIMITE_PORTES_GRATIS
-    Escreve: "Paga portes"
-Senão se valorEncomenda > LIMITE_PORTES_GRATIS
-    Escreve: "Portes grátis"
+Senão se valorPedido < LIMITE_ENTREGA_GRATIS
+    Escreve: "Paga entrega"
+Senão se valorPedido > LIMITE_ENTREGA_GRATIS
+    Escreve: "Entrega grátis"
 ```
 
 Versão C:
 
 ```text
-Se valorEncomenda >= LIMITE_PORTES_GRATIS
-    Escreve: "Portes grátis"
-Senão se valorEncomenda <= 0
+Se valorPedido >= LIMITE_ENTREGA_GRATIS
+    Escreve: "Entrega grátis"
+Senão se valorPedido <= 0
     Escreve: "Valor inválido"
 Senão
-    Escreve: "Paga portes"
+    Escreve: "Paga entrega"
 ```
 
 Versão D:
 
 ```text
-Se valorEncomenda <= 0
+Se valorPedido <= 0
     Escreve: "Valor inválido"
-Senão se não (valorEncomenda > LIMITE_PORTES_GRATIS)
-    Escreve: "Paga portes"
+Senão se não (valorPedido > LIMITE_ENTREGA_GRATIS)
+    Escreve: "Paga entrega"
 Senão
-    Escreve: "Portes grátis"
+    Escreve: "Entrega grátis"
 ```
 
-b) Faz o trace de cada versão com os casos da tua tabela. Para cada versão, diz se está certa ou errada. Se estiver errada, indica uma entrada que o mostre, o que a versão escreve com essa entrada e o que devia escrever. Diz também qual é a condição responsável. Se achares que está certa, diz com que casos a testaste.
+b) Segue cada versão com os casos da tua tabela e diz se está certa ou errada. Se estiver errada, indica uma entrada que o mostre, o que a versão escreve, o que devia escrever e a condição responsável.
 
 c) Uma das versões não segue o conselho do guia de pôr a validação em primeiro lugar. Está errada por causa disso? Justifica com os casos que testaste, e explica porque é que o conselho do guia continua a ser bom.
 
@@ -239,19 +354,19 @@ Rever: [Fronteiras e casos de teste](../03-decisoes-e-validacao.md#fronteiras-e-
 <details>
 <summary>Pista</summary>
 
-Não tentes adivinhar o erro a olhar para o código. Faz o trace de cada versão com todos os casos da tua tabela e compara o resultado com o esperado, linha a linha. Para a versão D, escreve a condição do `não` sem o `não`, com a tabela das contrárias do guia. Depois compara-a com a que devia estar lá.
+Não tentes adivinhar o erro a olhar para o código. Segue cada versão com todos os casos da tua tabela e compara o resultado com o esperado, linha a linha. Para a versão D, escreve a condição sem o `não`, com a tabela das contrárias do guia, antes de a seguires.
 
 </details>
 
 ## Critérios de conclusão
 
-- Calculei cada condição com os valores substituídos e as contas à vista.
-- Nas condições com `e` e com `ou`, calculei cada parte antes de as juntar.
-- Escrevi os intervalos com `e` e as condições de recusa com `ou`, com cada extremo incluído ou excluído conforme a regra.
-- Assinalei a regra ambígua em vez de adivinhar os extremos.
-- Fiz a reta, a árvore de casos e a tabela de casos esperados antes de escrever o algoritmo.
-- A minha tabela tem casos abaixo, no e acima de cada limite, e pelo menos um caso por cada ponta da árvore.
-- Pus a validação antes de usar os valores.
-- Segui o meu algoritmo com os quatro casos do exercício 5, e cada um chegou, por um só ramo, à mensagem esperada.
+- Calculei cada condição com os valores substituídos, e cada parte antes de as juntar com `e` ou com `ou`.
+- Os algoritmos dos exercícios 2, 3, 4, 6, 8 e 10 dão o que o enunciado pede em todos os casos.
+- Escrevi os intervalos com `e` e o contrário deles com `ou`, com cada limite do lado que a regra diz.
+- Assinalei a regra ambígua em vez de adivinhar os limites.
+- O relatório do exercício 11 tem o caso, a causa e o que mudei, antes e depois.
+- Fiz a reta, a árvore de casos e a tabela de casos esperados antes do algoritmo do teleférico, que começa pela validação.
+- Segui o algoritmo do teleférico com os quatro casos, e cada um chegou, por um só ramo, à mensagem esperada.
+- Entrego a folha com os exercícios 1 a 13.
 
 ![Rodapé](../../imagens/rodape.png)

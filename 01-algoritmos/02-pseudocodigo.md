@@ -20,7 +20,7 @@ Usa o contrato e o estado do tema 01. Rever: [O contrato do problema](01-do-prob
 10. [Sequência](#sequência)
 11. [A forma do pseudocódigo nas aulas](#a-forma-do-pseudocódigo-nas-aulas)
 12. [A tabela de trace](#a-tabela-de-trace)
-13. [Exemplo guiado: as caixas de cadernos](#exemplo-guiado-as-caixas-de-cadernos)
+13. [Exemplo guiado: os doces do Pidgey](#exemplo-guiado-os-doces-do-pidgey)
 
 ## Uma notação própria para algoritmos
 
@@ -32,7 +32,7 @@ O **pseudocódigo** fica a meio caminho. É texto escrito com um vocabulário pe
 
 ## Variáveis e estado
 
-Na papelaria do guia 01, o estado era uma fotografia: "senha 14 ao balcão, 6 pessoas à espera". Com o pseudocódigo, cada parte dessa fotografia ganha um nome. `senhaAtual` vale 14, e `pessoasAEspera` vale 6.
+Nos jogos de Pokémon, os jogadores são treinadores: apanham umas criaturas, os Pokémon, e treinam-nas. No Centro Pokémon do guia 01, onde as levam a curar, o estado era uma fotografia: "senha 14 ao balcão, 6 pessoas à espera". Com o pseudocódigo, cada parte dessa fotografia ganha um nome. `senhaAtual` vale 14, e `pessoasAEspera` vale 6.
 
 ```mermaid
 graph LR
@@ -41,9 +41,9 @@ graph LR
 
 Uma **variável** é um espaço com um nome, onde se guarda um valor que pode mudar enquanto o algoritmo é executado. Imagina uma caixa com uma etiqueta. A etiqueta é o nome e não muda. O conteúdo é o valor e pode ser trocado. Quando entra um valor novo, o antigo sai e não fica guardado em lado nenhum.
 
-O estado de um algoritmo, num momento, passa a ser o valor de todas as suas variáveis nesse momento. Cada instrução que muda uma variável muda o estado. Para saber o que uma instrução fez, compara o estado antes e depois dela.
+O estado de um algoritmo, num momento, passa a ser o valor de todas as suas variáveis nesse momento. Cada instrução que muda uma variável muda o estado.
 
-O nome deve dizer o que a variável guarda: `caixasCompletas` diz, e `x` ou `aux` não dizem. Nos algoritmos desta disciplina, os nomes das variáveis seguem três regras:
+O nome deve dizer o que a variável guarda: `docesQueSobram` diz, e `x` não diz. Nos algoritmos desta disciplina, os nomes das variáveis seguem três regras:
 
 - começam por letra minúscula;
 - não têm espaços: as palavras juntam-se, e cada uma a partir da segunda começa por maiúscula, como em `precoEmCentimos`;
@@ -51,66 +51,66 @@ O nome deve dizer o que a variável guarda: `caixasCompletas` diz, e `x` ou `aux
 
 ## Tipos de dados
 
-Um número de caixas nunca é 2,5, e com o nome de um cliente não se fazem contas. Cada variável guarda valores de um **tipo**, que decide que valores são possíveis e o que se pode fazer com eles. Nas aulas usam-se quatro:
+Uma equipa nunca tem 2,5 Pokémon, e com o nome de um treinador não se fazem contas. Cada variável guarda valores de um **tipo**, que decide que valores são possíveis e o que se pode fazer com eles. Nas aulas usam-se quatro:
 
 | Tipo | Guarda | Exemplos | O que se faz com ele |
 | --- | --- | --- | --- |
 | `int` | números inteiros | `12`, `0`, `-3` | contas com unidades inteiras |
 | `float` | números com parte decimal | `1.5`, `0.75` | contas em que a parte decimal interessa |
-| `string` | texto, entre aspas | `"Ana"`, `"caderno A4"` | mostrar e guardar; não se fazem contas |
+| `string` | texto, entre aspas | `"Ana"`, `"Pikachu"` | mostrar e guardar; não se fazem contas |
 | `bool` | só um de dois valores | `true` (verdadeiro), `false` (falso) | guardar a resposta a uma pergunta de sim ou não |
 
-No pseudocódigo e nas tabelas, a parte decimal separa-se com um ponto, `1.5`, como nas linguagens de programação. No texto em português continua a vírgula, 1,5.
+No pseudocódigo e nas tabelas, a parte decimal separa-se com um ponto, `1.5`, e no texto em português continua a vírgula, 1,5.
 
-O tipo escolhe-se pelo que o valor representa e pelo que vais fazer com ele, e não pelo aspeto. Um número de alunos é um `int`, porque não há meio aluno. Um peso em quilogramas e uma média são `float`. O nome de um fornecedor é uma `string`. "A encomenda já foi paga?" é um `bool`: uma variável `pago` com `false` guarda que ainda não foi.
+O tipo escolhe-se pelo que o valor representa e pelo que vais fazer com ele, e não pelo aspeto. Um número de alunos é um `int`, porque não há meio aluno. Um peso em quilogramas e uma média são `float`. O nome de um Pokémon é uma `string`. "O jogo está guardado?" é um `bool`: uma variável `jogoGuardado` com `false` diz que ainda não está.
 
-O dinheiro guarda-se em cêntimos, num `int`: 3,49 euros são 349 cêntimos. Os computadores guardam muitos números com parte decimal com pequenos erros de aproximação. Num preço, nem um erro pequeno se aceita, e com cêntimos inteiros as contas dão sempre o valor exato.
+O dinheiro guarda-se em cêntimos, num `int`: 3,49 euros são 349 cêntimos. Quando um número tem parte decimal, o computador guarda-o muitas vezes com um pequeno erro. Num preço, nem um erro pequeno se aceita, e com cêntimos inteiros as contas dão sempre o valor exato.
 
-Um número de telefone, como 912345678, só tem algarismos e é uma `string`. Ninguém soma dois telefones. Guardado como número, um telefone que começasse por 0 perdia esse zero, e não se podia escrever o + do indicativo, como em +351. Na dúvida, pergunta: vou fazer contas com este valor? Se não, é quase sempre uma `string`.
+Um número de telefone só tem algarismos e é uma `string`, porque ninguém soma dois telefones. Guardado como número, perdia um zero que tivesse à esquerda e não podia ter o + de +351. Na dúvida, pergunta: vou fazer contas com este valor? Se não, é quase sempre uma `string`.
 
-Repara também nas aspas. `12` é um número, e `"12"` é um texto com dois caracteres, o 1 e o 2. Com aspas, é texto; sem aspas, é um número ou o nome de uma variável.
+As aspas também contam. `12` é um número, e `"12"` é um texto com dois caracteres, o 1 e o 2. Com aspas, é texto; sem aspas, é um número, um nome, `true` ou `false`.
 
 <details>
 <summary>Para ires mais longe: de onde vêm os nomes dos tipos</summary>
 
-Os nomes vêm do inglês. `int` vem de *integer*, que quer dizer inteiro. `float` vem de *floating point*, "vírgula flutuante", a forma como o computador guarda os números com parte decimal. `string` quer dizer "fio": um texto é uma fila de caracteres, como as contas de um colar. `bool` vem de George Boole, um matemático inglês do século XIX que estudou a lógica do verdadeiro e do falso. Em Python, os tipos chamam-se `int`, `float`, `str` e `bool`, e os valores lógicos escrevem-se com maiúscula, `True` e `False`.
+Os nomes vêm do inglês. `int` vem de *integer*, que quer dizer inteiro. `float` vem de *floating point*, "vírgula flutuante", a forma como o computador guarda os números com parte decimal. `string` quer dizer "fio": um texto é uma fila de caracteres, como as missangas de um colar. `bool` vem de George Boole, um matemático inglês do século XIX que estudou a lógica do verdadeiro e do falso. Em Python, os tipos chamam-se `int`, `float`, `str` e `bool`, e os valores lógicos escrevem-se com maiúscula, `True` e `False`.
 
 </details>
 
 ## Constantes
 
-Uma caixa do fornecedor leva sempre 12 cadernos. Esse 12 é uma regra do problema, e não um dado que muda de encomenda para encomenda. Escrito solto numa conta, ninguém sabe o que quer dizer: tanto podiam ser os meses do ano como uma idade.
+O Pidgey é um Pokémon pequeno, em forma de pássaro. Cada um que apanhas dá-te doces e, com 12 doces, um Pidgey evolui, isto é, passa a um Pokémon mais forte. Esse 12 é uma regra do jogo, e não um dado que muda de jogador para jogador. Escrito solto numa conta, ninguém sabe o que quer dizer: tanto podiam ser os meses do ano como uma idade.
 
 Uma **constante** é um valor com nome que não muda durante o algoritmo. Cria-se numa linha própria, no início, antes de ser usada, com a palavra `const` à frente:
 
 ```text
-const UNIDADES_POR_CAIXA = 12
+const DOCES_POR_EVOLUCAO = 12
 ```
 
-Lê-se "a constante UNIDADES_POR_CAIXA vale 12". O nome escreve-se em maiúsculas, com traço baixo entre as palavras, para se distinguir das variáveis à primeira vista. A constante não leva tipo, porque o tipo vê-se pelo valor: `12` é um `int`.
+Lê-se "a constante DOCES_POR_EVOLUCAO vale 12". O nome escreve-se em maiúsculas, com traço baixo entre as palavras, para se distinguir das variáveis à primeira vista. A constante não leva tipo, porque o valor dela está à vista na mesma linha: `12` é um `int`.
 
-Dar nome ao valor traz duas vantagens. A primeira é que se percebe o que o número significa. A segunda é que, se o fornecedor passar a caixas de 24, muda-se uma linha, e o resto do algoritmo fica igual. Sem a constante, terias de procurar todos os 12 espalhados pelo algoritmo, com o risco de esquecer um.
+O nome diz o que o número significa. E, se o jogo passar a pedir 15 doces, muda-se uma linha, e o resto do algoritmo fica igual. Sem a constante, terias de procurar todos os 12 espalhados pelo algoritmo, com o risco de esquecer um.
 
-A constante recebe o valor na linha do `const` e nunca mais. Uma instrução que lhe dê outro valor a meio do algoritmo está errada, porque ela deixava de ser constante.
+A constante recebe o valor na linha do `const` e nunca mais. Uma instrução que lhe dê outro valor a meio do algoritmo está errada.
 
 ## Onde nasce uma variável, e com que tipo
 
 Antes de guardar um valor, é preciso dizer que a variável existe. Dizer o nome, o tipo e o valor com que ela começa chama-se **declarar** a variável. Nas aulas, declara-se na linha onde a variável aparece pela primeira vez, com o tipo à frente do nome:
 
 ```text
-int caixas = 5
-caixas = 8
+int pidgeys = 7
+pidgeys = 8
 ```
 
-A primeira linha lê-se "nasce a variável `caixas`, do tipo `int`, e recebe 5". O sinal `=` quer dizer "recebe": o valor da direita vai para a variável da esquerda. A segunda linha não leva `int`, porque `caixas` já existe, e só lhe muda o valor para 8. Se escrevesses `int caixas = 8`, parecia que nascia uma segunda variável com o mesmo nome.
+A primeira linha lê-se "nasce a variável `pidgeys`, do tipo `int`, e recebe 7". O sinal `=` quer dizer "recebe": o valor da direita vai para a variável da esquerda. A segunda linha não leva `int`, porque `pidgeys` já existe, e só lhe muda o valor para 8. Se escrevesses `int pidgeys = 8`, parecia que nascia uma segunda variável com o mesmo nome.
 
-Escrever o tipo obriga-te a decidir que valores a variável aceita, como o contrato já fazia com as entradas e as saídas. E deixa-o à vista: para saber de que tipo é uma variável, procuras a linha onde ela nasce. Também ajuda a apanhar enganos. Se nasceu `cadernos` e mais abaixo aparece `caderno`, sem o s, esse nome não nasceu em lado nenhum.
+O tipo à frente deixa à vista que valores a variável aceita: para o saber, procuras a linha onde ela nasce. Também ajuda a apanhar enganos. Se nasceu `pidgeys` e mais abaixo aparece `pidgey`, sem o s, esse nome não nasceu em lado nenhum.
 
 ## Atribuição: dar um valor não é perguntar se é igual
 
 Em matemática, x = 3 é uma afirmação: x e 3 são a mesma coisa, sempre. Num algoritmo, o `=` é uma ordem, executada num momento.
 
-**Atribuir** é dar um valor a uma variável. Escreve-se com um só `=`, com a variável à esquerda e o valor à direita, e lê-se "recebe". A atribuição faz-se em duas fases, por esta ordem:
+**Atribuir** é dar um valor a uma variável, com um só `=`. A atribuição faz-se em duas fases, por esta ordem:
 
 1. calcula-se o lado direito, com os valores que as variáveis têm nesse momento;
 2. guarda-se o resultado na variável da esquerda, e o valor antigo perde-se.
@@ -126,28 +126,28 @@ Do lado esquerdo do `=` está sempre uma só variável, porque é lá que o valo
 
 ### A atribuição copia o valor
 
-Para ver o efeito de cada linha, usa-se uma tabela com uma coluna por variável e uma linha por instrução. Cada linha mostra os valores depois dessa instrução, e o passo 0 é o momento antes de começar. Antes de uma variável nascer, a tabela diz "sem valor". A última coluna diz o que aparece no ecrã, e aqui fica "nada", porque nenhuma destas linhas mostra alguma coisa. O `*` é o sinal de multiplicar.
+Num fim de semana especial, um jogo dá os pontos a dobrar. O `*` é o sinal de multiplicar:
 
 ```text
-int quantidade = 4
-int total = quantidade * 250
-quantidade = 6
+int pontos = 40
+int total = pontos * 2
+pontos = 60
 ```
 
-Prevê: quanto vale `total` no fim?
+Na tabela, cada linha mostra os valores depois de uma instrução, e o passo 0 é o momento antes de começar. "Sem valor" quer dizer que a variável ainda não nasceu. A última coluna diz o que aparece no ecrã, e aqui nenhuma instrução escreve nada. Prevê: quanto vale `total` no fim?
 
-| Passo | Instrução executada | quantidade | total | Ecrã |
+| Passo | Instrução executada | pontos | total | Ecrã |
 | ---: | --- | ---: | ---: | --- |
 | 0 | antes de começar | sem valor | sem valor | nada |
-| 1 | `int quantidade = 4` | 4 | sem valor | nada |
-| 2 | `int total = quantidade * 250` | 4 | 1000 | nada |
-| 3 | `quantidade = 6` | 6 | 1000 | nada |
+| 1 | `int pontos = 40` | 40 | sem valor | nada |
+| 2 | `int total = pontos * 2` | 40 | 80 | nada |
+| 3 | `pontos = 60` | 60 | 80 | nada |
 
-`total` fica com 1000. A conta fez-se uma vez, no passo 2, com a quantidade que havia nesse momento. Para ter o total das 6 unidades, é preciso escrever outra vez `total = quantidade * 250`, depois de mudar a quantidade.
+`total` fica com 80. A conta fez-se uma vez, no passo 2, com os pontos que havia nesse momento. Para ter o dobro de 60, é preciso escrever outra vez `total = pontos * 2`, depois de mudar os pontos.
 
 ### O valor antigo perde-se
 
-Com `a` a valer 4 e `b` a valer 9, estas linhas parecem trocar os dois valores:
+As variáveis deste exemplo só servem para trocar valores, e por isso chamam-se `a` e `b`. Com `a` a valer 4 e `b` a valer 9, estas linhas parecem fazer a troca:
 
 ```text
 int a = 4
@@ -168,9 +168,9 @@ As duas ficam com 9. No passo 3, `a` recebe o 9, e o 4 perde-se. No passo 4, `b`
 
 ### Comparar não é atribuir
 
-**Comparar** é perguntar se dois valores são iguais, ou se um é maior do que o outro. A resposta é `true` ou `false`, e a variável comparada não muda. A pergunta "são iguais?" escreve-se com dois sinais de igual, `==`. `caixas == 5` lê-se "caixas é igual a 5?". Com `caixas` a 5, dá `true`; com 2, dá `false`. Em nenhum dos casos `caixas` muda.
+**Comparar** é perguntar se dois valores são iguais, ou se um é maior do que o outro. A resposta é `true` ou `false`, e a variável comparada não muda. A pergunta "são iguais?" escreve-se com dois sinais de igual, `==`. `doces == 12` lê-se "doces é igual a 12?". Com `doces` a 12, dá `true`; com 5, dá `false`. Em nenhum dos casos `doces` muda.
 
-Uma comparação só é útil dentro de uma decisão, como "se `caixas` for igual a 5, faz isto". Neste tema, basta distingui-la de uma atribuição:
+As comparações usam-se nas decisões, que são o tema 03. Aqui, basta distingui-las de uma atribuição:
 
 | Aspeto | Atribuição | Comparação |
 | --- | --- | --- |
@@ -180,7 +180,7 @@ Uma comparação só é útil dentro de uma decisão, como "se `caixas` for igua
 | Muda a variável | sim | não |
 | Resultado | `total` fica com mais 1 | `false`, seja qual for o valor de `total` |
 
-Um sinal a mais transforma uma ordem numa pergunta, e o algoritmo fica com ar de certo sem fazer o que devia. Na dúvida, lê a linha por palavras. Se diz "recebe", é um sinal; se pergunta "é igual a?", são dois.
+Na dúvida, lê a linha por palavras. Se diz "recebe", é um sinal; se pergunta "é igual a?", são dois.
 
 ## Ler e escrever
 
@@ -189,29 +189,29 @@ O contrato tem entradas e saídas, e o pseudocódigo tem uma forma para cada uma
 Para receber um valor de fora, escrito por uma pessoa no teclado, usa-se `ler valor`, do lado direito de uma atribuição:
 
 ```text
-int cadernos = ler valor
+int doces = ler valor
 ```
 
-Lê-se "nasce `cadernos`, do tipo `int`, e recebe o valor que a pessoa escrever". Ler é uma atribuição em que o valor vem de fora. Cada `ler valor` lê um só valor, e por isso dois valores leem-se em duas linhas. Por agora, os algoritmos partem do princípio de que a pessoa escreve um valor que o contrato aceita.
+Lê-se "nasce `doces`, do tipo `int`, e recebe o valor que a pessoa escrever". Cada `ler valor` lê um só valor, e por isso dois valores leem-se em duas linhas. Por agora, os algoritmos partem do princípio de que a pessoa escreve um valor que o contrato aceita.
 
-Para mostrar alguma coisa a quem usa o algoritmo, usa-se `Escreve:`, seguido do que se quer mostrar, com as partes separadas por vírgulas. O que está entre aspas aparece tal e qual. O que está sem aspas é uma variável ou uma conta, e aparece o seu valor. Os dois pontos de `Escreve:` fazem parte da instrução e não aparecem no ecrã.
+Para mostrar alguma coisa a quem usa o algoritmo, usa-se `Escreve:`, seguido do que se quer mostrar. As partes separam-se por vírgulas, que não aparecem no ecrã. O que está entre aspas aparece tal e qual. O que está sem aspas é uma variável ou uma conta, e aparece o seu valor. Os dois pontos de `Escreve:` fazem parte da instrução e não aparecem no ecrã.
 
-Prevê o que aparece no ecrã com `caixas` a valer 2, antes de leres a coluna da direita:
+Uma poção dá vida a um Pokémon ferido. Prevê o que aparece no ecrã com `pocoes` a valer 2, antes de leres a coluna da direita:
 
 | Instrução | O que aparece no ecrã |
 | --- | --- |
-| `Escreve: "caixas"` | caixas |
-| `Escreve: caixas` | 2 |
-| `Escreve: "Caixas completas: ", caixas` | Caixas completas: 2 |
-| `Escreve: "Vão", caixas, "caixas"` | Vão2caixas |
+| `Escreve: "pocoes"` | pocoes |
+| `Escreve: pocoes` | 2 |
+| `Escreve: "Poções: ", pocoes` | Poções: 2 |
+| `Escreve: "Tens", pocoes, "poções"` | Tens2poções |
 
-Na última linha faltam os espaços dentro das aspas, e as palavras saem coladas ao número. O algoritmo escreve exatamente o que lhe mandas, e nada mais. `Escreve: "Vão ", caixas, " caixas"` mostra "Vão 2 caixas".
+Na última linha faltam os espaços dentro das aspas, e as palavras saem coladas ao número. O algoritmo escreve exatamente o que lhe mandas, e nada mais. `Escreve: "Tens ", pocoes, " poções"` mostra "Tens 2 poções".
 
-Antes de cada `ler valor`, escreve-se quase sempre um `Escreve:` com a pergunta. Sem ela, a pessoa fica a olhar para um ecrã parado, sem saber que o algoritmo espera por ela. O espaço antes da aspa final, como em `"Quantos cadernos? "`, separa a pergunta da resposta.
+Antes de cada `ler valor`, escreve-se quase sempre um `Escreve:` com a pergunta. Sem ela, a pessoa fica a olhar para um ecrã parado, sem saber que o algoritmo espera por ela. O espaço antes da aspa final, como em `"Quantos doces tens? "`, separa a pergunta da resposta.
 
 ## Expressões aritméticas
 
-Para saber quantos lugares tem uma sala com 6 mesas de 4 lugares, é preciso uma conta. Uma **expressão** é uma conta escrita no algoritmo, como `mesas * LUGARES_POR_MESA`, feita de valores, nomes e operadores. Um **operador** é o sinal ou a palavra que diz que conta se faz:
+Cada Pidgey que apanhas dá 3 doces. Para saber quantos doces dão 7 Pidgey, é preciso uma conta. Uma **expressão** é uma conta escrita no algoritmo, como `pidgeys * DOCES_POR_CAPTURA`, feita de valores, nomes e operadores. Um **operador** é o sinal ou a palavra que diz que conta se faz:
 
 | Operador | O que faz | Exemplo | Resultado |
 | --- | --- | --- | ---: |
@@ -226,36 +226,28 @@ O "x" não serve para multiplicar, porque podia ser o nome de uma variável.
 
 ### `div` e `resto`
 
-`div` e `resto` são as contas de dividir da primária, antes dos números decimais. Prevê: com 17 cadernos, quantas caixas de 5 se enchem, e quantos cadernos sobram? Enchem-se 3 caixas, com 15 cadernos, e sobram 2:
+Uma equipa completa tem 6 Pokémon. Com 17, enchem-se 2 equipas, que levam 12, e sobram 5:
 
 ```text
-[ooooo] [ooooo] [ooooo]  o o
- caixa   caixa   caixa   soltos
+[oooooo] [oooooo]  o o o o o
+ equipa   equipa    sobram
 ```
 
-Em pseudocódigo, `17 div 5` dá `3`, e `17 resto 5` dá `2`.
+Em pseudocódigo, `17 div 6` dá `2`, e `17 resto 6` dá `5`. O número que se divide fica sempre à esquerda.
 
-As duas contas confirmam-se juntas: o divisor vezes o `div`, mais o `resto`, dá o número de partida. Aqui, 5 vezes 3, mais 2, dá 17. E o resto é sempre mais pequeno do que o divisor: se sobrassem 5 cadernos, cabia mais uma caixa.
+As duas contas confirmam-se juntas: o divisor vezes o `div`, mais o `resto`, dá o número de partida. Aqui, 6 vezes 2, mais 5, dá 17. E o resto é sempre mais pequeno do que o divisor: se sobrassem 6 Pokémon, enchia-se mais uma equipa.
 
-Há dois casos que enganam. Num múltiplo exato, o resto é zero: `12 div 12` dá `1`, e `12 resto 12` dá `0`. Com um número mais pequeno do que o divisor, não cabe nenhuma vez e sobra tudo. `5 div 12` dá `0`, e `5 resto 12` dá `5`, e não 7. O número que se divide fica sempre à esquerda.
+Há dois casos que enganam. Num múltiplo exato, o resto é zero: `12 div 6` dá `2`, e `12 resto 6` dá `0`. Com um número mais pequeno do que o divisor, sobra tudo: `4 div 6` dá `0`, e `4 resto 6` dá `4`, e não 2.
 
 ### `/` contra `div`
 
-Entre dois `int`, as contas com `+`, `-`, `*`, `div` e `resto` dão sempre um `int`. A divisão com `/` dá o resultado completo, com parte decimal, e é sempre um `float`, mesmo quando é exata: `6 / 2` dá `3.0`. Uma conta que mistura um `int` com um `float` também dá um `float`: `2 + 0.5` dá `2.5`.
+Entre dois `int`, as contas com `+`, `-`, `*`, `div` e `resto` dão sempre um `int`. A divisão com `/` dá sempre um `float`, mesmo quando é exata: `6 / 2` dá `3.0`. Uma conta que mistura um `int` com um `float` também dá um `float`: `2 + 0.5` dá `2.5`.
 
-Usa `div` e `resto` quando a parte decimal não faz sentido, como em caixas, pessoas ou senhas. Usa `/` quando ela interessa, como numa média ou numa percentagem.
+Usa `div` e `resto` quando a parte decimal não faz sentido, como em equipas, pessoas ou senhas. Usa `/` quando ela interessa, como numa média ou numa percentagem.
 
 ### A ordem das operações
 
-A ordem é a da matemática:
-
-| Ordem | O que se faz |
-| ---: | --- |
-| 1.º | o que está entre parênteses |
-| 2.º | `*`, `/`, `div` e `resto` |
-| 3.º | `+` e `-` |
-
-Entre operações do mesmo nível, faz-se da esquerda para a direita.
+A ordem é a da matemática. Primeiro faz-se o que está entre parênteses, depois `*`, `/`, `div` e `resto`, e no fim `+` e `-`. Entre operações do mesmo nível, faz-se da esquerda para a direita.
 
 | Expressão | Dá | Porquê |
 | --- | ---: | --- |
@@ -264,7 +256,7 @@ Entre operações do mesmo nível, faz-se da esquerda para a direita.
 | `20 - 8 - 2` | `10` | Da esquerda para a direita: 20 menos 8, e depois menos 2 |
 | `10 + 7 div 2` | `13` | O `div` faz-se antes da soma: dá 3, mais 10 |
 
-O erro mais frequente aparece nas médias. A média de 14 e 17 é `(14 + 17) / 2`, que dá `15.5`. Sem parênteses, `14 + 17 / 2` divide só o 17 e dá `22.5`, uma média maior do que as duas notas. Sempre que queres dividir uma soma, põe a soma entre parênteses.
+O erro mais frequente aparece nas médias. A média de 14 e 17 é `(14 + 17) / 2`, que dá `15.5`. Sem parênteses, `14 + 17 / 2` divide só o 17 e dá `22.5`, uma média maior do que as duas notas. Para dividir uma soma, põe a soma entre parênteses.
 
 <details>
 <summary>Para ires mais longe: o div e o resto noutros sítios</summary>
@@ -275,14 +267,12 @@ Nas aulas, `div` e `resto` usam-se só com números inteiros. O número da esque
 
 ## Funções predefinidas
 
-Uma papelaria faz 15% de desconto num artigo de 1990 cêntimos. A conta é 1990 vezes 15, a dividir por 100, e dá 298,5 cêntimos. Meio cêntimo não se paga, e a loja arredonda ao cêntimo mais próximo: um valor acabado em ,5 vai para cima. Fica 299.
+Um jogo custa 1990 cêntimos e tem 15% de desconto. A conta do desconto é 1990 vezes 15, a dividir por 100, e dá 298,5 cêntimos. Meio cêntimo não se paga, e a loja arredonda ao cêntimo mais próximo: um valor acabado em ,5 vai para cima. Fica 299.
 
-Para arredondar, não é preciso inventar passos. Uma **função predefinida** é um pedaço de algoritmo que já vem feito, com um nome. Dás-lhe um valor entre parênteses, e ela devolve um resultado, que usas numa conta ou guardas numa variável. O valor que lhe dás chama-se **argumento**. Não precisas de saber como a função trabalha por dentro: chega-te o contrato dela, o que recebe e o que devolve.
-
-O algoritmo do desconto usa a função `arredondar`:
+Para arredondar, usa-se uma **função predefinida**, um pedaço de algoritmo que já vem feito, com um nome. Dás-lhe um valor entre parênteses, o **argumento**, e ela devolve um resultado, que usas numa conta ou guardas numa variável. Não precisas de saber como trabalha por dentro: chega-te o contrato dela, o que recebe e o que devolve. Aqui, a função é `arredondar`:
 
 ```text
-Escreve: "Preço do artigo, em cêntimos? "
+Escreve: "Preço do jogo, em cêntimos? "
 int precoEmCentimos = ler valor
 Escreve: "Percentagem de desconto? "
 int percentagem = ler valor
@@ -293,7 +283,7 @@ Escreve: "Desconto: ", desconto, " cêntimos"
 Escreve: "Preço final: ", precoFinal, " cêntimos"
 ```
 
-A multiplicação e a divisão estão no mesmo nível. Por isso, com 1990 e 15, faz-se primeiro 1990 vezes 15 e só depois a divisão por 100. `descontoExato` fica com 298.5, um `float`, porque vem de uma divisão com `/`. `arredondar` recebe 298.5 e devolve 299, um `int`. O ecrã mostra "Desconto: 299 cêntimos" e "Preço final: 1691 cêntimos". O argumento não muda: `descontoExato` continua com 298.5.
+Com 1990 e 15, `descontoExato` fica com 298.5, um `float`, porque vem de uma divisão com `/`. É só um valor a meio da conta: o dinheiro que se mostra continua em cêntimos inteiros. `arredondar` recebe 298.5 e devolve 299, um `int`. O ecrã mostra "Desconto: 299 cêntimos" e "Preço final: 1691 cêntimos". O argumento não muda: `descontoExato` continua com 298.5.
 
 Há quatro funções predefinidas, e os algoritmos das aulas usam só estas:
 
@@ -304,13 +294,13 @@ Há quatro funções predefinidas, e os algoritmos das aulas usam só estas:
 | `truncar(x)` | a parte inteira, cortando as casas decimais | `truncar(3.9)` dá `3` | `int` |
 | `raiz(x)` | a raiz quadrada; `x` não pode ser negativo | `raiz(25)` dá `5.0` | `float` |
 
-O nome escreve-se em minúsculas, e o argumento vai entre parênteses, logo a seguir. O argumento pode ser um número, uma variável ou uma conta. Em `abs(precoA - precoB)`, faz-se primeiro a subtração, e só depois se aplica a função.
+O nome escreve-se em minúsculas, e o argumento vai entre parênteses, logo a seguir. O argumento pode ser um número, uma variável ou uma conta. Em `abs(nivelA - nivelB)`, faz-se primeiro a subtração, e só depois se aplica a função. A variável que guarda o resultado leva o tipo que a função devolve, mesmo que o valor seja certo: `float lado = raiz(49)`.
 
 Cada uma serve para uma coisa diferente:
 
-- `abs` dá o tamanho de uma diferença, sem o sentido. Um caderno custa 349 cêntimos num fornecedor e 415 noutro: `abs(349 - 415)` e `abs(415 - 349)` dão os dois `66`.
-- `arredondar` dá o inteiro mais próximo, como no desconto. Não arredonda sempre para cima: `arredondar(2.2)` dá `2`. Nenhuma das quatro funções arredonda sempre para cima.
-- `truncar` fica só com as unidades completas. Um trabalho de 2,75 horas tem 2 horas completas: `truncar(2.75)` dá `2`. No desconto, `truncar(298.5)` dava 298, e o cliente perdia um cêntimo.
+- `abs` dá o tamanho de uma diferença, sem o sentido. O nível de um Pokémon sobe à medida que ele combate. Entre um do nível 12 e outro do 19, `abs(12 - 19)` e `abs(19 - 12)` dão os dois `7`.
+- `arredondar` dá o inteiro mais próximo, como no desconto: `arredondar(2.2)` dá `2`. Nenhuma das quatro funções arredonda sempre para cima.
+- `truncar` fica só com as unidades completas. Uma viagem de 2,75 horas tem 2 horas completas: `truncar(2.75)` dá `2`. No desconto, `truncar(298.5)` dava 298, e o cliente perdia um cêntimo.
 - `raiz` dá o lado de um quadrado a partir da área. Uma sala quadrada com 49 metros quadrados tem 7 metros de lado: `raiz(49)` dá `7.0`.
 
 <details>
@@ -329,66 +319,64 @@ Cada uma serve para uma coisa diferente:
 
 Uma receita em que todos os passos se fazem sempre, pela mesma ordem, é uma sequência. Uma **estrutura sequencial** é um conjunto de instruções executadas uma depois da outra, de cima para baixo, cada uma exatamente uma vez. Todos os algoritmos deste guia são assim: fazem os mesmos passos, seja qual for a entrada.
 
-Numa sequência, a ordem importa. Uma instrução só pode usar valores que já existem quando é executada. Por isso, primeiro leem-se os dados, depois fazem-se as contas, e só no fim se escrevem os resultados.
+Numa sequência, a ordem importa, porque uma instrução só pode usar valores que já existem quando é executada. Por isso, primeiro leem-se os dados, depois fazem-se as contas, e só no fim se escrevem os resultados.
 
 Uma receita com "se a massa estiver mole, junta farinha" já não é uma sequência. Tem um passo que umas vezes se faz e outras não. Também não o é uma receita com "bate as claras até ficarem firmes", que repete um gesto sem se saber quantas vezes.
 
 ## A forma do pseudocódigo nas aulas
 
-Livros e vídeos escrevem pseudocódigo de maneiras diferentes, e nenhuma está errada. Nas aulas e nos guias de algoritmos usa-se sempre a mesma, a do quadro. É um vocabulário comum, e não uma lista de regras. Em pseudocódigo não há erros de escrita que façam o algoritmo parar. A forma serve para escreveres depressa e para toda a turma se entender.
+Livros e vídeos escrevem pseudocódigo de maneiras diferentes, e nenhuma está errada. Nas aulas usa-se sempre a do quadro, para toda a turma se entender. Em pseudocódigo, um erro de escrita não faz o algoritmo parar.
 
 ### Frases claras também valem
 
 Se não te lembrares de como se escreve uma linha, escreve-a em frases. Um algoritmo em frases claras vale tanto como um em pseudocódigo, desde que não deixe dúvidas. Faz a cada frase três perguntas: diz quanto? Diz que conta se faz? Diz o que se mostra?
 
-Imagina uma escola que quer saber quantos lugares sentados tem uma sala, com 4 lugares por mesa. Estas frases deixam dúvidas:
+Este algoritmo devia dizer quantos doces dão os Pidgey que apanhaste, mas as frases deixam dúvidas:
 
-1. Pergunta quantas mesas há.
-2. Multiplica pelos lugares.
+1. Pergunta quantos Pidgey apanhaste.
+2. Multiplica pelos doces.
 3. Mostra o resultado.
 
-A segunda não diz quantos lugares tem uma mesa. A terceira não diz que resultado se mostra. Estas não deixam dúvidas:
+A segunda não diz quantos doces dá cada Pidgey. A terceira não diz que resultado se mostra. Estas não deixam dúvidas:
 
-1. Cada mesa tem sempre 4 lugares. Chama `LUGARES_POR_MESA` a esse 4.
-2. Pergunta quantas mesas tem a sala e guarda a resposta, um número inteiro, em `mesas`.
-3. Guarda em `lugares` o valor de `mesas` vezes `LUGARES_POR_MESA`.
-4. Mostra "Lugares sentados: " seguido do valor de `lugares`.
-
-Em pseudocódigo, cada uma destas frases passa a uma linha mais curta, com a mesma lógica.
+1. Cada Pidgey dá sempre 3 doces. Chama `DOCES_POR_CAPTURA` a esse 3.
+2. Pergunta quantos Pidgey apanhaste e guarda a resposta, um número inteiro, em `pidgeys`.
+3. Guarda em `doces` o valor de `pidgeys` vezes `DOCES_POR_CAPTURA`.
+4. Mostra "Doces: " seguido do valor de `doces`.
 
 ### A forma, peça a peça
 
-Um algoritmo na forma das aulas começa na primeira instrução e acaba na última. Estas são as frases dos lugares sentados, agora em pseudocódigo:
+As mesmas frases, em pseudocódigo:
 
 ```text
-const LUGARES_POR_MESA = 4
-Escreve: "Quantas mesas tem a sala? "
-int mesas = ler valor
-int lugares = mesas * LUGARES_POR_MESA
-Escreve: "Lugares sentados: ", lugares
+const DOCES_POR_CAPTURA = 3
+Escreve: "Quantos Pidgey apanhaste? "
+int pidgeys = ler valor
+int doces = pidgeys * DOCES_POR_CAPTURA
+Escreve: "Doces: ", doces
 ```
 
-Lê-se de cima para baixo. A constante vem no início, antes de ser usada. A pergunta vem antes da leitura, e `mesas` nasce com o tipo à frente. A conta vem depois da leitura, e o resultado é a última coisa. Com 6 mesas, o ecrã mostra "Lugares sentados: 24".
+Com 7 Pidgey, o ecrã mostra "Doces: 21". O algoritmo começa na primeira linha e acaba na última, pela ordem que viste em [Sequência](#sequência).
 
 As peças deste tema, para consultares quando escreves:
 
 | Peça | Como se escreve | Exemplo |
 | --- | --- | --- |
-| Constante | `const`, o nome em maiúsculas, `=` e o valor, no início | `const UNIDADES_POR_CAIXA = 12` |
-| Variável | nasce com o tipo à frente; depois, usa-se só o nome | `int total = 0` e, mais abaixo, `total = total + preco` |
+| Constante | `const`, o nome em maiúsculas, `=` e o valor, no início | `const DOCES_POR_EVOLUCAO = 12` |
+| Variável | nasce com o tipo à frente; depois, usa-se só o nome | `int total = 0` e, mais abaixo, `total = total + pontos` |
 | Tipos | `int`, `float`, `string`, `bool` | `float descontoExato = precoEmCentimos * percentagem / 100` |
-| Valores lógicos | `true`, `false` | `bool pago = false` |
-| Entrada | `ler valor`, à direita de uma atribuição | `int cadernos = ler valor` |
+| Valores lógicos | `true`, `false` | `bool jogoGuardado = false` |
+| Entrada | `ler valor`, à direita de uma atribuição | `int doces = ler valor` |
 | Saída | `Escreve:`, com texto e valores separados por vírgulas | `Escreve: "Total: ", total` |
-| Aritmética | `+`, `-`, `*`, `/`, `div`, `resto` e parênteses | `int caixas = unidades div UNIDADES_POR_CAIXA` |
-| Funções predefinidas | o nome em minúsculas e o argumento entre parênteses | `abs(precoA - precoB)` |
+| Aritmética | `+`, `-`, `*`, `/`, `div`, `resto` e parênteses | `int evolucoes = doces div DOCES_POR_EVOLUCAO` |
+| Funções predefinidas | o nome em minúsculas e o argumento entre parênteses | `abs(nivelA - nivelB)` |
 
-As palavras que abrem uma instrução começam por maiúscula, como `Escreve:`. Os tipos, `const`, `div`, `resto`, as funções e `ler valor` escrevem-se em minúsculas. Um nome não pode ser uma palavra que o pseudocódigo já usa, como `Escreve`, `const` ou `div`. Ninguém saberia se é um nome ou uma instrução. Nos algoritmos deste tema, todas as linhas começam encostadas à margem esquerda.
+`Escreve:` começa por maiúscula, como as palavras que vão abrir instruções nos temas seguintes. Os tipos, `const`, `div`, `resto`, as funções e `ler valor` escrevem-se em minúsculas. Uma variável não pode ter o nome de uma palavra que o pseudocódigo já usa, como `const`, `div` ou `resto`. Nos algoritmos deste tema, todas as linhas começam encostadas à margem esquerda.
 
 <details>
 <summary>Para ires mais longe: a forma completa, com o que vem a seguir</summary>
 
-Quando um algoritmo escolhe um caminho, as linhas que pertencem a cada escolha vão recuadas quatro espaços. Esse recuo chama-se indentação, e é a única marca de onde começa e onde acaba um bloco de linhas. Por exemplo:
+Quando um algoritmo escolhe um caminho, as linhas de cada escolha vão recuadas quatro espaços. Esse recuo chama-se indentação, e nenhuma palavra fecha o bloco. Com uma quantidade até 50, este algoritmo escreve "Aceite":
 
 ```text
 const LIMITE = 50
@@ -400,9 +388,7 @@ Senão
     Escreve: "Recusado"
 ```
 
-`Escreve: "Aceite"` tem quatro espaços à esquerda, e por isso só se executa quando a quantidade não passa do limite. Não há nenhuma palavra a fechar o bloco: acaba quando aparece uma linha com menos recuo. Em Python é igual.
-
-O resto da forma, que aparece nos temas seguintes:
+O resto da forma, dos temas seguintes:
 
 | Peça | Como se escreve | Exemplo |
 | --- | --- | --- |
@@ -413,29 +399,27 @@ O resto da forma, que aparece nos temas seguintes:
 | Repetição contada | `Para i de 1 até n`, com o corpo indentado | `Para i de 1 até n` |
 | Array | os valores entre parênteses retos, separados por vírgulas; cada valor pelo índice, que começa em 0 | `notas = [12, 8, 15]` e `notas[0]` |
 | Percorrer um array | pelo índice, com `Para i de 0 até` o último índice, ou pelo valor, com `Para cada` | `Para cada nota em notas` |
-| Função criada por ti | `Função`, o nome e, entre parênteses, os nomes dos valores que recebe; o corpo indentado | `Função mostraStock(artigo, quantidade)` |
+| Função criada por ti | `Função`, o nome e, entre parênteses, os nomes dos valores que recebe; o corpo indentado | `Função mostraObjeto(objeto, quantidade)` |
 
 </details>
 
 ## A tabela de trace
 
-Um algoritmo só mostra o que escreve no ecrã. Quando o resultado está errado, isso não diz onde está o erro. Uma **tabela de trace** é uma tabela onde se executa um algoritmo à mão, instrução a instrução. Mostra o valor de todas as variáveis depois de cada uma. Já a usaste na secção da atribuição. *Trace* quer dizer rasto, em inglês, e diz-se muitas vezes só "fazer o trace".
+Quando o resultado de um algoritmo está errado, o ecrã não diz onde está o erro. Uma **tabela de trace** é uma tabela onde se executa um algoritmo à mão, com o valor de todas as variáveis depois de cada instrução. Já a usaste na secção da atribuição. *Trace* quer dizer rasto, em inglês, e diz-se muitas vezes só "fazer o trace".
 
 Constrói-se assim:
 
 1. Faz uma coluna para o passo, uma para a instrução, uma para cada variável e uma para o ecrã. As constantes não têm coluna nem passo, porque nunca mudam.
 2. No passo 0, antes de começar, escreve "sem valor" em todas as variáveis.
-3. Cada instrução executada acrescenta uma linha. Copia os valores da linha de cima e muda só o que essa instrução muda.
+3. Cada instrução executada acrescenta uma linha. Copia os valores da linha de cima e muda só o que essa instrução muda. Se ela não mostra nada, o ecrã diz "nada".
 4. Numa atribuição, muda só a variável à esquerda do `=`. Numa leitura, a variável recebe o valor que a pessoa escreveu, e o ecrã diz "a pessoa escreve 30", por exemplo.
 5. Num `Escreve:`, nenhuma variável muda, e o ecrã mostra exatamente o que aparece, com os valores desse momento.
 
-O estado antes de uma instrução está na linha de cima, e o estado depois está na própria linha. A diferença entre as duas é o efeito da instrução.
+A diferença entre uma linha e a de cima é o efeito da instrução. A regra mais importante é executar o que está escrito, e não o que achas que o algoritmo devia fazer. Uma tabela preenchida com os valores que esperavas concorda sempre contigo e não encontra erro nenhum. Por isso, faz a conta em todas as linhas, também quando já sabes o que vai dar.
 
-A regra mais importante é executar o que está escrito, e não o que achas que o algoritmo devia fazer. Uma tabela preenchida com os valores que esperavas concorda sempre contigo e não encontra erro nenhum. Se uma linha te sair como esperavas sem teres feito a conta, refaz essa linha com a conta escrita.
+## Exemplo guiado: os doces do Pidgey
 
-## Exemplo guiado: as caixas de cadernos
-
-Uma papelaria vende cadernos que o fornecedor só entrega em caixas de 12. Dado o número de cadernos de uma encomenda, a papelaria quer saber quantas caixas completas isso dá. Quer saber também quantos cadernos ficam de fora, para os ir buscar à prateleira dos soltos.
+Queres gastar os teus doces a evoluir Pidgey, e cada evolução gasta 12. O algoritmo pergunta quantos doces tens e diz quantas evoluções consegues fazer e quantos doces sobram. Tens Pidgey que cheguem para todas. No jogo verdadeiro, cada evolução devolve 1 doce. Aqui, não se conta com ele.
 
 ### O contrato
 
@@ -443,95 +427,87 @@ A análise do guia 01 continua a ser o primeiro passo:
 
 | Pergunta | Resposta |
 | --- | --- |
-| Entradas | O número de cadernos encomendados, um inteiro igual ou maior do que zero |
-| Saídas | O número de caixas completas, um inteiro, e o número de unidades soltas, um inteiro de 0 a 11 |
-| Restrições | As caixas têm sempre 12 unidades |
+| Entradas | O número de doces que tens, um inteiro igual ou maior do que zero |
+| Saídas | O número de evoluções, um inteiro, e o número de doces que sobram, um inteiro de 0 a 11 |
+| Restrições | Cada evolução gasta sempre 12 doces |
 | Condições | Não há: os passos são sempre os mesmos |
 
-As unidades soltas nunca chegam a 12, porque 12 soltas enchiam mais uma caixa. Se o algoritmo mostrar 12 ou mais, está errado.
+Nunca sobram 12 doces, porque 12 davam mais uma evolução. Se o algoritmo mostrar 12 ou mais, está errado.
 
 Os exemplos concretos do guia 01 chamam-se agora casos de teste. Um **caso de teste** é uma entrada escolhida para testar o algoritmo, com o resultado calculado à mão antes de o executar. Estes três testam coisas diferentes:
 
-| cadernos | caixasCompletas | unidadesSoltas | Porque se escolheu |
+| doces | evolucoes | docesQueSobram | Porque se escolheu |
 | ---: | ---: | ---: | --- |
-| 30 | 2 | 6 | Caso normal: várias caixas e alguns cadernos de fora |
+| 30 | 2 | 6 | Caso normal: várias evoluções e alguns doces de fora |
 | 24 | 2 | 0 | Múltiplo exato de 12: não sobra nada |
-| 5 | 0 | 5 | Menos do que uma caixa: nenhuma fica completa |
+| 5 | 0 | 5 | Menos doces do que uma evolução gasta: não se faz nenhuma |
 
-Um algoritmo mal feito pode acertar no 30 e falhar no 24, se tratar mal o resto zero. Ou pode falhar no 5, se contar sempre com pelo menos uma caixa.
+Um algoritmo mal feito pode acertar no 30 e falhar no 24, se tratar mal o resto zero. Ou pode falhar no 5, se contar sempre com pelo menos uma evolução.
 
 ### As contas
 
-A decomposição é curta: ler o número de cadernos, calcular as caixas completas, calcular as unidades soltas e mostrar os dois resultados.
+Com 30 doces, as evoluções são as vezes que 12 cabe em 30: `30 div 12` dá `2`. Os doces de fora são o que sobra: `30 resto 12` dá `6`. Para confirmar, 12 vezes 2, mais 6, dá 30.
 
-Com 30 cadernos, as caixas completas são as vezes que 12 cabe em 30, sem partir caixas: `30 div 12` dá `2`. Os cadernos de fora são o que sobra, 30 menos 24: `30 resto 12` dá `6`. A verificação confirma as duas contas. 12 vezes 2, mais 6, dá 30, e 6 está entre 0 e 11.
-
-A divisão com `/` não serve. `30 / 12` dá `2.5`, e o 0,5 não são 5 cadernos: é meia caixa, ou seja, 6 cadernos.
+A divisão com `/` não serve. `30 / 12` dá `2.5`, e o 0,5 não são 5 doces: é meia evolução, ou seja, 6 doces.
 
 ### O pseudocódigo
 
 ```text
-const UNIDADES_POR_CAIXA = 12
-Escreve: "Quantos cadernos foram encomendados? "
-int cadernos = ler valor
-int caixasCompletas = cadernos div UNIDADES_POR_CAIXA
-int unidadesSoltas = cadernos resto UNIDADES_POR_CAIXA
-Escreve: "Caixas completas: ", caixasCompletas
-Escreve: "Unidades soltas: ", unidadesSoltas
+const DOCES_POR_EVOLUCAO = 12
+Escreve: "Quantos doces tens? "
+int doces = ler valor
+int evolucoes = doces div DOCES_POR_EVOLUCAO
+int docesQueSobram = doces resto DOCES_POR_EVOLUCAO
+Escreve: "Evoluções que podes fazer: ", evolucoes
+Escreve: "Doces que sobram: ", docesQueSobram
 ```
 
-Cada escolha tem uma razão:
-
-- O 12 é uma constante, porque é uma regra do fornecedor. As duas contas usam o nome, e não o número.
-- As três variáveis são `int`, porque o contrato diz que cadernos e caixas não têm meios.
-- A pergunta vem antes da leitura. As contas vêm depois dela, porque precisam de `cadernos`.
-- `cadernos` e `unidadesSoltas` são variáveis diferentes. Com `cadernos = cadernos resto UNIDADES_POR_CAIXA`, o total encomendado perdia-se.
-- O espaço depois dos dois pontos, dentro das aspas, faz o ecrã mostrar "Caixas completas: 2", e não "Caixas completas:2".
+As três variáveis são `int`, porque o contrato só tem números inteiros. `doces` e `docesQueSobram` são variáveis diferentes, porque guardam coisas diferentes. Com `doces = doces resto DOCES_POR_EVOLUCAO`, perdia-se o número de doces com que começaste.
 
 ### O trace de três entradas
 
-Com 30 cadernos:
+Com 30 doces:
 
-| Passo | Instrução executada | cadernos | caixasCompletas | unidadesSoltas | Ecrã |
+| Passo | Instrução executada | doces | evolucoes | docesQueSobram | Ecrã |
 | ---: | --- | ---: | ---: | ---: | --- |
 | 0 | antes de começar | sem valor | sem valor | sem valor | nada |
-| 1 | `Escreve: "Quantos cadernos foram encomendados? "` | sem valor | sem valor | sem valor | Quantos cadernos foram encomendados? |
-| 2 | `int cadernos = ler valor` | 30 | sem valor | sem valor | a pessoa escreve 30 |
-| 3 | `int caixasCompletas = cadernos div UNIDADES_POR_CAIXA` | 30 | 2 | sem valor | nada |
-| 4 | `int unidadesSoltas = cadernos resto UNIDADES_POR_CAIXA` | 30 | 2 | 6 | nada |
-| 5 | `Escreve: "Caixas completas: ", caixasCompletas` | 30 | 2 | 6 | Caixas completas: 2 |
-| 6 | `Escreve: "Unidades soltas: ", unidadesSoltas` | 30 | 2 | 6 | Unidades soltas: 6 |
+| 1 | `Escreve: "Quantos doces tens? "` | sem valor | sem valor | sem valor | Quantos doces tens? |
+| 2 | `int doces = ler valor` | 30 | sem valor | sem valor | a pessoa escreve 30 |
+| 3 | `int evolucoes = doces div DOCES_POR_EVOLUCAO` | 30 | 2 | sem valor | nada |
+| 4 | `int docesQueSobram = doces resto DOCES_POR_EVOLUCAO` | 30 | 2 | 6 | nada |
+| 5 | `Escreve: "Evoluções que podes fazer: ", evolucoes` | 30 | 2 | 6 | Evoluções que podes fazer: 2 |
+| 6 | `Escreve: "Doces que sobram: ", docesQueSobram` | 30 | 2 | 6 | Doces que sobram: 6 |
 
-No passo 2, só `cadernos` muda, porque a leitura guarda o valor só na variável da esquerda. No passo 3, calcula-se `30 div 12` com o valor desse momento. `cadernos` continua com 30, porque usar uma variável numa conta não a altera. Nos passos 5 e 6, nenhuma variável muda, e aparecem os dois resultados.
+No passo 3, `doces` continua com 30, porque usar uma variável numa conta não a altera.
 
 Os traces de 24 e de 5 têm as mesmas sete linhas, com outros valores. A diferença está nos passos 3 e 4:
 
-| cadernos | Passo 3: caixasCompletas | Passo 4: unidadesSoltas | O ecrã, nos passos 5 e 6 |
+| doces | Passo 3: evolucoes | Passo 4: docesQueSobram | O ecrã, nos passos 5 e 6 |
 | ---: | ---: | ---: | --- |
-| 24 | 2 | 0 | Caixas completas: 2 e Unidades soltas: 0 |
-| 5 | 0 | 5 | Caixas completas: 0 e Unidades soltas: 5 |
+| 24 | 2 | 0 | Evoluções que podes fazer: 2 e Doces que sobram: 0 |
+| 5 | 0 | 5 | Evoluções que podes fazer: 0 e Doces que sobram: 5 |
 
-Com 24, o 12 cabe exatamente duas vezes, e não sobra nada. O algoritmo mostra "Unidades soltas: 0" e não salta essa linha, porque numa sequência todas as instruções se executam. Com 5, o 12 não cabe nenhuma vez, e sobram os 5 cadernos. Com 0 cadernos, os passos 3 e 4 dão 0 e 0, sem nenhuma instrução especial.
+Com 24, o algoritmo mostra "Doces que sobram: 0" e não salta essa linha, porque numa sequência todas as instruções se executam. Com 0 doces, os passos 3 e 4 dão 0 e 0, sem nenhuma instrução especial.
 
 ### Confirmar que cumpre o contrato
 
-O algoritmo está certo se o trace mostrar, em cada caso de teste, o resultado que o contrato previu à mão. Os três coincidem: 2 e 6, 2 e 0, 0 e 5. Se um caso não coincidisse, procurava-se no trace a primeira linha onde um valor ficou diferente do previsto. É aí que está o erro.
+O algoritmo passa num caso de teste se o trace mostrar o resultado calculado à mão. Aqui passa nos três: 2 e 6, 2 e 0, 0 e 5. Se um caso falhasse, procurava-se no trace a primeira linha onde um valor ficou diferente do previsto. É aí que está o erro.
 
 ## Erros frequentes
 
 ### Uma variável usada antes de ter valor
 
-No trace, a coluna de uma variável diz "sem valor" na linha que a usa, e a conta dessa linha fica sem resultado. Neste algoritmo dos lugares sentados, a conta foi escrita antes da leitura:
+No trace, a coluna de uma variável diz "sem valor" na linha que a usa, e a conta dessa linha fica sem resultado. Neste algoritmo, a conta foi escrita antes da leitura:
 
 ```text
-const LUGARES_POR_MESA = 4
-int lugares = mesas * LUGARES_POR_MESA
-Escreve: "Quantas mesas tem a sala? "
-int mesas = ler valor
-Escreve: "Lugares sentados: ", lugares
+const DOCES_POR_CAPTURA = 3
+int doces = pidgeys * DOCES_POR_CAPTURA
+Escreve: "Quantos Pidgey apanhaste? "
+int pidgeys = ler valor
+Escreve: "Doces: ", doces
 ```
 
-Na linha da conta, `mesas` ainda não nasceu. O algoritmo não sabe quantos lugares há, mesmo que a pessoa escreva o número de mesas depois. Acontece porque, numa sequência, cada instrução só usa os valores que já existem. Para o encontrares, procura a linha onde a variável nasce, a que tem o tipo à frente. Depois vê se está antes da linha que a usa. Corrige-se passando a conta para depois da leitura.
+Na linha da conta, `pidgeys` ainda não nasceu, e de nada serve a pessoa escrever o número depois. Para encontrares este erro, vê se a linha onde a variável nasce, com o tipo à frente, está antes da que a usa. Corrige-se passando a conta para depois da leitura.
 
 ## Palavras novas deste guia
 
@@ -552,6 +528,6 @@ Na linha da conta, `mesas` ainda não nasceu. O algoritmo não sabe quantos luga
 
 ## O que vem a seguir
 
-No tema seguinte, [Decisões e validação](03-decisoes-e-validacao.md), o algoritmo passa a escolher o caminho, por exemplo para recusar -30 cadernos, que o contrato não aceita.
+No tema seguinte, [Decisões e validação](03-decisoes-e-validacao.md), o algoritmo passa a escolher o caminho, por exemplo para recusar -30 doces, que o contrato não aceita.
 
 ![Rodapé](../imagens/rodape.png)

@@ -10,7 +10,7 @@ Todos usam a mesma situação: um ar condicionado que aceita temperaturas de 16 
 
 - `1-dentro-do-intervalo.txt`: um intervalo com os dois extremos incluídos, escrito com duas comparações ligadas por `e` (guia das decisões, "Intervalos").
 - `2-fora-do-intervalo.txt`: o contrário do intervalo, escrito com `ou` (guia das decisões, "O contrário de um intervalo").
-- `3-e-em-vez-de-ou.txt`: um engano de propósito, o contrário do intervalo escrito com `e` (guia das decisões, nos erros frequentes).
+- `3-e-em-vez-de-ou.txt`: um engano de propósito, o contrário do intervalo escrito com `e` (guia das decisões, também em "O contrário de um intervalo").
 - `4-erro-na-fronteira.txt`: outro engano de propósito, no limite do modo económico (guia das decisões, "Fronteiras e casos de teste").
 - `5-sem-validacao.txt`: o que faz um algoritmo que não valida a temperatura antes de a usar (guia das decisões, "Validar os dados antes de os usar").
 - `6-validar-primeiro.txt`: a validação como primeira condição, antes de qualquer decisão que use o valor (guia das decisões, "Validar os dados antes de os usar").
