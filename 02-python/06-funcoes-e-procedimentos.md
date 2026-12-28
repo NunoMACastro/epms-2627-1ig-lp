@@ -22,97 +22,113 @@ Usa as funções da algoritmia, as funções predefinidas do tema 02 e as listas
 
 ## Do pseudocódigo para Python, com `def`
 
-Na algoritmia, o stock de cada artigo escrevia-se com três blocos quase iguais, até a função `mostraStock` os juntar num só. Em Python, escreve-se com outras palavras, e a forma de pensar não muda. Aqui, a função serve os materiais do armazém do jogo, e por isso o parâmetro `artigo` passa a `material`:
+Na algoritmia, a função `mostraStock` juntou num só três blocos quase iguais. Aqui escreves uma parecida, que mostra os objetos da tua mochila, num jogo de Pokémon. A forma de pensar é a mesma, e só mudam as palavras:
 
 | Pseudocódigo | Python |
 | --- | --- |
-| `Função mostraStock(material, quantidade)` | `def mostrar_stock(material, quantidade):` |
+| `Função mostraObjeto(objeto, quantidade)` | `def mostrar_objeto(objeto, quantidade):` |
 | o corpo, com quatro espaços | o corpo, com quatro espaços |
-| `mostraStock("tábuas", 7)` | `mostrar_stock("tábuas", 7)` |
+| `mostraObjeto("Poké Balls", 7)` | `mostrar_objeto("Poké Balls", 7)` |
 
-O **`def`**, do inglês *define*, definir, começa o cabeçalho de uma função. O cabeçalho acaba com dois pontos, como a linha de um `if`, e o corpo vai indentado. O nome da função segue a convenção dos nomes das variáveis em Python: minúsculas, com traço baixo entre as palavras. Quando o nome tem um verbo, vai no infinitivo, como `mostrar_stock`.
+O **`def`**, do inglês *define*, definir, começa o cabeçalho de uma função. O cabeçalho acaba com dois pontos, como a linha de um `if`, e o corpo vai indentado. O nome da função segue a convenção dos nomes das variáveis em Python: minúsculas, com traço baixo entre as palavras. Um procedimento tem um verbo no infinitivo, como `mostrar_objeto`. Uma função que devolve um valor tem o nome do que devolve, como `total_apanhados`. Uma que devolve `True` ou `False` lê-se como uma pergunta, como `esta_abaixo`.
+
+Este programa mostra quantos tens de cada objeto, e avisa quando tens menos de 10. As Poké Balls, por exemplo, são as bolas com que se apanham os Pokémon.
 
 ```python
-# stock.py: mostra o stock de três materiais e pede os que estão a acabar.
-STOCK_MINIMO = 10
+# objetos.py: mostra três objetos da mochila e avisa dos que estão a acabar.
+QUANTIDADE_MINIMA = 10
 
 
-def mostrar_stock(material, quantidade):
-    """Escreve o stock de um material e pede a encomenda se estiver a acabar.
+def mostrar_objeto(objeto, quantidade):
+    """Escreve a quantidade de um objeto e avisa se estiver a acabar.
 
-    Recebe o nome do material, um texto, e a quantidade em stock, um inteiro
+    Recebe o nome do objeto, um texto, e a quantidade na mochila, um inteiro
     igual ou maior do que zero. Não devolve nada: escreve uma ou duas linhas.
     """
-    print("Stock de", material + ":", quantidade)
-    if quantidade < STOCK_MINIMO:
-        print("Encomendar", material)
+    print("Quantidade de", objeto + ":", quantidade)
+    if quantidade < QUANTIDADE_MINIMA:
+        print("Arranja mais", objeto)
 
 
-mostrar_stock("troncos", 12)
-mostrar_stock("tábuas", 7)
-mostrar_stock("pedra", 25)
+mostrar_objeto("poções", 12)
+mostrar_objeto("Poké Balls", 7)
+mostrar_objeto("antídotos", 25)
 ```
 
 O programa escreve:
 
 ```text
-Stock de troncos: 12
-Stock de tábuas: 7
-Encomendar tábuas
-Stock de pedra: 25
+Quantidade de poções: 12
+Quantidade de Poké Balls: 7
+Arranja mais Poké Balls
+Quantidade de antídotos: 25
 ```
 
-Cada chamada executa o corpo com os seus argumentos, e só as tábuas, com 7, ficam abaixo do mínimo. Os parâmetros e os argumentos são os da algoritmia, e passam pela ordem: em `mostrar_stock("tábuas", 7)`, o `material` recebe `"tábuas"` e a `quantidade` recebe 7.
+Cada chamada executa o corpo com os seus argumentos, e só as Poké Balls, com 7, ficam abaixo do mínimo. Os parâmetros e os argumentos são os da algoritmia, e passam pela ordem: em `mostrar_objeto("Poké Balls", 7)`, o `objeto` recebe `"Poké Balls"` e a `quantidade` recebe 7. Rever: [O que acontece numa chamada](../01-algoritmos/05-testar-depurar-e-melhorar.md#o-que-acontece-numa-chamada).
 
 Por baixo do cabeçalho, entre três aspas de cada lado, fica a documentação da função. É um texto para quem a vai usar, e o Python não o executa. As duas linhas em branco antes e depois da função são uma convenção do Python, para se ver onde ela começa e acaba.
 
-As linhas encostadas à margem, depois da função, são a parte principal do programa, o que na algoritmia era o algoritmo principal. É lá que o programa começa a fazer coisas. O `def` só cria a função, e o corpo só corre quando há uma chamada. Sem as três últimas linhas, o programa não escrevia nada, e também não dava erro.
+As linhas encostadas à margem, depois da função, são a parte principal do programa, o que na algoritmia era o algoritmo principal. O `def` só cria a função, e o corpo espera por uma chamada. O erro típico é esquecê-la: sem as três últimas linhas, o programa não escrevia nada, e também não dava erro. Rever: [Chamar uma função](../01-algoritmos/05-testar-depurar-e-melhorar.md#chamar-uma-função).
 
-Uma função como esta, que faz um trabalho e não tem `return`, chama-se **procedimento**. O trabalho deste é escrever no ecrã.
+Uma função como esta, que faz um trabalho e não devolve nenhum valor, chama-se **procedimento**. O trabalho deste é escrever no ecrã.
 
 ## O `return` devolve um valor a quem chamou
 
-O armazém do jogo leva 120 unidades. Para saber quantos lugares ficam livres, o programa precisa do total de unidades, para o tirar a 120. Um procedimento que escrevesse o total com `print` não servia: o total aparecia no ecrã, mas o programa não o conseguia usar numa conta.
+Tens 4 caixas para guardar os Pokémon que apanhas, e cada uma leva 30: são 120 lugares. Para saber quantos ficam livres, o programa precisa do total de Pokémon apanhados, para o tirar a 120. Um procedimento que escrevesse o total com `print` não servia: o total aparecia no ecrã, mas o programa não o conseguia usar numa conta.
 
 As funções predefinidas já resolviam isto. O `abs` devolve o número sem sinal, e esse valor guarda-se numa variável ou entra numa conta. Para uma função tua devolver um valor, escreve-se **`return`**, seguido do valor. O `return` entrega esse valor a quem chamou a função.
 
 ```python
-# lugares.py: quantos lugares ficam livres no armazém.
-CAPACIDADE = 120
+# lugares.py: quantos lugares ficam livres nas tuas caixas.
+LUGARES = 120
 
 
-def total_de_unidades(quantidades):
-    """Devolve a soma das unidades de uma lista de quantidades.
+def total_apanhados(capturas):
+    """Devolve quantos Pokémon foram apanhados, ao todo.
 
-    Recebe uma lista de inteiros, com as unidades de cada material.
+    Recebe uma lista de inteiros, com quantos foram apanhados de cada um.
     Devolve um inteiro: a soma, ou 0 se a lista estiver vazia.
     """
     total = 0
-    for unidades in quantidades:
-        total += unidades
+    for quantos in capturas:
+        total += quantos
     return total
 
 
-ocupados = total_de_unidades([12, 30, 45])
-print("Unidades no armazém:", ocupados)
-print("Lugares livres:", CAPACIDADE - ocupados)
+ocupados = total_apanhados([12, 30, 45])
+print("Pokémon nas caixas:", ocupados)
+print("Lugares livres:", LUGARES - ocupados)
 ```
 
-Aparecem `Unidades no armazém: 87` e `Lugares livres: 33`. A tabela segue a chamada da linha 17, passo a passo:
+Aparecem `Pokémon nas caixas: 87` e `Lugares livres: 33`. A tabela segue a chamada da linha 17, passo a passo. O `capturas` e o `total` são da função, e o `ocupados` é da parte principal:
 
-| Passo | Linha executada | `quantidades` | `total` | O que acontece |
-| ---: | --- | --- | ---: | --- |
-| 1 | `ocupados = total_de_unidades([12, 30, 45])` | `[12, 30, 45]` | sem valor | a lista passa para o parâmetro, e o programa entra na função |
-| 2 | `total = 0` | `[12, 30, 45]` | 0 | o acumulador começa |
-| 3 | o ciclo, com três voltas | `[12, 30, 45]` | 87 | soma 12, 30 e 45 |
-| 4 | `return total` | `[12, 30, 45]` | 87 | entrega o 87, e a função acaba |
-| 5 | `ocupados = 87` | já não existe | já não existe | a chamada passou a valer 87 |
+| Passo | Linha executada | `capturas` | `total` | `ocupados` | O que acontece |
+| ---: | --- | --- | ---: | ---: | --- |
+| 1 | `ocupados = total_apanhados([12, 30, 45])` | `[12, 30, 45]` | sem valor | sem valor | a lista passa para o parâmetro, e o programa entra na função |
+| 2 | `total = 0` | `[12, 30, 45]` | 0 | sem valor | o acumulador começa |
+| 3 | o ciclo, com três voltas | `[12, 30, 45]` | 87 | sem valor | soma 12, 30 e 45 |
+| 4 | `return total` | `[12, 30, 45]` | 87 | sem valor | entrega o 87, e a função acaba |
+| 5 | `ocupados = 87` | já não existe | já não existe | 87 | a chamada passou a valer 87 |
 
-No passo 5, o programa voltou à linha da chamada, e a chamada foi trocada pelo valor devolvido. Por isso, uma chamada pode estar em qualquer sítio onde caberia um valor: numa atribuição, numa conta, num `print` ou numa condição, como `if total_de_unidades([12, 30, 45]) > CAPACIDADE:`. Já o fazias com o `len` e o `abs`.
+```mermaid
+sequenceDiagram
+    participant P as parte principal
+    participant F as total_apanhados
+    P->>F: chamada, com o argumento [12, 30, 45]
+    Note over F: capturas = [12, 30, 45]<br>total passa de 0 a 87
+    F-->>P: return 87
+    Note over P: ocupados = 87
+```
+
+O diagrama mostra a mesma chamada, de cima para baixo. O argumento vai para a função, e o valor do `return` volta para a parte principal.
+
+No passo 5, o programa voltou à linha da chamada, e a chamada foi trocada pelo valor devolvido. Por isso, uma chamada pode estar em qualquer sítio onde caberia um valor: numa atribuição, numa conta, num `print` ou numa condição, como `if total_apanhados([12, 30, 45]) > LUGARES:`. Já o fazias com o `len` e o `abs`.
+
+Uma chamada sozinha na linha, como `total_apanhados([12, 30, 45])`, também devolve o 87, mas ninguém o guarda nem o escreve. O valor perde-se, e no ecrã não aparece nada, nem uma mensagem de erro.
 
 ## A documentação diz o que a função recebe e devolve
 
-Para usar a função `total_de_unidades`, um colega precisa de saber o que lhe dá e o que recebe de volta. Aceita a lista vazia? Devolve um número ou escreve-o? Ler o corpo para o descobrir dá trabalho, e numa função grande engana.
+Para usar a função `total_apanhados`, um colega precisa de saber o que lhe dá e o que recebe de volta. Aceita a lista vazia? Devolve um número ou escreve-o? Ler o corpo para o descobrir dá trabalho, e numa função grande engana.
 
 O texto entre as três aspas chama-se **docstring**, do inglês *documentation string*, texto de documentação. É o contrato da função, que na algoritmia se escrevia ao lado dela, agora dentro do código. Nos teus programas, tem sempre esta forma:
 
@@ -122,7 +138,7 @@ O texto entre as três aspas chama-se **docstring**, do inglês *documentation s
 4. o que devolve, com o tipo, ou, num procedimento, o que escreve;
 5. o que é preciso saber para a usar sem adivinhar, como um caso que ela não aceita.
 
-A docstring de `total_de_unidades` tem três partes: a frase, o que recebe (uma lista de inteiros) e o que devolve (um inteiro). Responde também às duas perguntas do início: aceita a lista vazia, e então devolve 0. A do `mostrar_stock`, na secção anterior, diz o que o procedimento escreve.
+A docstring de `total_apanhados` tem três partes: a frase, o que recebe (uma lista de inteiros) e o que devolve (um inteiro). Responde também às duas perguntas do início: aceita a lista vazia, e então devolve 0. A do `mostrar_objeto`, na primeira secção, diz o que o procedimento escreve.
 
 Um comentário, com `#`, explica uma linha a quem lê o código. A docstring explica a função inteira a quem a vai usar. Uma docstring só com "Faz a conta." não serve: não diz que conta faz, nem o que a função recebe. Só com a docstring, um colega tem de conseguir escrever uma chamada certa e prever o resultado. Os exemplos curtos deste guia que só mostram um erro ou o `None` ficam com a primeira frase.
 
@@ -133,25 +149,25 @@ Um programa com três funções e uma parte principal pode falhar em quatro sít
 Cada caso é uma **linha de teste**: um `print` com a chamada e o valor esperado, escrito depois das funções e antes da parte principal. Os casos escolhem-se a partir da docstring, antes de olhar para o corpo, e o valor esperado calcula-se à mão. Uma função que recebe uma lista testa-se com a lista vazia, se a docstring a aceitar, e com listas de um e de vários elementos. Se há uma fronteira, testa-se o valor logo abaixo, o da fronteira e o logo acima.
 
 ```python
-# total_testes.py: a função total_de_unidades, testada sozinha.
+# total_testes.py: a função total_apanhados, testada sozinha.
 
 
-def total_de_unidades(quantidades):
-    """Devolve a soma das unidades de uma lista de quantidades.
+def total_apanhados(capturas):
+    """Devolve quantos Pokémon foram apanhados, ao todo.
 
-    Recebe uma lista de inteiros, com as unidades de cada material.
+    Recebe uma lista de inteiros, com quantos foram apanhados de cada um.
     Devolve um inteiro: a soma, ou 0 se a lista estiver vazia.
     """
     total = 0
-    for unidades in quantidades:
-        total += unidades
+    for quantos in capturas:
+        total += quantos
     return total
 
 
 # Testes da função sozinha: o valor devolvido e o que se esperava.
-print(total_de_unidades([]), "esperado: 0")
-print(total_de_unidades([7]), "esperado: 7")
-print(total_de_unidades([12, 30, 45]), "esperado: 87")
+print(total_apanhados([]), "esperado: 0")
+print(total_apanhados([7]), "esperado: 7")
+print(total_apanhados([12, 30, 45]), "esperado: 87")
 ```
 
 O resultado é este:
@@ -174,55 +190,55 @@ Um procedimento não tem `return`. O que vale, então, a sua chamada?
 
 ```python
 # devolve_none.py: o que devolve um procedimento.
-STOCK_MINIMO = 10
+QUANTIDADE_MINIMA = 10
 
 
-def mostrar_stock(material, quantidade):
-    """Escreve o stock de um material e pede a encomenda se estiver a acabar."""
-    print("Stock de", material + ":", quantidade)
-    if quantidade < STOCK_MINIMO:
-        print("Encomendar", material)
+def mostrar_objeto(objeto, quantidade):
+    """Escreve a quantidade de um objeto e avisa se estiver a acabar."""
+    print("Quantidade de", objeto + ":", quantidade)
+    if quantidade < QUANTIDADE_MINIMA:
+        print("Arranja mais", objeto)
 
 
-resultado = mostrar_stock("tábuas", 7)
+resultado = mostrar_objeto("Poké Balls", 7)
 print("A chamada devolveu:", resultado)
 ```
 
 O resultado é este:
 
 ```text
-Stock de tábuas: 7
-Encomendar tábuas
+Quantidade de Poké Balls: 7
+Arranja mais Poké Balls
 A chamada devolveu: None
 ```
 
-Quando uma função chega ao fim do corpo sem `return`, o Python devolve o `None`. É o valor que quer dizer "nada", que já viste com o `append`. Nas mensagens de erro, o tipo dele aparece como `NoneType`. Num procedimento, é o que se espera: ninguém usa o que ele devolve, e a chamada fica sozinha na linha, como `mostrar_stock("tábuas", 7)`.
+Quando uma função chega ao fim do corpo sem `return`, o Python devolve o `None`. É o valor que quer dizer "nada", que já viste com o `append`. Nas mensagens de erro, o tipo dele aparece como `NoneType`. Num procedimento, é o que se espera: ninguém usa o que ele devolve, e a chamada fica sozinha na linha, como `mostrar_objeto("Poké Balls", 7)`.
 
 O erro típico é o contrário: uma função que calcula, mas se esquece de devolver.
 
 ```python
 # sem_return.py: uma função que calcula, mas se esquece de devolver.
-CAPACIDADE = 120
+LUGARES = 120
 
 
-def total_de_unidades(quantidades):
-    """Devia devolver a soma das unidades, mas falta-lhe o return."""
+def total_apanhados(capturas):
+    """Devia devolver a soma das capturas, mas falta-lhe o return."""
     total = 0
-    for unidades in quantidades:
-        total += unidades
+    for quantos in capturas:
+        total += quantos
 
 
-ocupados = total_de_unidades([12, 30, 45])
-print("Unidades no armazém:", ocupados)
-print("Lugares livres:", CAPACIDADE - ocupados)
+ocupados = total_apanhados([12, 30, 45])
+print("Pokémon nas caixas:", ocupados)
+print("Lugares livres:", LUGARES - ocupados)
 ```
 
 ```text
-Unidades no armazém: None
+Pokémon nas caixas: None
 Traceback (most recent call last):
   File "C:\Users\aluno\Documents\lp-python\sem_return.py", line 14, in <module>
-    print("Lugares livres:", CAPACIDADE - ocupados)
-                             ~~~~~~~~~~~^~~~~~~~~~
+    print("Lugares livres:", LUGARES - ocupados)
+                             ~~~~~~~~^~~~~~~~~~
 TypeError: unsupported operand type(s) for -: 'int' and 'NoneType'
 ```
 
@@ -230,49 +246,55 @@ A função calcula 87, mas chega ao fim sem o entregar, e devolve `None`. A últ
 
 ## O `return` termina a função
 
-Qual é o primeiro material esgotado? No tema 05, a pesquisa precisava de uma bandeira, para saber se tinha encontrado, e de um `break`, para parar. Rever: [Parar a pesquisa com `break`](05-ciclo-for-e-listas-simples.md#parar-a-pesquisa-com-break).
+Qual é o primeiro Pokémon da lista que ainda não apanhaste? No tema 05, a pesquisa precisava de uma bandeira, para saber se tinha encontrado, e de um `break`, para parar. Rever: [Parar a pesquisa com `break`](05-ciclo-for-e-listas-simples.md#parar-a-pesquisa-com-break).
 
-O `return` acaba a função logo ali, mesmo a meio de um ciclo, e as linhas abaixo dele já não correm. Por isso, uma função pode ter mais do que um `return`, e a pesquisa fica sem bandeira e sem `break`.
+O `return` acaba a função logo ali, mesmo a meio de um ciclo, e as linhas abaixo dele já não correm. Por isso, uma função pode ter mais do que um `return`, e a pesquisa fica sem bandeira e sem `break`. Fora de um ciclo é igual: se um `if` chegar a um `return`, as linhas de baixo já não correm.
 
 ```python
-# esgotado.py: o primeiro material esgotado do armazém.
+# em_falta.py: o primeiro Pokémon da lista que ainda não apanhaste.
 
 
-def indice_do_primeiro_esgotado(quantidades):
-    """Devolve o índice do primeiro material esgotado.
+def indice_do_primeiro_em_falta(capturas):
+    """Devolve o índice do primeiro Pokémon que falta apanhar.
 
-    Recebe uma lista de inteiros, com as unidades de cada material.
-    Devolve um inteiro: o índice do primeiro 0 da lista, ou -1 se nenhum
-    material estiver esgotado.
+    Recebe uma lista de inteiros, com quantos foram apanhados de cada um.
+    Devolve um inteiro: o índice do primeiro 0 da lista, ou -1 se não
+    faltar nenhum Pokémon.
     """
-    for i in range(0, len(quantidades)):
-        if quantidades[i] == 0:
+    for i in range(0, len(capturas)):
+        if capturas[i] == 0:
             # Encontrado: o return devolve o índice, e a função acaba aqui.
             return i
-    # Só se chega aqui depois de o ciclo ver todos os materiais sem encontrar um 0.
+    # Só se chega aqui depois de o ciclo ver todos os Pokémon sem encontrar um 0.
     return -1
 
 
-nomes = ["troncos", "tábuas", "ferro", "carvão"]
-quantidades = [12, 30, 0, 0]
-posicao = indice_do_primeiro_esgotado(quantidades)
+nomes = ["Pidgey", "Rattata", "Pikachu", "Eevee"]
+capturas = [12, 30, 0, 0]
+posicao = indice_do_primeiro_em_falta(capturas)
 if posicao == -1:
-    print("Nenhum material esgotado.")
+    print("Já tens todos.")
 else:
-    print("Primeiro material esgotado:", nomes[posicao])
+    print("O primeiro que te falta:", nomes[posicao])
 ```
 
-| Volta | `i` | `quantidades[i]` | `quantidades[i] == 0` | O que acontece |
+| Volta | `i` | `capturas[i]` | `capturas[i] == 0` | O que acontece |
 | --- | ---: | ---: | --- | --- |
 | 1.ª | 0 | 12 | `False` | nada |
 | 2.ª | 1 | 30 | `False` | nada |
 | 3.ª | 2 | 0 | `True` | `return i` devolve 2, e a função acaba sem a 4.ª volta |
 
-Aparece `Primeiro material esgotado: ferro`. O carvão, também esgotado, nunca chega a ser visto.
+Aparece `O primeiro que te falta: Pikachu`. O Eevee, que também te falta, nunca chega a ser visto. A mesma função, com outras listas:
 
-O -1 é um valor combinado, que quer dizer "não há", porque a função, quando encontra, devolve sempre um índice de 0 para cima. A parte principal pergunta pelo -1 antes de usar a posição. Sem essa pergunta, numa lista sem esgotados, `nomes[-1]` dava o último material, sem nenhuma mensagem. O -1 é o índice negativo da última posição.
+| `capturas` | Devolve | Porquê |
+| --- | ---: | --- |
+| `[0, 12]` | 0 | falta logo o primeiro, e a função acaba na 1.ª volta |
+| `[12, 5]` | -1 | o ciclo vê os dois Pokémon e não encontra nenhum 0 |
+| `[]` | -1 | o ciclo não dá nenhuma volta |
 
-O `return -1` fica depois do ciclo, na coluna do `for`, com quatro espaços. Com oito espaços, dentro do ciclo, a função acabava logo na primeira volta, com os troncos, e dizia que nenhum material estava esgotado.
+O 0 da primeira linha desta tabela é um índice, o do primeiro Pokémon. O -1 é um valor combinado, que quer dizer "não há", porque a função, quando encontra, devolve sempre um índice de 0 para cima. A parte principal pergunta pelo -1 antes de usar a posição. Sem essa pergunta, quando já tens todos, `nomes[-1]` dava o último Pokémon, sem nenhuma mensagem. O -1 é o índice negativo da última posição.
+
+O `return -1` fica depois do ciclo, na coluna do `for`, com quatro espaços. Com oito espaços, dentro do ciclo, a função acabava logo na primeira volta, com o Pidgey, e o programa dizia que já tinhas todos.
 
 ## As funções calculam, e a parte principal escreve
 
@@ -282,25 +304,25 @@ Uma função que escreve o resultado com `print`, em vez de o devolver, parece f
 # maior_escreve.py: uma função que escreve o maior em vez de o devolver.
 
 
-def maior_quantidade(quantidades):
-    """Devia devolver a maior quantidade de uma lista, mas escreve-a."""
-    maior = quantidades[0]
-    for unidades in quantidades:
-        if unidades > maior:
-            maior = unidades
-    print("Maior quantidade:", maior)
+def maior_das_capturas(capturas):
+    """Devia devolver o maior número de uma lista, mas escreve-o."""
+    maior = capturas[0]
+    for quantos in capturas:
+        if quantos > maior:
+            maior = quantos
+    print("Maior número:", maior)
 
 
-mais_unidades = maior_quantidade([12, 30, 45])
-if mais_unidades > 40:
-    print("Há um material com mais de 40 unidades.")
+mais_capturas = maior_das_capturas([12, 30, 45])
+if mais_capturas > 40:
+    print("Há um Pokémon que apanhaste mais de 40 vezes.")
 ```
 
 ```text
-Maior quantidade: 45
+Maior número: 45
 Traceback (most recent call last):
   File "C:\Users\aluno\Documents\lp-python\maior_escreve.py", line 14, in <module>
-    if mais_unidades > 40:
+    if mais_capturas > 40:
        ^^^^^^^^^^^^^^^^^^
 TypeError: '>' not supported between instances of 'NoneType' and 'int'
 ```
@@ -313,7 +335,7 @@ O 45 aparece no ecrã, mas não volta para a parte principal. A função devolve
 | A parte principal pode usá-lo numa conta ou num `if` | não, recebe `None` | sim |
 | Pode testar-se com uma linha de teste | não | sim |
 
-Daqui sai uma regra das aulas: as funções que calculam devolvem. Quem escreve no ecrã é a parte principal, ou um procedimento cujo trabalho é escrever, como o `mostrar_stock`. Uma função que calcula também não lê do teclado, porque uma linha de teste ficava parada à espera de que escrevesses um valor. É a parte principal que pergunta, com o `input`, e passa o valor como argumento.
+Daqui sai uma regra das aulas: as funções que calculam devolvem. Quem escreve no ecrã é a parte principal, ou um procedimento cujo trabalho é escrever, como o `mostrar_objeto`. Uma função que calcula também não lê do teclado, porque uma linha de teste ficava parada à espera de que escrevesses um valor. É a parte principal que pergunta, com o `input`, e passa o valor como argumento.
 
 ## As variáveis de uma função são locais
 
@@ -323,20 +345,20 @@ Na algoritmia, os parâmetros e as variáveis que nascem dentro de uma função 
 # locais.py: as variáveis de uma função só existem dentro dela.
 
 
-def total_de_unidades(quantidades):
-    """Devolve a soma das unidades de uma lista de quantidades.
+def total_apanhados(capturas):
+    """Devolve quantos Pokémon foram apanhados, ao todo.
 
-    Recebe uma lista de inteiros, com as unidades de cada material.
+    Recebe uma lista de inteiros, com quantos foram apanhados de cada um.
     Devolve um inteiro: a soma, ou 0 se a lista estiver vazia.
     """
     total = 0
-    for unidades in quantidades:
-        total += unidades
+    for quantos in capturas:
+        total += quantos
     return total
 
 
 total = 100
-ocupados = total_de_unidades([20, 30])
+ocupados = total_apanhados([20, 30])
 print("Devolvido pela função:", ocupados)
 print("O total da parte principal:", total)
 ```
@@ -349,115 +371,130 @@ graph LR
         T1["total = 100"]
         O["ocupados = 50"]
     end
-    subgraph chamada["chamada de total_de_unidades"]
-        Q["quantidades = [20, 30]"]
+    subgraph chamada["chamada de total_apanhados"]
+        Q["capturas = [20, 30]"]
         T2["total = 50"]
     end
     A["argumento [20, 30]"] --> Q
     T2 -- "return 50" --> O
 ```
 
-O diagrama mostra os dois sítios. Cada um tem o seu `total`: na chamada só entra o argumento, e da chamada só sai o valor do `return`.
+O diagrama mostra os dois sítios. Cada um tem o seu `total`: na chamada só entra o argumento, e da chamada só sai o valor do `return`. O `return total` devolve o 50, e não a variável. O 50 fica no `ocupados`, porque é o nome que está à esquerda do `=`, e o `total` da parte principal não muda.
 
-Uma variável local não se vê fora da função. Com `print(unidades)` acrescentado no fim, na linha 20, o programa escreve as duas linhas e para:
+Uma variável local não se vê fora da função. Com `print(quantos)` acrescentado no fim, na linha 20, o programa escreve as duas linhas e para:
 
 ```text
 Traceback (most recent call last):
   File "C:\Users\aluno\Documents\lp-python\locais.py", line 20, in <module>
-    print(unidades)
-          ^^^^^^^^
-NameError: name 'unidades' is not defined
+    print(quantos)
+          ^^^^^^^
+NameError: name 'quantos' is not defined
 ```
 
-A variável `unidades` só existiu durante a chamada.
+A variável `quantos` só existiu durante a chamada.
 
 ## Dentro da função: parâmetros, variáveis locais e constantes
 
 Na algoritmia, havia uma regra das aulas: dentro de uma função só se usam os seus parâmetros, as suas variáveis locais e as constantes. O que mais fizer falta entra pelos parâmetros. Em Python, a regra é a mesma.
 
-Imagina que queres contar os materiais que têm de ser encomendados, e escreves uma função que soma 1 a uma variável da parte principal:
+### Uma função não muda as variáveis da parte principal
+
+O teu objetivo é apanhar pelo menos 10 de cada Pokémon. Para contares os que ainda não chegaram lá, escreves uma função que soma 1 a uma variável da parte principal:
 
 ```python
-# encomendas.py: tenta contar as encomendas numa variável da parte principal.
-MINIMO_ENCOMENDA = 10
+# abaixo_do_objetivo.py: tenta contar numa variável da parte principal.
+OBJETIVO = 10
 
 
-def contar_encomenda(quantidade):
-    """Devia somar 1 às encomendas se o material estiver abaixo do mínimo."""
-    if quantidade < MINIMO_ENCOMENDA:
-        encomendas += 1
+def contar_abaixo(quantos):
+    """Devia somar 1 à contagem se o Pokémon estiver abaixo do objetivo."""
+    if quantos < OBJETIVO:
+        abaixo += 1
 
 
-encomendas = 0
-contar_encomenda(4)
-print("Encomendas:", encomendas)
+abaixo = 0
+contar_abaixo(4)
+print("Abaixo do objetivo:", abaixo)
 ```
 
 ```text
 Traceback (most recent call last):
-  File "C:\Users\aluno\Documents\lp-python\encomendas.py", line 12, in <module>
-    contar_encomenda(4)
-    ~~~~~~~~~~~~~~~~^^^
-  File "C:\Users\aluno\Documents\lp-python\encomendas.py", line 8, in contar_encomenda
-    encomendas += 1
-    ^^^^^^^^^^
-UnboundLocalError: cannot access local variable 'encomendas' where it is not associated with a value
+  File "C:\Users\aluno\Documents\lp-python\abaixo_do_objetivo.py", line 12, in <module>
+    contar_abaixo(4)
+    ~~~~~~~~~~~~~^^^
+  File "C:\Users\aluno\Documents\lp-python\abaixo_do_objetivo.py", line 8, in contar_abaixo
+    abaixo += 1
+    ^^^^^^
+UnboundLocalError: cannot access local variable 'abaixo' where it is not associated with a value
 ```
 
-O **`UnboundLocalError`** é o erro de uma variável local usada antes de ter valor. A mensagem quer dizer "não consigo usar a variável local `encomendas`, porque ainda não tem valor". `encomendas += 1` é o mesmo que `encomendas = encomendas + 1`. Como dá um valor a `encomendas`, o Python trata-a como variável local da função. Mas, para fazer a conta, tem primeiro de ler o valor dela, e a local ainda não tem nenhum. A mensagem aponta duas linhas: a chamada, na parte principal, e, por baixo, a linha dentro da função onde o programa parou.
+O **`UnboundLocalError`** é o erro de uma variável local usada antes de ter valor. A mensagem quer dizer "não consigo usar a variável local `abaixo`, porque ainda não tem valor". `abaixo += 1` é o mesmo que `abaixo = abaixo + 1`. Como dá um valor a `abaixo`, o Python trata-a como variável local da função. Mas, para fazer a conta, tem primeiro de ler o valor dela, e a local ainda não tem nenhum. A mensagem aponta duas linhas: a chamada, na parte principal, e, por baixo, a linha dentro da função onde o programa parou.
 
-Nas aulas, uma função não muda as variáveis da parte principal. Devolve um valor, e é a parte principal que o usa:
+Nas aulas, uma função não muda as variáveis da parte principal. Devolve um valor, e é a parte principal que o usa.
+
+### Uma função que devolve `True` ou `False`
+
+A função passa a responder a uma pergunta, "está abaixo do objetivo?", e é a parte principal que conta:
 
 ```python
-# encomendas.py: conta os materiais que têm de ser encomendados.
-MINIMO_ENCOMENDA = 10
+# abaixo_do_objetivo.py: conta os Pokémon que estão abaixo do objetivo.
+OBJETIVO = 10
 
 
-def precisa_de_encomenda(quantidade):
-    """Diz se um material tem de ser encomendado.
+def esta_abaixo(quantos):
+    """Diz se um Pokémon está abaixo do objetivo.
 
-    Recebe a quantidade em stock, um inteiro igual ou maior do que zero.
-    Devolve True se a quantidade estiver abaixo de MINIMO_ENCOMENDA, e False
-    se não estiver.
+    Recebe quantos foram apanhados desse Pokémon, um inteiro igual ou maior
+    do que zero. Devolve True se forem menos do que OBJETIVO, e False se não
+    forem.
     """
-    return quantidade < MINIMO_ENCOMENDA
+    return quantos < OBJETIVO
 
 
-encomendas = 0
-for quantidade in [12, 4, 30, 0]:
-    if precisa_de_encomenda(quantidade):
-        encomendas += 1
-print("Encomendas:", encomendas)
+abaixo = 0
+for quantos in [12, 4, 30, 0]:
+    if esta_abaixo(quantos):
+        abaixo += 1
+print("Abaixo do objetivo:", abaixo)
 ```
 
-Aparece `Encomendas: 2`, pelo 4 e pelo 0. A comparação dá `True` ou `False`, e o `return` devolve esse valor, que o `if` usa. A constante lê-se dentro da função sem problema, porque a função só a lê e nunca lhe dá um valor.
+| Volta | `quantos` | `esta_abaixo(quantos)` | `abaixo` no fim da volta |
+| --- | ---: | --- | ---: |
+| 1.ª | 12 | `False` | 0 |
+| 2.ª | 4 | `True` | 1 |
+| 3.ª | 30 | `False` | 1 |
+| 4.ª | 0 | `True` | 2 |
 
-O Python deixa uma função ler uma variável da parte principal sem a receber por parâmetro, mas assim a função só serve para essa variável:
+Aparece `Abaixo do objetivo: 2`. A comparação dá `True` ou `False`, e o `return` devolve esse valor. Na 2.ª volta, a linha do `if` passa a valer `if True:`, e por isso não precisa de `== True`. A constante lê-se dentro da função sem problema, porque a função só a lê e nunca lhe dá um valor.
+
+### O nome da parte principal no lugar do parâmetro
+
+O Python deixa uma função ler uma variável da parte principal sem a receber por parâmetro, mas assim a função só serve para essa variável. Aqui, há duas listas, a tua e a da Rita, uma amiga:
 
 ```python
 # parametro_trocado.py: a função usa o nome da parte principal em vez do parâmetro.
 
 
-def total_de_unidades(quantidades):
-    """Devia devolver a soma das unidades da lista que recebe."""
+def total_apanhados(capturas):
+    """Devia devolver a soma das capturas da lista que recebe."""
     total = 0
-    for unidades in base:
-        total += unidades
+    for quantos in teus:
+        total += quantos
     return total
 
 
-base = [12, 30, 45]
-mina = [60, 4, 15]
-print("Base:", total_de_unidades(base))
-print("Mina:", total_de_unidades(mina))
+teus = [12, 30, 45]
+da_rita = [60, 4, 15]
+print("Teus:", total_apanhados(teus))
+print("Da Rita:", total_apanhados(da_rita))
 ```
 
-Aparecem `Base: 87` e `Mina: 87`, sem nenhuma mensagem. O ciclo percorre `base`, a lista da parte principal, e não o parâmetro, e por isso a mina fica com o total da base. Acontece muito numa função que nasceu de um bloco da parte principal e ficou com o nome antigo no corpo. Só um teste com outra lista dá por isso. No corpo, usa-se sempre o parâmetro: `for unidades in quantidades:`.
+Aparecem `Teus: 87` e `Da Rita: 87`, sem nenhuma mensagem. O ciclo percorre `teus`, a lista da parte principal, e não o parâmetro, e por isso a Rita fica com o teu total. Acontece muito numa função que nasceu de um bloco da parte principal e ficou com o nome antigo no corpo. Só um teste com outra lista dá por isso. No corpo, usa-se sempre o parâmetro: `for quantos in capturas:`.
 
 <details>
 <summary>Para ires mais longe: a palavra <code>global</code></summary>
 
-Na internet, vais encontrar a palavra `global`. Escrita no início de uma função, como `global encomendas`, deixa-a mudar a variável da parte principal, e o `UnboundLocalError` desaparece. Nas aulas, não se usa. A função passa a depender de uma variável que não recebeu, e já não se testa sozinha. E um valor da parte principal muda sem a parte principal o mostrar. Quando uma função tem de mudar um valor, recebe-o por parâmetro e devolve o valor novo.
+Na internet, vais encontrar a palavra `global`. Escrita no início de uma função, como `global abaixo`, deixa-a mudar a variável da parte principal, e o `UnboundLocalError` desaparece. Nas aulas, não se usa. A função passa a depender de uma variável que não recebeu, e já não se testa sozinha. E um valor da parte principal muda sem a parte principal o mostrar. Quando uma função tem de mudar um valor, recebe-o por parâmetro e devolve o valor novo.
 
 </details>
 
@@ -476,15 +513,15 @@ O Python executa o ficheiro de cima para baixo, e é a linha do `def` que cria a
 ```python
 # ordem.py: a chamada aparece antes do def.
 
-ocupados = total_de_unidades([12, 30, 45])
-print("Unidades no armazém:", ocupados)
+ocupados = total_apanhados([12, 30, 45])
+print("Pokémon nas caixas:", ocupados)
 
 
-def total_de_unidades(quantidades):
-    """Devolve a soma das unidades de uma lista de quantidades."""
+def total_apanhados(capturas):
+    """Devolve quantos Pokémon foram apanhados, ao todo."""
     total = 0
-    for unidades in quantidades:
-        total += unidades
+    for quantos in capturas:
+        total += quantos
     return total
 ```
 
@@ -493,9 +530,9 @@ O programa para logo na linha 3:
 ```text
 Traceback (most recent call last):
   File "C:\Users\aluno\Documents\lp-python\ordem.py", line 3, in <module>
-    ocupados = total_de_unidades([12, 30, 45])
-               ^^^^^^^^^^^^^^^^^
-NameError: name 'total_de_unidades' is not defined
+    ocupados = total_apanhados([12, 30, 45])
+               ^^^^^^^^^^^^^^^
+NameError: name 'total_apanhados' is not defined
 ```
 
 A função está escrita no ficheiro, mas o Python ainda não chegou ao `def` quando encontra a chamada. Corrige-se pondo a função antes da parte principal.
@@ -504,7 +541,7 @@ A função está escrita no ficheiro, mas o Python ainda não chegou ao `def` qu
 
 ### Passo 1: O enunciado
 
-> No lago do jogo, duas equipas pescam durante cinco minutos, e o peso de cada peixe, em gramas, fica numa lista por equipa. A equipa azul pescou `[350, 120, 800]`, e a verde pescou `[400, 400, 300, 90]`. O programa mostra, para cada equipa, o peso total e o maior peixe, e diz quem ganhou. Ganha quem tiver mais gramas no total, e, com o mesmo total, é empate. Uma equipa que não pescou nada tem 0 gramas e não tem maior peixe.
+> Noutro jogo, duas equipas pescam num lago durante cinco minutos, e o peso de cada peixe, em gramas, fica numa lista por equipa. A equipa azul pescou `[350, 120, 800]`, e a verde pescou `[400, 400, 300, 90]`. O programa mostra, para cada equipa, o peso total e o maior peixe, e diz quem ganhou. Ganha quem tiver mais gramas no total, e, com o mesmo total, é empate. Uma equipa que não pescou nada tem 0 gramas e não tem maior peixe.
 
 ### Passo 2: As funções que fazem falta
 
@@ -541,7 +578,7 @@ A lista vazia não entra nos casos do `maior_peixe`, porque sem peixes não há 
 O programa começa pela primeira função e pelas suas linhas de teste:
 
 ```python
-# pesca.py: o concurso de pesca no lago do jogo, com duas equipas.
+# pesca.py: o concurso de pesca de um jogo, com duas equipas.
 
 
 def peso_total(peixes):
@@ -599,7 +636,7 @@ As sete linhas batem certo, e as duas funções estão prontas a usar.
 As linhas de teste desligam-se, e entram o procedimento e a parte principal. O programa completo fica assim:
 
 ```python
-# pesca.py: o concurso de pesca no lago do jogo, com duas equipas.
+# pesca.py: o concurso de pesca de um jogo, com duas equipas.
 
 
 def peso_total(peixes):
@@ -695,19 +732,24 @@ Os quatro casos dão o que a tabela diz. O da equipa sem peixes confirma que o `
 
 ### Um argumento a menos na chamada
 
-Com `mostrar_stock("tábuas")`, sem a quantidade, o programa para:
+Com `mostrar_objeto("Poké Balls")`, sem a quantidade, o programa para:
 
 ```text
-TypeError: mostrar_stock() missing 1 required positional argument: 'quantidade'
+TypeError: mostrar_objeto() missing 1 required positional argument: 'quantidade'
 ```
 
-A mensagem quer dizer "falta 1 argumento obrigatório: `quantidade`". Cada parâmetro precisa do seu argumento. Compara a chamada com o cabeçalho, argumento a argumento: o número tem de ser o mesmo, e a ordem também.
+A mensagem quer dizer "falta 1 argumento obrigatório: `quantidade`". Compara a chamada com o cabeçalho, argumento a argumento. Rever: [Um argumento a menos](../01-algoritmos/05-testar-depurar-e-melhorar.md#um-argumento-a-menos).
+
+### A chamada sem parênteses
+
+Com `print(total_apanhados)`, aparece uma coisa como `<function total_apanhados at 0x102c63c10>`, sem mensagem de erro. O nome sozinho é a própria função, e são os parênteses que a chamam. Corrige-se com `print(total_apanhados([12, 30, 45]))`.
 
 ## Palavras novas deste guia
 
 - `def`: a palavra que começa o cabeçalho de uma função em Python.
 - Procedimento: uma função sem `return`, que faz um trabalho, como escrever no ecrã; a sua chamada devolve `None`.
 - `return`: a instrução que entrega um valor a quem chamou a função e acaba a função.
+- `None`: o valor que quer dizer "nada"; é o que devolve uma função que chega ao fim sem `return`.
 - Docstring: a documentação de uma função, entre três aspas de cada lado, logo por baixo do cabeçalho.
 - Linha de teste: um `print` com a chamada de uma função e o valor esperado, para os comparar.
 - `UnboundLocalError`: o erro de execução de uma variável local usada antes de ter valor.

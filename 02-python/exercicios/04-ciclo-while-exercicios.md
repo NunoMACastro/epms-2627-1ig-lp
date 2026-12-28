@@ -2,65 +2,106 @@
 
 # Ficha de exercícios: Ciclo while
 
-Praticas o `while`: as voltas de um ciclo, a validação repetida, a sentinela, o contador e o acumulador. Os exercícios 1 a 5 são obrigatórios. Guarda os ficheiros na tua pasta `lp-python`, e escreve as respostas que se pedem em comentários, nos próprios ficheiros. Para rever: o [guia do tema](../04-ciclo-while.md) e o [laboratório](../laboratorios/04-ciclo-while-laboratorio.md).
+Praticas o `while`: as voltas de um ciclo, a validação repetida, a sentinela, o contador, o acumulador e a média. Os exercícios 1 a 7 são obrigatórios. Guarda os ficheiros na tua pasta `lp-python`, e escreve as respostas que se pedem em comentários, nos próprios ficheiros. Para rever: o [guia do tema](../04-ciclo-while.md) e o [laboratório](../laboratorios/04-ciclo-while-laboratorio.md).
 
-## Exercício 1: A colónia de slimes
+## Exercício 1: As partilhas de um vídeo
 
-Num jogo, uma colónia de slimes duplica em cada ronda. Este programa conta as rondas até a colónia passar de 50 slimes:
+As partilhas de um vídeo duplicam a cada hora. Este programa conta as horas até passarem de 50:
 
 ```python
-# slimes.py: conta as rondas até a colónia de slimes passar de 50.
+# partilhas.py: conta as horas até as partilhas de um vídeo passarem de 50.
 LIMITE = 50
 
-slimes = 3
-rondas = 0
-while slimes <= LIMITE:
-    slimes = slimes * 2
-    rondas += 1
-print("Rondas:", rondas)
-print("Slimes:", slimes)
+partilhas = 3
+horas = 0
+while partilhas <= LIMITE:
+    partilhas = partilhas * 2
+    horas += 1
+print("Horas:", horas)
+print("Partilhas:", partilhas)
 ```
 
-O objetivo é a tabela de iterações deste ciclo, prevista por ti e confirmada pelo computador. Copia o programa para o ficheiro `slimes.py`. Completa a tabela num comentário no fim do ficheiro, até ao teste que dá `False`, e diz o que o programa escreve. Confirma-a com linhas de observação, e tira-as quando a tabela observada for igual à tua.
+O objetivo é a tabela de iterações deste ciclo, prevista por ti e confirmada pelo computador. Copia o programa para o ficheiro `partilhas.py`. Completa a tabela num comentário no fim do ficheiro, até ao teste que dá `False`, e diz o que o programa escreve. Confirma-a com linhas de observação, e tira-as quando a tabela observada for igual à tua.
 
-| Teste | `slimes` | `rondas` | Condição |
+| Teste | `partilhas` | `horas` | Condição |
 | --- | ---: | ---: | --- |
 | 1.º | 3 | 0 | `3 <= 50` dá `True` |
 | 2.º | 6 | 1 | |
 
-Por fim, corre o programa com 60 slimes no início, e depois volta a pôr 3. Num segundo comentário, diz quantas voltas deu o ciclo com 60 e o que apareceu no ecrã.
+Por fim, corre o programa com 60 partilhas no início, e depois volta a pôr 3. Num segundo comentário, diz quantas voltas deu o ciclo com 60 e o que apareceu no ecrã.
 
 Rever: [Repetir com `while`](../04-ciclo-while.md#repetir-com-while) e [Ver as voltas com linhas de observação](../04-ciclo-while.md#ver-as-voltas-com-linhas-de-observação).
 
 <details>
 <summary>Pista</summary>
 
-Preenche primeiro a coluna `slimes`, a duplicar de linha para linha, e só depois a condição de cada linha. A tabela acaba na primeira condição que dá `False`.
+Preenche primeiro a coluna `partilhas`, a duplicar de linha para linha, e só depois a condição de cada linha. A tabela acaba na primeira condição que dá `False`.
 
 </details>
 
-## Exercício 2: A classe da personagem
+## Exercício 2: O carrossel
 
-Num jogo de aventura, a personagem pode ser guerreira, maga ou arqueira, e escolhe-se com uma letra maiúscula: `G`, `M` ou `A`. Escreve o programa `classe.py`, que pergunta a classe. Enquanto a resposta não for uma das três letras, escreve `Classe desconhecida. Escreve G, M ou A:` e pergunta outra vez. No fim, escreve a classe escolhida. Com `x` e depois `A`, o ecrã fica assim:
+Um carrossel dá 5 voltas em cada viagem. Escreve o programa `carrossel.py`, que escreve uma linha por volta e, no fim, diz que o carrossel parou:
 
 ```text
-Classe da personagem (G, M ou A)? x
-Classe desconhecida. Escreve G, M ou A: A
-Classe escolhida: A
+Volta 1
+Volta 2
+Volta 3
+Volta 4
+Volta 5
+O carrossel parou.
 ```
 
-Experimenta-o também com `M` à primeira, e com `Z`, `guerreiro`, `g` e `G`, por esta ordem.
+O número de voltas fica numa constante. Experimenta-o também com 1 volta, e com 0 voltas, em que só aparece a última linha.
+
+Rever: [As três peças de um ciclo](../04-ciclo-while.md#as-três-peças-de-um-ciclo).
+
+## Exercício 3: O tipo do inicial
+
+Num jogo de Pokémon, começas com um Pokémon, o inicial, que pode ser do tipo fogo, água ou planta. O tipo escolhe-se com uma letra maiúscula: `F`, `A` ou `P`. Escreve o programa `tipo_inicial.py`, que pergunta o tipo. Enquanto a resposta não for uma das três letras, escreve `Tipo desconhecido. Escreve F, A ou P:` e pergunta outra vez. No fim, escreve o tipo escolhido. Com `x` e depois `A`, o ecrã fica assim:
+
+```text
+Tipo do inicial (F, A ou P)? x
+Tipo desconhecido. Escreve F, A ou P: A
+Tipo escolhido: A
+```
+
+Experimenta-o também com `P` à primeira, e com `Z`, `fogo`, `f` e `F`, por esta ordem.
 
 Rever: [A validação repetida pede o valor outra vez](../04-ciclo-while.md#a-validação-repetida-pede-o-valor-outra-vez) e [Juntar condições com `and`, `or` e `not`](../03-selecao.md#juntar-condições-com-and-or-e-not).
 
 <details>
 <summary>Pista</summary>
 
-Escreve primeiro a condição de uma resposta válida, como no `chave.py` do tema 03. A do `while` é a contrária.
+Escreve primeiro a condição de uma resposta válida, como no `guardar.py` do tema 03. A do `while` é a contrária.
 
 </details>
 
-## Exercício 3: A sala de espera
+## Exercício 4: A paragem do autocarro
+
+O autocarro da escola tem 8 paragens, numeradas de 1 a 8. Escreve o programa `paragens.py`, que pergunta em que paragem queres sair, e volta a perguntar enquanto ela não existir. Depois, escreve cada paragem por onde o autocarro passa, até à tua:
+
+```text
+Em que paragem queres sair (1 a 8)? 12
+Essa paragem não existe. Escreve de 1 a 8: 3
+Paragem 1
+Paragem 2
+Paragem 3
+Sais aqui.
+```
+
+Experimenta-o também com 8, com 1, e com 0, -2 e 2, por esta ordem.
+
+Rever: [A validação repetida pede o valor outra vez](../04-ciclo-while.md#a-validação-repetida-pede-o-valor-outra-vez) e [As três peças de um ciclo](../04-ciclo-while.md#as-três-peças-de-um-ciclo).
+
+<details>
+<summary>Pista</summary>
+
+Faz primeiro só a pergunta, e confirma que o programa recusa o 0 e o 12. As paragens escrevem-se depois, e a última já não é sempre a mesma.
+
+</details>
+
+## Exercício 5: A sala de espera
 
 Num jogo online, os jogadores esperam numa sala, e uma partida só começa com pelo menos 4 jogadores. Escreve o programa `sala_de_espera.py`, que lê o nome de cada jogador que entra, até se escrever `fim`. No fim, escreve quantos jogadores entraram. Com pelo menos 4, escreve `A partida pode começar.`; com menos, escreve quantos faltam, como `Jogadores em falta: 3`. Com cinco jogadores, o ecrã fica assim:
 
@@ -86,16 +127,16 @@ Se o programa parar com `ValueError`, lê na última linha o que o `int` recebeu
 
 </details>
 
-## Exercício 4: Subir de nível
+## Exercício 6: Subir de nível
 
-Para subir ao nível seguinte, uma personagem precisa de 100 pontos de experiência, que ganha em missões. Cada missão dá pelo menos 1 ponto. Escreve o programa `experiencia.py`, que pergunta os pontos de cada missão e os soma, até a soma chegar aos 100. No fim, escreve `Subiste de nível.`, quantas missões fizeste e com quantos pontos ficaste. Com 40, 35 e 30, o ecrã fica assim:
+Para subir ao nível seguinte, o teu Pokémon precisa de 100 pontos de experiência, que ganha em combates. Cada combate dá pelo menos 1 ponto. Escreve o programa `experiencia.py`, que pergunta os pontos de cada combate e os soma, até a soma chegar aos 100. No fim, escreve `Subiu de nível.`, quantos combates fez e com quantos pontos ficou. Com 40, 35 e 30, o ecrã fica assim:
 
 ```text
-Pontos desta missão? 40
-Pontos desta missão? 35
-Pontos desta missão? 30
-Subiste de nível.
-Missões feitas: 3
+Pontos deste combate? 40
+Pontos deste combate? 35
+Pontos deste combate? 30
+Subiu de nível.
+Combates feitos: 3
 Experiência: 105
 ```
 
@@ -106,13 +147,62 @@ Rever: [As três peças de um ciclo](../04-ciclo-while.md#as-três-peças-de-um-
 <details>
 <summary>Pista</summary>
 
-Aqui não há sentinela: ninguém escreve um valor para acabar. Pensa nas três peças. Que variável decide se há mais uma missão, com que valor começa e onde muda?
+Aqui não há sentinela: ninguém escreve um valor para acabar. Pensa nas três peças. Que variável decide se há mais um combate, com que valor começa e onde muda?
 
 </details>
 
-## Exercício 5: Os erros da pesca
+## Exercício 7: A visita ao jardim zoológico
 
-No minijogo de pesca, o programa regista os peixes de cada lançamento da cana, até se escrever -1. No fim, mostra os lançamentos, os peixes apanhados, as pescas boas, que têm 3 peixes ou mais, e a média de peixes por lançamento. O programa tem três erros, de propósito.
+No jardim zoológico, quem tem menos de 12 anos conta como criança. Escreve o programa `zoo.py`, que lê a idade de cada pessoa de um grupo, até se escrever -1. No fim, escreve quantas pessoas entraram, quantas são crianças e a média das idades:
+
+```text
+Idade (-1 para terminar)? 45
+Idade (-1 para terminar)? 11
+Idade (-1 para terminar)? 12
+Idade (-1 para terminar)? 9
+Idade (-1 para terminar)? -1
+Pessoas: 4
+Crianças: 2
+Média das idades: 19.25
+```
+
+Com o -1 logo à primeira, escreve `Pessoas: 0`, `Crianças: 0` e `Não entrou ninguém.`. Experimenta-o também com um bebé de 0 anos e uma pessoa de 40, que dão 1 criança e a média `20.0`.
+
+Rever: [Contar só algumas voltas](../04-ciclo-while.md#contar-só-algumas-voltas) e [A média, só quando há valores](../04-ciclo-while.md#a-média-só-quando-há-valores).
+
+<details>
+<summary>Pista</summary>
+
+Que linhas correm para todas as pessoas, e qual corre só para as crianças?
+
+</details>
+
+## Desafios
+
+### Desafio 1: O PIN do telemóvel
+
+Um telemóvel desbloqueia com o PIN 4729, e quem errar três vezes deixa-o bloqueado. Escreve o programa `pin.py`, que pergunta o PIN até acertares ou até gastares as 3 tentativas. No fim, escreve `Desbloqueado à tentativa 2`, com o número da tentativa certa, ou `Telemóvel bloqueado`. Escolhe os casos de teste, com pelo menos um para cada maneira de o ciclo acabar. Escreve-os num comentário no fim do ficheiro, com o resultado esperado de cada um.
+
+Rever: [Um ciclo com duas maneiras de acabar](../../01-algoritmos/04-repeticao-e-padroes.md#um-ciclo-com-duas-maneiras-de-acabar).
+
+### Desafio 2: A escada de blocos
+
+Escreve o programa `escada.py`, que pergunta quantos degraus tem a escada, de 1 a 10. Enquanto o número estiver fora desse intervalo, volta a perguntar. Depois, desenha a escada com `#`: um bloco no primeiro degrau, e mais um em cada degrau seguinte. Usa um `while` para os degraus e outro, lá dentro, para juntar os blocos de cada degrau. Com 4 degraus, o desenho é este:
+
+```text
+#
+##
+###
+####
+```
+
+Experimenta-o também com 0, depois 11 e depois 1, e com 10.
+
+Rever: [Um ciclo dentro de outro](../../01-algoritmos/04-repeticao-e-padroes.md#um-ciclo-dentro-de-outro) e [Juntar textos](../02-dados-e-interacao.md#juntar-textos).
+
+### Desafio 3: Os erros da pesca
+
+Num minijogo de pesca, o programa regista os peixes de cada lançamento da cana, até se escrever -1. No fim, mostra os lançamentos, os peixes apanhados, as pescas boas, que têm 3 peixes ou mais, e a média de peixes por lançamento. O programa tem três erros, de propósito.
 
 ```python
 # pesca.py: o minijogo de pesca, com os peixes de cada lançamento lidos até ao -1.
@@ -154,7 +244,13 @@ Peixes por lançamento, em média: 2.5
 
 Com o -1 logo à primeira, devia escrever `Lançamentos: 0`, `Peixes apanhados: 0`, `Pescas boas: 0` e `Sem lançamentos, não há média.`.
 
-Copia o programa para o ficheiro `pesca.py` e corrige-o, mudando o mínimo possível, até os dois casos darem o ecrã esperado. Para o erro que deixa errado o número de peixes apanhados, escreve a rotina da depuração num comentário no fim do ficheiro. Diz o caso, o esperado, o obtido e o tipo de erro, a tua hipótese, como a confirmaste e o que mudaste. Para os outros dois erros, basta o tipo de erro e o que mudaste.
+Copia o programa para o ficheiro `pesca.py` e corrige-o, mudando o mínimo possível, até os dois casos darem o ecrã esperado. No fim do ficheiro, escreve só sobre o erro dos peixes apanhados, em três linhas:
+
+```python
+# Caso: o que devia aparecer e o que apareceu.
+# Causa: porque é que acontece.
+# Mudei: a linha, antes e depois.
+```
 
 Rever: [Os três tipos de erro](../01-do-algoritmo-ao-programa.md#os-três-tipos-de-erro), [Depurar com método, agora no computador](../01-do-algoritmo-ao-programa.md#depurar-com-método-agora-no-computador) e [Ver as voltas com linhas de observação](../04-ciclo-while.md#ver-as-voltas-com-linhas-de-observação).
 
@@ -165,35 +261,14 @@ Começa pelo erro que dá mensagem. Nos outros, compara o ecrã com o esperado, 
 
 </details>
 
-## Desafios
-
-### Desafio 1: O cofre do castelo
-
-O cofre do castelo abre com o código 4729, e quem errar três vezes deixa-o bloqueado. Escreve o programa `cofre.py`, que pergunta o código até acertares ou até gastares as 3 tentativas. No fim, escreve `O cofre abriu à tentativa 2`, com o número da tentativa certa, ou `O cofre bloqueou`. Escolhe os casos de teste, com pelo menos um para cada maneira de o ciclo acabar. Escreve-os num comentário no fim do ficheiro, com o resultado esperado de cada um.
-
-Rever: [Um ciclo com duas maneiras de acabar](../../01-algoritmos/04-repeticao-e-padroes.md#um-ciclo-com-duas-maneiras-de-acabar).
-
-### Desafio 2: A escada de blocos
-
-Escreve o programa `escada.py`, que pergunta quantos degraus tem a escada, de 1 a 10, e volta a perguntar enquanto o número não der. Depois, desenha a escada com `#`: um bloco no primeiro degrau, e mais um em cada degrau seguinte. Usa só o `while`, também para desenhar cada degrau. Com 4 degraus, o desenho é este:
-
-```text
-#
-##
-###
-####
-```
-
-Experimenta-o também com 0, depois 11 e depois 1, e com 10.
-
-Rever: [Um ciclo dentro de outro](../../01-algoritmos/04-repeticao-e-padroes.md#um-ciclo-dentro-de-outro) e [Juntar textos](../02-dados-e-interacao.md#juntar-textos).
-
 ## Critérios de conclusão
 
-- O `slimes.py` tem a tabela prevista num comentário, igual à observada, e o segundo comentário diz o que acontece com 60 slimes.
-- O `classe.py` aceita só `G`, `M` e `A`, e dá o ecrã certo nos três casos do enunciado.
+- O `partilhas.py` tem a tabela prevista num comentário, igual à observada, e o segundo comentário diz o que acontece com 60 partilhas.
+- O `carrossel.py` escreve uma linha por volta, com 5, com 1 e com 0 voltas.
+- O `tipo_inicial.py` aceita só `F`, `A` e `P`, e dá o ecrã certo nos três casos do enunciado.
+- O `paragens.py` só aceita uma paragem de 1 a 8, e escreve todas até à tua, nos quatro casos.
 - O `sala_de_espera.py` dá o resultado certo nos quatro casos, também com `fim` logo à primeira.
 - O `experiencia.py` dá o resultado certo nos quatro casos, e para assim que a soma chega aos 100.
-- O `pesca.py` dá o ecrã esperado nos dois casos. O comentário do fim tem a rotina completa do erro dos peixes apanhados, e o tipo e a correção dos outros dois.
+- O `zoo.py` dá o resultado certo nos três casos, também sem ninguém.
 
 ![Rodapé](../../imagens/rodape.png)

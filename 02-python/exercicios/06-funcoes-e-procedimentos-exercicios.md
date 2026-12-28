@@ -2,14 +2,14 @@
 
 # Ficha de exercícios: Funções e procedimentos
 
-Praticas as funções que devolvem um valor com `return`, os procedimentos, a docstring e as linhas de teste. Os exercícios 1 a 6 são obrigatórios. Os ficheiros ficam na tua pasta `lp-python`, e as respostas por palavras vão em comentários, nos próprios ficheiros. Cada função que escreveres leva a sua docstring. As que devolvem um valor levam também linhas de teste, que desligas com `#` quando batem certo. Para rever: o [guia do tema](../06-funcoes-e-procedimentos.md) e o [laboratório](../laboratorios/06-funcoes-e-procedimentos-laboratorio.md).
+Praticas as funções que devolvem um valor com `return`, os procedimentos, a docstring e as linhas de teste. Os exercícios 1 a 8 são obrigatórios. Os ficheiros ficam na tua pasta `lp-python`, e as respostas por palavras vão em comentários, nos próprios ficheiros. Cada função que escreveres leva a sua docstring. As que devolvem um valor levam também linhas de teste, que desligas com `#` quando batem certo. Para rever: o [guia do tema](../06-funcoes-e-procedimentos.md) e o [laboratório](../laboratorios/06-funcoes-e-procedimentos-laboratorio.md).
 
 ## Exercício 1: O combate
 
-Num jogo de aventura, este programa calcula o dano dos ataques e a vida das personagens:
+Num combate de Pokémon, cada ataque tira vida ao adversário. A vida que tira é o dano, que cresce com o nível de quem ataca, o número que diz quão forte ele é. Este programa calcula o dano dos ataques e a vida que sobra:
 
 ```python
-# combate.py: as personagens de um jogo de aventura, num combate.
+# combate.py: o dano dos ataques e a vida dos Pokémon, num combate.
 DANO_BASE = 10
 
 
@@ -23,7 +23,7 @@ def dano(nivel):
 
 
 def mostrar_vida(nome, vida):
-    """Escreve a vida de uma personagem.
+    """Escreve a vida de um Pokémon.
 
     Recebe o nome, um texto, e a vida, um inteiro. Não devolve nada:
     escreve uma linha.
@@ -32,7 +32,7 @@ def mostrar_vida(nome, vida):
 
 
 def vida_depois(vida, ataque):
-    """Devolve a vida de uma personagem depois de um ataque.
+    """Devolve a vida de um Pokémon depois de um ataque.
 
     Recebe a vida e o dano do ataque, dois inteiros. Devolve um inteiro:
     a vida que sobra, ou 0 se o ataque for igual ou maior do que a vida.
@@ -44,16 +44,16 @@ def vida_depois(vida, ataque):
 
 print(dano(1))
 print(dano(0) + dano(2))
-mostrar_vida("Dragão", 50)
+mostrar_vida("Charizard", 50)
 print(vida_depois(50, dano(4)))
 print(vida_depois(20, dano(3)))
-resultado = mostrar_vida("Goblin", 8)
+resultado = mostrar_vida("Rattata", 8)
 print(resultado)
 ```
 
 Copia o programa para o ficheiro `combate.py`. Antes de o correres, escreve num comentário, no fim do ficheiro, as linhas que esperas ver no ecrã, pela ordem. Depois, corre-o e confere. Para cada linha em que te enganaste, explica no mesmo comentário o que aconteceu.
 
-Rever: [O `return` devolve um valor a quem chamou](../06-funcoes-e-procedimentos.md#o-return-devolve-um-valor-a-quem-chamou) e [Os procedimentos devolvem `None`](../06-funcoes-e-procedimentos.md#os-procedimentos-devolvem-none).
+Rever: [O `return` devolve um valor a quem chamou](../06-funcoes-e-procedimentos.md#o-return-devolve-um-valor-a-quem-chamou), [O `return` termina a função](../06-funcoes-e-procedimentos.md#o-return-termina-a-função) e [Os procedimentos devolvem `None`](../06-funcoes-e-procedimentos.md#os-procedimentos-devolvem-none).
 
 <details>
 <summary>Pista</summary>
@@ -62,7 +62,44 @@ Uma chamada que está dentro dos parênteses de outra calcula-se primeiro. Para 
 
 </details>
 
-## Exercício 2: A medalha do nível
+## Exercício 2: Os pontos a dobrar
+
+Na última ronda de um jogo de perguntas, os pontos valem a dobrar. Escreve o programa `ultima_ronda.py`, com uma função `pontos_a_dobrar(pontos)` que devolve o dobro dos pontos. Com 40, devolve 80. Com 0, devolve 0.
+
+A parte principal pergunta os pontos e escreve quanto valem:
+
+```text
+Pontos da última ronda? 35
+Valem 70 pontos.
+```
+
+Rever: [O `return` devolve um valor a quem chamou](../06-funcoes-e-procedimentos.md#o-return-devolve-um-valor-a-quem-chamou).
+
+## Exercício 3: A montanha-russa
+
+Para andar na montanha-russa é preciso ter 140 cm ou mais. Escreve o programa `montanha_russa.py`, com duas funções:
+
+a) `pode_entrar(altura)` devolve `True` se a altura chegar, e `False` se não chegar. Testa-a com 139, 140 e 141.
+
+b) `mostrar_entrada(nome, altura)` é um procedimento: usa a `pode_entrar` e escreve uma linha no ecrã. Com estas três chamadas na parte principal:
+
+```python fragment as chamadas da parte principal: as funções são o trabalho do aluno
+mostrar_entrada("Rita", 152)
+mostrar_entrada("Tiago", 139)
+mostrar_entrada("Inês", 140)
+```
+
+o programa escreve:
+
+```text
+Rita pode entrar.
+Tiago não pode entrar.
+Inês pode entrar.
+```
+
+Rever: [Uma função que devolve `True` ou `False`](../06-funcoes-e-procedimentos.md#uma-função-que-devolve-true-ou-false) e [Os procedimentos devolvem `None`](../06-funcoes-e-procedimentos.md#os-procedimentos-devolvem-none).
+
+## Exercício 4: A medalha do nível
 
 Num jogo de puzzles, cada nível dá uma medalha pelos pontos:
 
@@ -82,9 +119,9 @@ Medalha: prata
 
 As linhas de teste da função experimentam os dois lados de cada limite e também o 0.
 
-Rever: [O `return` devolve um valor a quem chamou](../06-funcoes-e-procedimentos.md#o-return-devolve-um-valor-a-quem-chamou) e [Testar cada função sozinha](../06-funcoes-e-procedimentos.md#testar-cada-função-sozinha).
+Rever: [O `return` devolve um valor a quem chamou](../06-funcoes-e-procedimentos.md#o-return-devolve-um-valor-a-quem-chamou), [O `return` termina a função](../06-funcoes-e-procedimentos.md#o-return-termina-a-função) e [Testar cada função sozinha](../06-funcoes-e-procedimentos.md#testar-cada-função-sozinha).
 
-## Exercício 3: A loja de poções
+## Exercício 5: A loja de poções
 
 Na loja do jogo, cada poção custa 15 moedas. Este programa mostra o custo de uma compra:
 
@@ -125,84 +162,57 @@ Na parte principal, experimenta `print(mostrar_custo(3))`. O que aparece por bai
 
 </details>
 
-## Exercício 4: A primeira onda difícil
+## Exercício 6: O primeiro mais forte
 
-Num jogo de defesa da torre, os inimigos chegam em ondas. Esta lista tem os inimigos de cada onda, pela ordem em que chegam:
+Num jogo de Pokémon, um ginásio é um sítio onde enfrentas vários treinadores seguidos, e cada um combate com um Pokémon. Esta lista tem o nível do Pokémon de cada treinador, pela ordem em que os enfrentas:
 
 ```python
-ondas = [8, 12, 25, 30, 18]
+niveis = [8, 12, 25, 30, 18]
 ```
 
-No modo normal, uma onda é difícil com mais de 20 inimigos, e no modo fácil, com mais de 28. Escreve o programa `ondas.py`, com uma função `primeira_onda_dificil(inimigos, limite)`. A função devolve o índice da primeira onda com mais inimigos do que o limite, ou -1 se nenhuma tiver. Com a lista acima, o programa escreve:
+O teu Pikachu está no nível 20, e o teu Eevee, no nível 28. Um treinador é mais forte quando o Pokémon dele tem um nível maior do que o do teu. Escreve o programa `ginasio_niveis.py`, com uma função `primeiro_mais_forte(niveis, meu_nivel)`. A função devolve o índice do primeiro treinador mais forte, ou -1 se nenhum for. Com a lista acima, o programa escreve:
 
 ```text
-Modo normal: a primeira onda difícil é a onda 3
-Modo fácil: a primeira onda difícil é a onda 4
+Com o Pikachu: o primeiro mais forte é o treinador 3
+Com o Eevee: o primeiro mais forte é o treinador 4
 ```
 
-Com a lista `[8, 12, 25]`, a segunda linha passa a ser `Modo fácil: nenhuma onda difícil`. As linhas de teste da função incluem a lista vazia, uma onda com exatamente o limite e a mesma lista com dois limites diferentes.
+Com a lista `[8, 12, 25]`, a segunda linha passa a ser `Com o Eevee: nenhum treinador é mais forte`. As linhas de teste da função incluem a lista vazia, um treinador com o teu nível e a mesma lista com dois níveis teus diferentes.
 
 Rever: [O `return` termina a função](../06-funcoes-e-procedimentos.md#o-return-termina-a-função).
 
-## Exercício 5: As manobras de skate
+## Exercício 7: A sala de cinema
 
-Num jogo de skate, cada manobra de uma volta dá pontos. O programa `skate.py` devia mostrar o total da volta e o número da melhor manobra, a contar do 1, mas tem três erros, de propósito.
+Uma sala de cinema guarda-se numa tabela, com uma linha por fila. Um `"."` é um lugar livre, e um `"X"` é um lugar ocupado:
 
-```python fragment erros de propósito: o exercício pede que o aluno os encontre
-# skate.py: os pontos das manobras de uma volta num jogo de skate.
-# Este programa tem três erros, de propósito.
-
-
-def total_de_pontos(manobras)
-    """Devolve o total de pontos de uma volta.
-
-    Recebe a lista dos pontos de cada manobra, inteiros.
-    Devolve um inteiro: a soma, ou 0 se a lista estiver vazia.
-    """
-    total = 0
-    for pontos in manobras:
-        total += pontos
-    return total
-
-
-def melhor_manobra(manobras):
-    """Devolve o número da manobra com mais pontos, a contar do 1.
-
-    Recebe a lista dos pontos de cada manobra, inteiros, com pelo menos uma.
-    Devolve um inteiro e, num empate, o número da primeira.
-    """
-    i_melhor = 0
-    for i in range(0, len(manobras)):
-        if manobras[i] > manobras[i_melhor]:
-            i_melhor = i
-    return i_melhor
-
-
-manobras = [300, 750, 120, 750]
-print("Total da volta:", total_de_pontos(manobras))
-print("Melhor manobra:", melhor_manobra)
+```python
+sala = [
+    [".", "X", ".", "."],
+    ["X", "X", "X", "X"],
+    [".", "X", "X", "."],
+]
 ```
 
-| Lista | Resultado esperado |
-| --- | --- |
-| `[300, 750, 120, 750]` | `Total da volta: 1920` e `Melhor manobra: 2` |
-| `[500]` | `Total da volta: 500` e `Melhor manobra: 1` |
-| `[100, 200]` | `Total da volta: 300` e `Melhor manobra: 2` |
+Escreve o programa `cinema.py`, com duas funções:
 
-Copia o programa para o ficheiro `skate.py` e corrige-o, mudando o mínimo possível, até dar o esperado nas três listas. Num comentário no fim do programa, diz que tipo de erro é cada um. Para o erro do número da melhor manobra, escreve também a rotina da depuração. Diz o caso que falhou, o esperado e o obtido, a tua hipótese, como a confirmaste e a linha que mudaste.
+a) `lugares_livres(sala)` devolve quantos lugares estão livres na sala toda. Nesta sala, são 5.
 
-Rever: [Os três tipos de erro](../01-do-algoritmo-ao-programa.md#os-três-tipos-de-erro) e [Depurar com método, agora no computador](../01-do-algoritmo-ao-programa.md#depurar-com-método-agora-no-computador).
+b) `sala_cheia(sala)` devolve `True` se já não houver nenhum lugar livre, e `False` se ainda houver.
+
+Com esta sala, o programa escreve `Lugares livres: 5`. Com uma sala sem lugares livres, escreve só `Sala cheia.`. As linhas de teste das duas funções incluem uma sala cheia e uma sala com um só lugar, livre.
+
+Rever: [Percorrer uma lista de listas: um `for` dentro de outro](../05-ciclo-for-e-listas-simples.md#percorrer-uma-lista-de-listas-um-for-dentro-de-outro) e [As funções calculam, e a parte principal escreve](../06-funcoes-e-procedimentos.md#as-funções-calculam-e-a-parte-principal-escreve).
 
 <details>
 <summary>Pista</summary>
 
-O primeiro erro não deixa o programa começar. Depois de o corrigires, a última linha nem sequer é um número. Quando já mostrar um número, compara-o com o esperado nas três listas: falha sempre pela mesma diferença?
+Um ciclo passa por cada fila, e outro, dentro dele, passa por cada lugar dessa fila. A segunda função não precisa de nenhum ciclo.
 
 </details>
 
-## Exercício 6: O torneio de dardos
+## Exercício 8: O torneio de dardos
 
-Este programa mostra os pontos de três jogadores num torneio de dardos. Funciona, mas repete as mesmas contas para cada jogador:
+Este programa mostra os pontos de três jogadores num torneio de dardos. Cada lista tem os pontos de cada lançamento, e acertar no centro do alvo vale 50. O programa funciona, mas repete as mesmas contas para cada jogador:
 
 ```python
 # dardos.py: os pontos dos jogadores de um torneio de dardos.
@@ -280,13 +290,77 @@ Num jogo de cartas, a mão é uma lista com os números das cartas. Escreve o pr
 
 Rever: [O `return` termina a função](../06-funcoes-e-procedimentos.md#o-return-termina-a-função).
 
+### Desafio 3: As manobras de skate
+
+Num jogo de skate, cada manobra de uma volta dá pontos. O programa `skate.py` devia mostrar o total da volta e o número da melhor manobra, a contar do 1, mas tem três erros, de propósito.
+
+```python fragment erros de propósito: o exercício pede que o aluno os encontre
+# skate.py: os pontos das manobras de uma volta num jogo de skate.
+# Este programa tem três erros, de propósito.
+
+
+def total_de_pontos(manobras)
+    """Devolve o total de pontos de uma volta.
+
+    Recebe a lista dos pontos de cada manobra, inteiros.
+    Devolve um inteiro: a soma, ou 0 se a lista estiver vazia.
+    """
+    total = 0
+    for pontos in manobras:
+        total += pontos
+    return total
+
+
+def melhor_manobra(manobras):
+    """Devolve o número da manobra com mais pontos, a contar do 1.
+
+    Recebe a lista dos pontos de cada manobra, inteiros, com pelo menos uma.
+    Devolve um inteiro e, num empate, o número da primeira.
+    """
+    i_melhor = 0
+    for i in range(0, len(manobras)):
+        if manobras[i] > manobras[i_melhor]:
+            i_melhor = i
+    return i_melhor
+
+
+manobras = [300, 750, 120, 750]
+print("Total da volta:", total_de_pontos(manobras))
+print("Melhor manobra:", melhor_manobra)
+```
+
+| Lista | Resultado esperado |
+| --- | --- |
+| `[300, 750, 120, 750]` | `Total da volta: 1920` e `Melhor manobra: 2` |
+| `[500]` | `Total da volta: 500` e `Melhor manobra: 1` |
+| `[100, 200]` | `Total da volta: 300` e `Melhor manobra: 2` |
+
+Copia o programa para o ficheiro `skate.py` e corrige-o, mudando o mínimo possível, até dar o esperado nas três listas. No fim do ficheiro, escreve só sobre o erro do número da melhor manobra, em três linhas:
+
+```python
+# Caso: o que devia aparecer e o que apareceu.
+# Causa: porque é que acontece.
+# Mudei: a linha, antes e depois.
+```
+
+Rever: [Os três tipos de erro](../01-do-algoritmo-ao-programa.md#os-três-tipos-de-erro) e [Depurar com método, agora no computador](../01-do-algoritmo-ao-programa.md#depurar-com-método-agora-no-computador).
+
+<details>
+<summary>Pista</summary>
+
+O primeiro erro não deixa o programa começar. Depois de o corrigires, a última linha nem sequer é um número. Quando já mostrar um número, compara-o com o esperado nas três listas: falha sempre pela mesma diferença?
+
+</details>
+
 ## Critérios de conclusão
 
 - O `combate.py` tem, no comentário do fim, as linhas previstas e a explicação das que falharam.
+- O `ultima_ronda.py` escreve o dobro dos pontos, com a conta feita na função.
+- O `montanha_russa.py` escreve as três linhas certas, e a `pode_entrar` dá o esperado com 139, 140 e 141.
 - O `medalha.py` dá a medalha certa nos dois lados de cada limite, e as linhas de teste mostram-no.
 - O `pocoes.py` diz se a compra se faz nos quatro casos, com o custo devolvido por uma função.
-- O `ondas.py` dá as duas linhas certas com as duas listas, e a função devolve -1 quando não há onda difícil.
-- O `skate.py` dá o esperado nas três listas. O comentário do fim diz o tipo de cada erro e tem a rotina do erro da melhor manobra.
+- O `ginasio_niveis.py` dá as duas linhas certas com as duas listas, e a função devolve -1 quando nenhum treinador é mais forte.
+- O `cinema.py` conta os lugares livres da sala, e escreve `Sala cheia.` quando não há nenhum.
 - O `dardos.py` escreve o mesmo ecrã com funções, sem ciclos na parte principal, e mostra também o Trovão.
 - Cada função que escreveste tem a sua docstring, e as que devolvem um valor têm linhas de teste, desligadas com `#`.
 

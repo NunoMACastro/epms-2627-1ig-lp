@@ -2,7 +2,7 @@
 
 # Python
 
-Nesta área passas os teus algoritmos para Python e pões o computador a executá-los. Escreves os programas no VS Code, corres-nos no terminal e confirmas que dão o resultado esperado. Corresponde ao módulo UC00606, Desenvolver programas em linguagem estruturada.
+Nesta área passas os teus algoritmos para Python e pões o computador a executá-los. Escreves os programas no VS Code, corre-los no terminal e confirmas que dão o resultado esperado. Corresponde ao módulo UC00606, Desenvolver programas em linguagem estruturada.
 
 | Tema | Guia | Laboratório | Ficha | Exemplos |
 | --- | --- | --- | --- | --- |

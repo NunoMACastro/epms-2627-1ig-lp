@@ -21,20 +21,20 @@ Usa a conversão do tema 02, a validação repetida do tema 04, as linhas de tes
 
 ## Um erro de execução tem nome: a exceção
 
-No armazém do jogo, quem pede tábuas escreve quantas quer. Se escrever `doze`, por extenso, o programa fecha, e o pedido perde-se:
+Na loja de um jogo de Pokémon, escreves quantas Poké Balls queres comprar, as bolas com que se apanham os Pokémon. Se escreveres `doze`, por extenso, o programa fecha, e a compra perde-se:
 
 ```python
-# pedido.py: um pedido de tábuas ao armazém do jogo.
-texto = input("Quantas tábuas queres? ")
-tabuas = int(texto)
-print("Pedido registado:", tabuas, "tábuas")
+# compra.py: uma compra de Poké Balls na loja do jogo.
+texto = input("Quantas Poké Balls queres? ")
+bolas = int(texto)
+print("Compra registada:", bolas, "Poké Balls")
 ```
 
 ```text
-Quantas tábuas queres? doze
+Quantas Poké Balls queres? doze
 Traceback (most recent call last):
-  File "C:\Users\aluno\Documents\lp-python\pedido.py", line 3, in <module>
-    tabuas = int(texto)
+  File "C:\Users\aluno\Documents\lp-python\compra.py", line 3, in <module>
+    bolas = int(texto)
 ValueError: invalid literal for int() with base 10: 'doze'
 ```
 
@@ -49,7 +49,7 @@ Em Python, um erro de execução chama-se **exceção**, e cada uma tem um nome,
 | `ValueError` | Tema 02, com o `int("doze")` | Um valor que a função não consegue usar |
 | `TypeError` | Tema 02, com um texto e um número juntos com `+` | Um tipo que a operação não aceita |
 | `IndexError` | Tema 02, com um índice a mais num texto | Um índice que o texto ou a lista não tem |
-| `UnboundLocalError` | Tema 06, com o `encomendas += 1` | Uma variável local usada antes de ter valor |
+| `UnboundLocalError` | Tema 06, com o `abaixo += 1` | Uma variável local usada antes de ter valor |
 
 Os erros de sintaxe também têm nome, como o `SyntaxError`. Mas aparecem antes de o programa começar, e por isso o programa não os pode apanhar.
 
@@ -60,62 +60,62 @@ Quem escreve `doze` enganou-se, e o programa devia dizer-lho, em vez de fechar. 
 O **`try`**, do inglês *try*, tentar, abre o bloco das linhas que se tentam. O **`except`**, do inglês *except*, exceto, diz a exceção que se apanha e abre o bloco do que se faz quando ela acontece:
 
 ```python
-# pedido.py: um pedido de tábuas que não para quando o texto não é um número.
-texto = input("Quantas tábuas queres? ")
+# compra.py: uma compra que não para quando o texto não é um número.
+texto = input("Quantas Poké Balls queres? ")
 try:
-    tabuas = int(texto)
-    print("Pedido registado:", tabuas, "tábuas")
+    bolas = int(texto)
+    print("Compra registada:", bolas, "Poké Balls")
 except ValueError:
-    print("Pedido recusado:", texto, "não é um número inteiro.")
-print("O armazém continua aberto.")
+    print("Compra recusada:", texto, "não é um número inteiro.")
+print("A loja continua aberta.")
 ```
 
 A tabela segue o programa com `12` e com `doze`:
 
 | Linha | Com `12` | Com `doze` |
 | --- | --- | --- |
-| 4, `tabuas = int(texto)` | dá 12, e `tabuas` fica com 12 | dá `ValueError`, e o programa salta para o `except` |
-| 5, o `print` do pedido registado | escreve `Pedido registado: 12 tábuas` | não corre |
-| 7, o `print` do pedido recusado | não corre | escreve `Pedido recusado: doze não é um número inteiro.` |
-| 8, o último `print` | escreve `O armazém continua aberto.` | escreve `O armazém continua aberto.` |
+| 4, `bolas = int(texto)` | dá 12, e `bolas` fica com 12 | dá `ValueError`, e o programa salta para o `except` |
+| 5, o `print` da compra registada | escreve `Compra registada: 12 Poké Balls` | não corre |
+| 7, o `print` da compra recusada | não corre | escreve `Compra recusada: doze não é um número inteiro.` |
+| 8, o último `print` | escreve `A loja continua aberta.` | escreve `A loja continua aberta.` |
 
-Imagina que uma linha do `try` dá a exceção que o `except` apanha. As linhas seguintes do `try` já não correm, e corre o bloco do `except`. Quando nenhuma linha a dá, o bloco do `except` não corre. Nos dois casos, o programa continua na primeira linha depois do bloco do `except`, a linha 8, e acaba normalmente.
+Quando uma linha do `try` dá a exceção que o `except` apanha, as seguintes já não correm, e corre o bloco do `except`. Se não houver exceção, esse bloco não corre. Nos dois casos, o programa continua na linha 8, a primeira depois do `except`, e acaba normalmente.
 
-O `try` e o `except` acabam com dois pontos e ficam na mesma coluna. Os seus blocos levam quatro espaços, como no `if` e no `else`. Dentro do `try` fica a conversão e o que só faz sentido se ela correr bem, como o `print` do pedido registado.
+O `try` e o `except` acabam com dois pontos e ficam na mesma coluna. Os seus blocos levam quatro espaços, como no `if` e no `else`. Dentro do `try` fica a conversão e o que só faz sentido se ela correr bem, como o `print` da compra registada.
 
 ## O `except` diz que erro apanha
 
-Um `except` também se escreve sem nome, só `except:`, e então apanha qualquer exceção. Parece mais seguro, mas este programa tem um nome mal escrito na linha 5, `tabua` em vez de `tabuas`:
+Um `except` também se escreve sem nome, só `except:`, e então apanha qualquer exceção. Parece mais seguro, mas este programa tem um nome mal escrito na linha 5, `bola` em vez de `bolas`:
 
 ```python
-# pedido_tudo.py: um except sem nome, que apanha qualquer exceção.
-texto = input("Quantas tábuas queres? ")
+# compra_tudo.py: um except sem nome, que apanha qualquer exceção.
+texto = input("Quantas Poké Balls queres? ")
 try:
-    tabuas = int(texto)
-    print("Pedido registado:", tabua, "tábuas")
+    bolas = int(texto)
+    print("Compra registada:", bola, "Poké Balls")
 except:
-    print("Pedido recusado:", texto, "não é um número inteiro.")
-print("O armazém continua aberto.")
+    print("Compra recusada:", texto, "não é um número inteiro.")
+print("A loja continua aberta.")
 ```
 
 ```text
-Quantas tábuas queres? 12
-Pedido recusado: 12 não é um número inteiro.
-O armazém continua aberto.
+Quantas Poké Balls queres? 12
+Compra recusada: 12 não é um número inteiro.
+A loja continua aberta.
 ```
 
 O programa diz uma coisa falsa: 12 é um número inteiro. A linha 5 deu `NameError`, e o `except:` apanhou-o como se fosse um engano de quem usa o programa. O erro do código ficou escondido. Com `except ValueError:` na linha 6, o mesmo programa mostra o erro verdadeiro:
 
 ```text
-Quantas tábuas queres? 12
+Quantas Poké Balls queres? 12
 Traceback (most recent call last):
-  File "C:\Users\aluno\Documents\lp-python\pedido_tudo.py", line 5, in <module>
-    print("Pedido registado:", tabua, "tábuas")
-                               ^^^^^
-NameError: name 'tabua' is not defined. Did you mean: 'tabuas'?
+  File "C:\Users\aluno\Documents\lp-python\compra_tudo.py", line 5, in <module>
+    print("Compra registada:", bola, "Poké Balls")
+                               ^^^^
+NameError: name 'bola' is not defined. Did you mean: 'bolas'?
 ```
 
-Agora sabes onde está o erro, e corriges `tabua` para `tabuas`.
+Agora sabes onde está o erro, e corriges `bola` para `bolas`.
 
 A regra das aulas é esta: o `except` apanha só a exceção que se espera. É a que nasce do que a pessoa escreve, como o `ValueError` de um `int`. Um erro do teu código, como um nome mal escrito, não se apanha: corrige-se. O `except:` sem nome, e o `except Exception:`, que vais encontrar na internet, apanham também esses erros e escondem-nos.
 
@@ -153,26 +153,28 @@ print(e_inteiro("2.5"), "esperado: False")
 
 As cinco linhas de teste batem certo. Se o `int(texto)` correr bem, a linha seguinte devolve `True`. Se der `ValueError`, o `return True` não chega a correr, e o `except` devolve `False`. Como a função não tem `input`, testa-se sozinha, com linhas de teste. Até o Enter sem nada se testa, com o texto vazio.
 
-Com a função, o `while` da validação repetida do tema 04 passa a fazer a pergunta ao texto. Na parte principal do `pedido_repetido.py`, a seguir à função `e_inteiro`:
+Com a função, o `while` da validação repetida do tema 04 passa a fazer a pergunta ao texto. Na parte principal do `compra_repetida.py`, a seguir à função `e_inteiro`:
 
-```python
-texto = input("Quantas tábuas queres? ")
+```python fragment a parte principal do compra_repetida.py, a seguir à função e_inteiro
+texto = input("Quantas Poké Balls queres? ")
 while not e_inteiro(texto):
-    texto = input("Isso não é um número inteiro. Quantas tábuas queres? ")
-tabuas = int(texto)
-print("Pedido registado:", tabuas, "tábuas")
+    texto = input("Isso não é um número inteiro. Quantas Poké Balls queres? ")
+bolas = int(texto)
+print("Compra registada:", bolas, "Poké Balls")
 ```
 
 Com `doze`, depois um Enter sem nada e depois `12`, o ecrã fica assim:
 
 ```text
-Quantas tábuas queres? doze
-Isso não é um número inteiro. Quantas tábuas queres? 
-Isso não é um número inteiro. Quantas tábuas queres? 12
-Pedido registado: 12 tábuas
+Quantas Poké Balls queres? doze
+Isso não é um número inteiro. Quantas Poké Balls queres? 
+Isso não é um número inteiro. Quantas Poké Balls queres? 12
+Compra registada: 12 Poké Balls
 ```
 
 O `while` só acaba quando `e_inteiro` devolve `True`. Por isso, o `int(texto)` de depois do ciclo já não falha.
+
+O erro típico é esquecer o `not`. Com `while e_inteiro(texto):`, o programa pede outra vez a quem escreveu `12`. Com `doze`, sai logo do ciclo e para no `int`, com `ValueError`.
 
 <details>
 <summary>Para ires mais longe: o <code>eval</code></summary>
@@ -183,14 +185,14 @@ Na internet, vais encontrar `eval(input())` para ler um número. Nas aulas, nunc
 
 ## Primeiro o número, depois o intervalo
 
-O armazém só aceita pedidos de 1 a 50 tábuas. Um texto pode estar errado de duas maneiras: não ser um número, como `doze`, ou ser um número fora do intervalo, como `0` ou `51`.
+Nesta loja, só podes comprar de 1 a 50 Poké Balls de cada vez. Um texto pode estar errado de duas maneiras: não ser um número, como `doze`, ou ser um número fora do intervalo, como `0` ou `51`.
 
 A função `e_inteiro_entre` faz as duas perguntas, por esta ordem: primeiro se o texto é um número, depois se o número está no intervalo.
 
 ```python
-# pedido_intervalo.py: pede as tábuas até haver um número de 1 a 50.
-MINIMO_TABUAS = 1
-MAXIMO_TABUAS = 50
+# compra_intervalo.py: pergunta quantas Poké Balls até haver um número de 1 a 50.
+MINIMO_BOLAS = 1
+MAXIMO_BOLAS = 50
 
 
 def e_inteiro(texto):
@@ -221,24 +223,33 @@ def e_inteiro_entre(texto, minimo, maximo):
     return numero >= minimo and numero <= maximo
 
 
-texto = input("Quantas tábuas queres (1 a 50)? ")
-while not e_inteiro_entre(texto, MINIMO_TABUAS, MAXIMO_TABUAS):
-    texto = input("Pedido inválido. Escreve um número de 1 a 50: ")
-tabuas = int(texto)
-print("Pedido registado:", tabuas, "tábuas")
+texto = input("Quantas Poké Balls queres (1 a 50)? ")
+while not e_inteiro_entre(texto, MINIMO_BOLAS, MAXIMO_BOLAS):
+    texto = input("Número inválido. Escreve de 1 a 50: ")
+bolas = int(texto)
+print("Compra registada:", bolas, "Poké Balls")
 ```
 
-Com `doze`, `0`, `51` e `7`, o programa volta a pedir três vezes e regista 7 tábuas. Com `doze`, o primeiro `return False` acaba a função, e o `int(texto)` nunca chega a correr. É o `return` que termina a função, do tema 06.
+Com `doze`, `0`, `51` e `7`, por esta ordem, a função corre quatro vezes:
+
+| `texto` | `e_inteiro(texto)` | `numero` | A função devolve |
+| --- | --- | --- | --- |
+| `doze` | `False` | não chega a existir | `False`, no primeiro `return` |
+| `0` | `True` | 0 | `False`, porque 0 é menor do que 1 |
+| `51` | `True` | 51 | `False`, porque 51 é maior do que 50 |
+| `7` | `True` | 7 | `True` |
+
+O programa volta a perguntar três vezes e regista 7 Poké Balls. Com `doze`, o primeiro `return` acaba a função, e o `int(texto)` nunca chega a correr. Rever: [O `return` termina a função](06-funcoes-e-procedimentos.md#o-return-termina-a-função).
 
 A ordem conta. Se o `numero = int(texto)` passar para antes do `if`, logo a seguir ao comentário, o `doze` volta a parar o programa:
 
 ```text
-Quantas tábuas queres (1 a 50)? doze
+Quantas Poké Balls queres (1 a 50)? doze
 Traceback (most recent call last):
-  File "C:\Users\aluno\Documents\lp-python\pedido_intervalo.py", line 35, in <module>
-    while not e_inteiro_entre(texto, MINIMO_TABUAS, MAXIMO_TABUAS):
-              ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\aluno\Documents\lp-python\pedido_intervalo.py", line 28, in e_inteiro_entre
+  File "C:\Users\aluno\Documents\lp-python\compra_intervalo.py", line 35, in <module>
+    while not e_inteiro_entre(texto, MINIMO_BOLAS, MAXIMO_BOLAS):
+              ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aluno\Documents\lp-python\compra_intervalo.py", line 28, in e_inteiro_entre
     numero = int(texto)
 ValueError: invalid literal for int() with base 10: 'doze'
 ```
@@ -250,7 +261,7 @@ A mensagem aponta duas linhas: a chamada, na linha 35, e a linha 28, dentro da f
 
 A leitura e o ciclo também podem passar para uma função. O trabalho dela é ler, como o trabalho de um procedimento é escrever:
 
-```python
+```python fragment uma função que usa a e_inteiro_entre do compra_intervalo.py
 def ler_inteiro_entre(pergunta, minimo, maximo):
     """Pergunta um número inteiro de minimo a maximo, até a resposta servir.
 
@@ -264,64 +275,49 @@ def ler_inteiro_entre(pergunta, minimo, maximo):
     return int(texto)
 ```
 
-A parte principal fica com uma linha: `tabuas = ler_inteiro_entre("Quantas tábuas queres (1 a 50)? ", MINIMO_TABUAS, MAXIMO_TABUAS)`. Nas aulas, a leitura fica na parte principal, e as funções que se testam com linhas de teste não leem do teclado.
+A parte principal fica com uma linha: `bolas = ler_inteiro_entre("Quantas Poké Balls queres (1 a 50)? ", MINIMO_BOLAS, MAXIMO_BOLAS)`. Nas aulas, a leitura fica na parte principal, e as funções que se testam com linhas de teste não leem do teclado.
 
 </details>
 
 ## Os casos inválidos também se testam
 
-Na algoritmia, os casos de teste eram de três tipos: normais, de fronteira e inválidos. Rever: [Casos normais, de fronteira e inválidos](../01-algoritmos/05-testar-depurar-e-melhorar.md#casos-normais-de-fronteira-e-inválidos). Lá, um caso inválido era um número fora do contrato, porque se assumia que a leitura dava sempre um número. Em Python, há também o texto que não é um número.
+Os casos de teste são de três tipos: normais, de fronteira e inválidos. Rever: [Casos normais, de fronteira e inválidos](../01-algoritmos/05-testar-depurar-e-melhorar.md#casos-normais-de-fronteira-e-inválidos). Na algoritmia, um caso inválido era um número fora do contrato, porque se assumia que a leitura dava sempre um número. Em Python, há também o texto que não é um número.
 
-Para a função `e_inteiro_entre(texto, 1, 50)`, os casos escolhem-se assim:
+Para a função `e_inteiro_entre(texto, 1, 50)`, são doze casos:
 
-| Tipo | Texto | Esperado | Porque se escolheu |
+| Tipo | Textos | Esperado | Porque se escolheram |
 | --- | --- | --- | --- |
-| normal | `"20"` | `True` | Um pedido típico |
-| inválido | `"0"` | `False` | Logo abaixo do limite 1 |
-| fronteira | `"1"` | `True` | O limite 1 |
-| fronteira | `"2"` | `True` | Logo acima do limite 1 |
-| fronteira | `"49"` | `True` | Logo abaixo do limite 50 |
-| fronteira | `"50"` | `True` | O limite 50 |
-| inválido | `"51"` | `False` | Logo acima do limite 50 |
-| inválido | `"-4"` | `False` | Um número negativo |
-| inválido | `"doze"` | `False` | Um número por extenso |
-| inválido | `""` | `False` | O Enter sem nada |
-| inválido | `"2.5"` | `False` | Um número com parte decimal |
-| inválido | `"7 tábuas"` | `False` | Um número com mais texto à frente |
+| normal | `"20"` | `True` | Uma compra típica |
+| fronteira | `"1"`, `"2"`, `"49"` e `"50"` | `True` | Os limites 1 e 50, e os valores logo dentro deles |
+| inválido | `"0"`, `"51"` e `"-4"` | `False` | Os valores logo fora dos limites, e um negativo |
+| inválido | `"doze"`, `""`, `"2.5"` e `"7 bolas"` | `False` | Textos que não são números inteiros |
 
-Cada linha da tabela passa a uma linha de teste, depois das funções e antes da parte principal:
+Os quatro textos da última linha são enganos diferentes. O primeiro é um número por extenso, e o segundo, o Enter sem nada. O terceiro tem parte decimal, e o quarto tem mais texto à frente do número. Cada caso passa a uma linha de teste, depois das funções e antes da parte principal. Estas são quatro, uma por cada linha da tabela:
 
-```python
-# Testes das funções sozinhas: o valor devolvido e o que se esperava.
+```python fragment quatro das doze linhas de teste do compra_intervalo.py
 print(e_inteiro_entre("20", 1, 50), "esperado: True")
-print(e_inteiro_entre("0", 1, 50), "esperado: False")
-print(e_inteiro_entre("1", 1, 50), "esperado: True")
-print(e_inteiro_entre("2", 1, 50), "esperado: True")
-print(e_inteiro_entre("49", 1, 50), "esperado: True")
 print(e_inteiro_entre("50", 1, 50), "esperado: True")
 print(e_inteiro_entre("51", 1, 50), "esperado: False")
-print(e_inteiro_entre("-4", 1, 50), "esperado: False")
 print(e_inteiro_entre("doze", 1, 50), "esperado: False")
-print(e_inteiro_entre("", 1, 50), "esperado: False")
-print(e_inteiro_entre("2.5", 1, 50), "esperado: False")
-print(e_inteiro_entre("7 tábuas", 1, 50), "esperado: False")
 ```
 
-As doze linhas batem certo. Prevê agora o que dá `e_inteiro_entre(" 7 ", 1, 50)`, com um espaço antes e outro depois do 7. Dá `True`: o `int` ignora os espaços no princípio e no fim do texto, e converte `" 7 "` em 7.
+Os doze casos batem certo. Prevê agora o que dá `e_inteiro_entre(" 7 ", 1, 50)`, com um espaço antes e outro depois do 7. Dá `True`: o `int` ignora os espaços no princípio e no fim do texto, e converte `" 7 "` em 7.
 
 A parte principal lê do teclado, e por isso não tem linhas de teste. Testa-se a correr o programa, com uma tabela do que escreves e do que deves ver:
 
 | O que escreves | O que deves ver no fim |
 | --- | --- |
-| `7` | `Pedido registado: 7 tábuas` |
-| `doze`, depois `7` | Uma vez `Pedido inválido`, e `Pedido registado: 7 tábuas` |
-| `0`, depois `51`, depois `50` | Duas vezes `Pedido inválido`, e `Pedido registado: 50 tábuas` |
+| `7` | `Compra registada: 7 Poké Balls` |
+| `doze`, depois `7` | Uma vez `Número inválido`, e `Compra registada: 7 Poké Balls` |
+| `0`, depois `51`, depois `50` | Duas vezes `Número inválido`, e `Compra registada: 50 Poké Balls` |
 
 ## O depurador para num ponto de paragem
 
 Um erro de lógica não tem mensagem: o programa corre e dá o resultado errado. No tema 04, punhas linhas de observação, `print` provisórios que mostravam as variáveis. Rever: [Ver as voltas com linhas de observação](04-ciclo-while.md#ver-as-voltas-com-linhas-de-observação). O VS Code mostra as variáveis sem mudares o programa.
 
 Um **depurador** é uma ferramenta que corre o programa e o deixa parar onde quiseres, para veres o valor de cada variável. O programa para num **ponto de paragem**, em inglês *breakpoint*: uma linha que marcas, onde ele para antes de a executar. O depurador de Python do VS Code vem com a extensão Python, que já tens instalada.
+
+### Pôr o ponto de paragem e começar
 
 | O que queres | Tecla | No menu Run | No editor |
 | --- | --- | --- | --- |
@@ -330,14 +326,16 @@ Um **depurador** é uma ferramenta que corre o programa e o deixa parar onde qui
 | Continuar até ao ponto de paragem seguinte, ou até ao fim | F5, com o programa parado | `Continue` | |
 | Parar a depuração | Shift+F5 | `Stop Debugging` | |
 
-Antes do primeiro F5, há três coisas a saber:
+Antes do primeiro F5, há duas coisas a saber:
 
 - Em portáteis e no Mac, as teclas F5, F9, F10 e F11 podem precisar da tecla Fn.
 - Na primeira vez, o F5 pode perguntar que depurador usar: escolhe `Python Debugger` e, a seguir, `Python File`, o ficheiro que está aberto.
 
-No `pedido_intervalo.py` da secção 5, a linha do `while` é a 35. Com um ponto de paragem nela, o F5 corre o programa, e a pergunta aparece no terminal, como sempre. Depois da resposta `doze`, o programa para na linha 35, marcada a amarelo, e essa linha ainda não correu.
+### Ler o painel `Variables`
 
-Na barra lateral, o painel `Variables` mostra as variáveis e os seus valores. Lá aparecem `MINIMO_TABUAS` com 1, `MAXIMO_TABUAS` com 50 e `texto` com `'doze'`, entre aspas simples, porque é um texto. Outro F5, e o programa continua: pede outra vez, e para outra vez na linha 35 depois da resposta. A linha do `while` corre uma vez em cada volta, e por isso o programa para lá em cada volta. Com `7`, o F5 seguinte leva o programa até ao fim.
+No `compra_intervalo.py` da secção 5, a linha do `while` é a 35. Com um ponto de paragem nela, o F5 corre o programa, e a pergunta aparece no terminal, como sempre. Depois da resposta `doze`, o programa para na linha 35, marcada a amarelo, e essa linha ainda não correu.
+
+Na barra lateral, o painel `Variables` mostra as variáveis e os seus valores. Lá aparecem `MINIMO_BOLAS` com 1, `MAXIMO_BOLAS` com 50 e `texto` com `'doze'`, entre aspas simples, porque é um texto. Outro F5, e o programa continua: pede outra vez, e para outra vez na linha 35 depois da resposta. A linha do `while` corre uma vez em cada volta, e por isso o programa para lá em cada volta. Com `7`, o F5 seguinte leva o programa até ao fim.
 
 ## Avançar uma linha de cada vez, com F10 e F11
 
@@ -350,40 +348,42 @@ Com o programa parado, também se pode avançar uma só linha, e ver o que ela m
 
 No Mac, o F11 pode mostrar a secretária em vez de entrar na função. Nesse caso, usa o botão `Step Into` da barra de depuração, que aparece em cima, a meio, com o programa parado.
 
-Este programa devia escrever `Troncos recolhidos: 27`, e escreve `Troncos recolhidos: 10`:
+Este programa soma os Pidgey, uma espécie de Pokémon, que apanhaste em vários passeios. Devia escrever `Pidgey apanhados: 27`, e escreve `Pidgey apanhados: 10`:
 
 ```python
-# viagens.py: soma os troncos das viagens à floresta com uma função.
+# passeios_total.py: soma os Pidgey apanhados em vários passeios com uma função.
 
 
-def total_de_troncos(viagens):
-    """Devolve a soma dos troncos de todas as viagens.
+def total_de_pidgeys(passeios):
+    """Devolve a soma dos Pidgey de todos os passeios.
 
-    Recebe a lista dos troncos de cada viagem, inteiros. Devolve um inteiro:
+    Recebe a lista dos Pidgey de cada passeio, inteiros. Devolve um inteiro:
     a soma, ou 0 se a lista estiver vazia.
     """
-    for troncos in viagens:
+    for pidgeys in passeios:
         total = 0
-        total += troncos
+        total += pidgeys
     return total
 
 
-print("Troncos recolhidos:", total_de_troncos([12, 5, 10]))
+print("Pidgey apanhados:", total_de_pidgeys([12, 5, 10]))
 ```
 
 Com um ponto de paragem na linha 16, a da chamada, o F5 para o programa antes de ela correr. O F11 entra na função e para na linha 10. A partir daí, cada F10 avança uma linha, e o painel `Variables` mostra o que muda:
 
-| Depois de | Linha amarela | `troncos` | `total` |
+| Depois de | Linha amarela | `pidgeys` | `total` |
 | --- | --- | ---: | ---: |
-| F11 | 10, `for troncos in viagens:` | ainda não existe | ainda não existe |
+| F11 | 10, `for pidgeys in passeios:` | ainda não existe | ainda não existe |
 | F10 | 11, `total = 0` | 12 | ainda não existe |
-| F10 | 12, `total += troncos` | 12 | 0 |
-| F10 | 10, `for troncos in viagens:` | 12 | 12 |
+| F10 | 12, `total += pidgeys` | 12 | 0 |
+| F10 | 10, `for pidgeys in passeios:` | 12 | 12 |
 | F10 | 11, `total = 0` | 5 | 12 |
-| F10 | 12, `total += troncos` | 5 | 0 |
-| F10 | 10, `for troncos in viagens:` | 5 | 5 |
+| F10 | 12, `total += pidgeys` | 5 | 0 |
+| F10 | 10, `for pidgeys in passeios:` | 5 | 5 |
 
-Na segunda volta, o `total` volta a 0 antes de somar o 5, e os 12 da primeira viagem perdem-se. O `total = 0` está dentro do ciclo, e devia estar antes dele. O Shift+F5 para a depuração.
+Na segunda volta, o `total` volta a 0 antes de somar o 5, e os 12 do primeiro passeio perdem-se. O `total = 0` está dentro do ciclo, e devia estar antes dele. O Shift+F5 para a depuração.
+
+O erro típico é ler os valores como se a linha amarela já tivesse corrido. Da segunda vez que o programa para em `total = 0`, com `pidgeys` a 5, o painel ainda mostra o `total` a 12. O 0 só aparece depois do F10.
 
 Usa o F10 para passar por cima do que sabes que funciona, e o F11 para entrar na função que queres investigar.
 
@@ -391,38 +391,40 @@ Usa o F10 para passar por cima do que sabes que funciona, e o F11 para entrar na
 
 Na algoritmia, cada depuração ficava escrita num registo de depuração, com uma linha por passo da rotina. Rever: [O registo de depuração](../01-algoritmos/05-testar-depurar-e-melhorar.md#o-registo-de-depuração). Em Python, o registo é um comentário no fim do ficheiro, para as linhas do programa não mudarem de número.
 
-No passo 3, verificar a hipótese, o depurador é a forma de ver os valores. No passo 5, voltar a testar tudo, o novo teste é correr outra vez todos os casos, como o teste de regressão da algoritmia. Se o caso que falhou não estava nas linhas de teste, passa a estar. Assim, se o erro voltar um dia, uma linha de teste dá por ele.
+Mudam duas coisas na rotina. No passo 3, é o depurador que mostra os valores. No passo 5, se o caso que falhou não estava nas linhas de teste, passa a estar. Assim, se o erro voltar um dia, uma linha de teste dá por ele.
 
-O `viagens.py` corrigido, com as linhas de teste e o registo:
+O erro típico é escrever só o erro e a correção. Sem a verificação, com os valores que viste, o registo não mostra que a causa era essa.
+
+O `passeios_total.py` corrigido, com as linhas de teste e o registo:
 
 ```python
-# viagens.py: soma os troncos das viagens à floresta com uma função.
+# passeios_total.py: soma os Pidgey apanhados em vários passeios com uma função.
 
 
-def total_de_troncos(viagens):
-    """Devolve a soma dos troncos de todas as viagens.
+def total_de_pidgeys(passeios):
+    """Devolve a soma dos Pidgey de todos os passeios.
 
-    Recebe a lista dos troncos de cada viagem, inteiros. Devolve um inteiro:
+    Recebe a lista dos Pidgey de cada passeio, inteiros. Devolve um inteiro:
     a soma, ou 0 se a lista estiver vazia.
     """
     total = 0
-    for troncos in viagens:
-        total += troncos
+    for pidgeys in passeios:
+        total += pidgeys
     return total
 
 
 # Testes da função sozinha: o valor devolvido e o que se esperava.
-# print(total_de_troncos([]), "esperado: 0")
-# print(total_de_troncos([12, 5]), "esperado: 17")
-# print(total_de_troncos([12, 5, 10]), "esperado: 27")
+# print(total_de_pidgeys([]), "esperado: 0")
+# print(total_de_pidgeys([12, 5]), "esperado: 17")
+# print(total_de_pidgeys([12, 5, 10]), "esperado: 27")
 
 
-print("Troncos recolhidos:", total_de_troncos([12, 5, 10]))
+print("Pidgey apanhados:", total_de_pidgeys([12, 5, 10]))
 
 # Registo de depuração
-# Erro observado: total_de_troncos([12, 5, 10]) devia dar 27 e deu 10.
+# Erro observado: total_de_pidgeys([12, 5, 10]) devia dar 27 e deu 10.
 #   É um erro de lógica: o programa correu até ao fim, sem mensagem.
-#   Caso mínimo: total_de_troncos([12, 5]) devia dar 17 e deu 5.
+#   Caso mínimo: total_de_pidgeys([12, 5]) devia dar 17 e deu 5.
 # Hipótese: o total volta a 0 em cada volta do ciclo.
 # Verificação: com o depurador, F11 na chamada e F10 no ciclo. No painel
 #   Variables, o total passou de 12 para 0 no início da segunda volta.
@@ -431,7 +433,7 @@ print("Troncos recolhidos:", total_de_troncos([12, 5, 10]))
 #   caso que falhou e o caso mínimo, e batem certo.
 ```
 
-Agora aparece `Troncos recolhidos: 27`.
+Agora aparece `Pidgey apanhados: 27`.
 
 ## Exemplo guiado: o tabuleiro de 30 casas
 
@@ -445,7 +447,7 @@ graph LR
     B -- "recua 3" --> C["casa 27"]
 ```
 
-O diagrama mostra a jogada do enunciado. Com um 5 na casa 28, o peão chega à 30 e ainda tem 3 casas por andar, que recua.
+O diagrama mostra a jogada do enunciado, com um 5 na casa 28.
 
 ### Passo 2: As funções que fazem falta
 
@@ -470,14 +472,14 @@ A `e_inteiro_entre` já se testou na secção 6, e para o dado chegam os casos d
 
 O `tabuleiro.py` começa pelas constantes, pelas duas funções do dado, copiadas das secções anteriores, e pela função nova:
 
-```python
+```python fragment as primeiras linhas do tabuleiro.py
 # tabuleiro.py: um peão que tem de chegar exatamente à casa 30 de um tabuleiro.
 CASA_FINAL = 30
 DADO_MINIMO = 1
 DADO_MAXIMO = 6
 ```
 
-```python
+```python fragment a primeira versão da nova_casa, a seguir às duas funções do dado
 def nova_casa(casa, dado):
     """Devolve a casa onde o peão fica depois de andar o que o dado deu.
 
@@ -532,7 +534,7 @@ Os três primeiros casos batem certo, e os três em que o peão passa da 30 falh
 4. Corrigir a causa. A linha `destino = casa - sobra` passa a `destino = CASA_FINAL - sobra`.
 5. Novo teste. As seis linhas de teste batem certo, e as do `e_inteiro_entre` também. Já incluíam o caso mínimo, e por isso não há linha nova.
 
-O registo fica no fim do ficheiro:
+No fim do ficheiro, o registo leva estes cinco pontos, na forma do `passeios_total.py`:
 
 ```python
 # Registo de depuração
@@ -666,16 +668,16 @@ Os dois casos dão o que a tabela diz. No primeiro, o `seis` e o `7` não contar
 ### A variável do `try` usada depois do `except`
 
 ```python
-# pedido_fora.py: usa as tábuas depois do try, mesmo quando a conversão falhou.
-texto = input("Quantas tábuas queres? ")
+# compra_fora.py: usa o número depois do try, mesmo quando a conversão falhou.
+texto = input("Quantas Poké Balls queres? ")
 try:
-    tabuas = int(texto)
+    bolas = int(texto)
 except ValueError:
     print("Isso não é um número inteiro.")
-print("Pedido registado:", tabuas, "tábuas")
+print("Compra registada:", bolas, "Poké Balls")
 ```
 
-Com `doze`, o programa escreve `Isso não é um número inteiro.` e para com `NameError: name 'tabuas' is not defined`. A conversão falhou, e `tabuas` nunca chegou a ter valor. Corrige-se pondo o que usa o número dentro do `try`, ou validando antes de converter, com o `while not e_inteiro(texto):`.
+Com `doze`, o programa escreve `Isso não é um número inteiro.` e para com `NameError: name 'bolas' is not defined`. A conversão falhou, e `bolas` nunca chegou a ter valor. Corrige-se pondo o que usa o número dentro do `try`, ou validando antes de converter, com o `while not e_inteiro(texto):`.
 
 ### O `except` dentro do bloco do `try`
 
@@ -695,7 +697,7 @@ Corre-se o programa com o botão de correr, o triângulo do canto de cima, e o d
 
 ## O que vem a seguir
 
-No tema seguinte, Decompor e documentar, planeias um programa pequeno em funções, antes de o escreveres, e preparas o manual de quem o vai usar.
+No tema seguinte, Decompor e documentar, planeias um programa pequeno em funções, antes de o escreveres, e guardas os dados num dicionário.
 
 ## Para saber mais
 

@@ -22,76 +22,45 @@ Usa as decisões da algoritmia e o `input` do tema 02. Rever: [Seleção encadea
 
 ## As comparações dão `True` ou `False`
 
-No inventário de um jogo de construção, o jogador pede um baú, e o programa tem de saber se as tábuas chegam. Uma decisão começa sempre numa pergunta de sim ou não. Os seis operadores são os do pseudocódigo: `==`, `!=`, `<`, `<=`, `>` e `>=`.
-
-O resultado é um `bool`: `True` ou `False`, com maiúscula. No tema 02, só guardaste valores destes, e aqui vês de onde costumam vir:
+No Pokémon GO, um Pidgey gasta 12 doces para evoluir, isto é, para passar a um Pokémon mais forte. O programa tem de saber se os teus chegam, e para isso compara-os com 12. Os operadores de comparação são os seis do pseudocódigo: `==`, `!=`, `<`, `<=`, `>` e `>=`. O resultado é um `bool`, que em Python se escreve `True` ou `False`, com maiúscula:
 
 ```text
->>> tabuas = 24
->>> tabuas >= 16
+>>> doces = 24
+>>> doces >= 12
 True
->>> tabuas >= 32
+>>> doces == 36
 False
->>> type(tabuas >= 16)
-<class 'bool'>
->>> tabuas
-24
-```
-
-A primeira linha não mostra nada, porque é uma atribuição. A última mostra que comparar não muda nada. Um só `=` guarda um valor, e dois, `==`, perguntam se dois valores são iguais.
-
-### Comparar textos
-
-Os operadores `==` e `!=` também comparam textos. Dois textos só são iguais se tiverem os mesmos caracteres, pela mesma ordem. As maiúsculas e os espaços contam.
-
-```text
->>> "pedra" == "pedra"
-True
->>> "Pedra" == "pedra"
-False
->>> "pedra " == "pedra"
+>>> "Pikachu" == "pikachu"
 False
 ```
 
-Na última comparação, o primeiro texto tem um espaço no fim, e por isso tem um carácter a mais.
+Um só `=` guarda um valor, e dois, `==`, perguntam se dois valores são iguais. Num texto, as maiúsculas e os espaços contam: `"pikachu "`, com um espaço no fim, também é diferente de `"pikachu"`. Entre números, conta o valor, e não o tipo: `6 / 2 == 3` dá `True`. Rever: [Operadores de comparação](../01-algoritmos/03-decisoes-e-validacao.md#operadores-de-comparação).
 
 ## Decidir com `if`
 
-O jogo avisa quando as tábuas estão quase a acabar, mas só nesse caso. A seleção simples do pseudocódigo executa um bloco só quando a condição é verdadeira. Em Python, escreve-se com `if`, que quer dizer "se":
-
-```python fragment forma geral, com palavras no lugar da condição e das instruções
-if condição:
-    instruções que só correm quando a condição dá True
-```
-
-A linha do `if` acaba em dois pontos. As instruções que dependem dela vêm por baixo, quatro espaços para dentro, e formam o bloco. O bloco acaba na primeira linha que volta à coluna do `if`, e essa linha corre sempre. Prevê o que aparece com 3 tábuas e com 12:
+Queres um aviso quando as Poké Balls, as bolas com que se apanham os Pokémon, estão quase a acabar, mas só nesse caso. É a seleção simples do pseudocódigo, com `if`, que quer dizer "se". A linha do `if` acaba em dois pontos, e o bloco fica por baixo, quatro espaços para dentro:
 
 ```python
-# stock_baixo.py: avisa quando as tábuas do inventário estão quase a acabar.
+# poucas_bolas.py: avisa quando as Poké Balls estão quase a acabar.
 LIMITE_AVISO = 5
 
-tabuas = int(input("Quantas tábuas tens? "))
+poke_balls = int(input("Quantas Poké Balls tens? "))
 # O bloco do if só corre quando a condição dá True.
-if tabuas < LIMITE_AVISO:
-    print("Atenção: tens poucas tábuas.")
-print("Inventário verificado.")
+if poke_balls < LIMITE_AVISO:
+    print("Atenção: tens poucas Poké Balls.")
+print("Mochila verificada.")
 ```
 
-| tabuas | `tabuas < 5` | O bloco | O que aparece |
-| ---: | --- | --- | --- |
-| 3 | `True` | corre | `Atenção: tens poucas tábuas.` e `Inventário verificado.` |
-| 12 | `False` | é saltado | só `Inventário verificado.` |
-
-A última linha aparece nos dois casos, porque está encostada à margem, fora do bloco.
+Com 3 Poké Balls, aparecem `Atenção: tens poucas Poké Balls.` e `Mochila verificada.`. Com 12, aparece só a última frase, que está encostada à margem, fora do bloco. Rever: [Seleção simples](../01-algoritmos/03-decisoes-e-validacao.md#seleção-simples).
 
 ### O `=` no lugar do `==`
 
 Numa condição, a pergunta leva dois sinais. Com um só, o Python recusa o programa:
 
 ```text
-  File "C:\Users\aluno\Documents\lp-python\esgotado.py", line 3
-    if tabuas = 0:
-       ^^^^^^^^^^
+  File "C:\Users\aluno\Documents\lp-python\sem_bolas.py", line 3
+    if poke_balls = 0:
+       ^^^^^^^^^^^^^^
 SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?
 ```
 
@@ -101,109 +70,85 @@ Quer dizer "escrita inválida: talvez quisesses `==`". É um erro de sintaxe, e 
 
 Como no pseudocódigo, só a indentação diz que linhas estão dentro de um bloco. A diferença é que o Python recusa o programa quando ela está errada. Os dois pontos anunciam que vem um bloco.
 
-Sem os dois pontos no `stock_baixo.py`, a mensagem é esta, com o `^` a apontar para o fim da linha:
+Sem os dois pontos no `poucas_bolas.py`, a mensagem é esta, com o `^` a apontar para o fim da linha:
 
 ```text
-  File "C:\Users\aluno\Documents\lp-python\stock_baixo.py", line 6
-    if tabuas < LIMITE_AVISO
-                            ^
+  File "C:\Users\aluno\Documents\lp-python\poucas_bolas.py", line 6
+    if poke_balls < LIMITE_AVISO
+                                ^
 SyntaxError: expected ':'
 ```
 
 Com o `print` do aviso encostado à margem, sem a indentação, a mensagem é outra:
 
 ```text
-  File "C:\Users\aluno\Documents\lp-python\stock_baixo.py", line 7
-    print("Atenção: tens poucas tábuas.")
+  File "C:\Users\aluno\Documents\lp-python\poucas_bolas.py", line 7
+    print("Atenção: tens poucas Poké Balls.")
     ^^^^^
 IndentationError: expected an indented block after 'if' statement on line 6
 ```
 
 Um **`IndentationError`** é um erro de indentação. Em português: "esperava um bloco indentado depois do `if` da linha 6". Conta como erro de sintaxe: nenhuma linha correu, nem a do `input`.
 
-Há um terceiro caso, sem mensagem nenhuma. Se o último `print` ficar com os quatro espaços, as duas linhas passam para dentro do bloco:
-
-```python
-# stock_baixo.py, com o último print dentro do bloco.
-LIMITE_AVISO = 5
-
-tabuas = int(input("Quantas tábuas tens? "))
-if tabuas < LIMITE_AVISO:
-    print("Atenção: tens poucas tábuas.")
-    print("Inventário verificado.")
-```
-
-Com 3 tábuas, o programa dá o mesmo de antes. Com 12, aparece só a pergunta. É um erro de lógica, e só se vê num caso em que a condição dá `False`. Por isso, um teste de uma decisão experimenta sempre os dois lados.
+Há um terceiro caso, sem mensagem nenhuma: o último `print` também com os quatro espaços, dentro do bloco. Com 3 Poké Balls, o programa dá o mesmo de antes. Com 12, não aparece nada depois da pergunta. É um erro de lógica, e só se vê num caso em que a condição dá `False`. Por isso, uma decisão testa-se sempre dos dois lados.
 
 ## Dois caminhos: `if` e `else`
 
-No jogo, uma ponte de madeira aguenta no máximo 4 jogadores de cada vez, e o programa tem de responder nos dois casos. A seleção composta escolhe entre dois blocos. O `Senão` escreve-se `else`, sem condição e com dois pontos, na mesma coluna do `if`.
+Numa equipa cabem no máximo 6 Pokémon, e o programa tem de responder nos dois casos: cabem todos ou não cabem. A seleção composta escolhe entre dois blocos. O `Senão` escreve-se `else`, sem condição e com dois pontos, na mesma coluna do `if`.
 
 ```python
-# ponte.py: a ponte de madeira do jogo aguenta no máximo 4 jogadores de cada vez.
-MAXIMO_NA_PONTE = 4
+# equipa_cheia.py: uma equipa leva no máximo 6 Pokémon.
+MAXIMO_NA_EQUIPA = 6
 
-jogadores = int(input("Quantos jogadores querem atravessar? "))
-if jogadores <= MAXIMO_NA_PONTE:
-    print("Podem atravessar.")
+escolhidos = int(input("Quantos Pokémon queres na equipa? "))
+if escolhidos <= MAXIMO_NA_EQUIPA:
+    print("Cabem todos na equipa.")
 else:
-    print("A ponte não aguenta. Atravessem em dois grupos.")
-print("Fim da travessia.")
+    print("Não cabem todos. Deixa alguns de fora.")
+print("Fim da escolha.")
 ```
 
-| jogadores | `jogadores <= 4` | Bloco que corre | Primeira linha no ecrã |
-| ---: | --- | --- | --- |
-| 3 | `True` | o do `if` | `Podem atravessar.` |
-| 4 | `True` | o do `if` | `Podem atravessar.` |
-| 5 | `False` | o do `else` | `A ponte não aguenta. Atravessem em dois grupos.` |
+Com 5 e com 6 Pokémon, aparece `Cabem todos na equipa.`. Com 7, corre o bloco do `else`. Corre sempre um dos dois blocos, e só um, e o último `print` aparece nos dois casos. Rever: [Seleção composta](../01-algoritmos/03-decisoes-e-validacao.md#seleção-composta).
 
-Corre sempre exatamente um dos dois blocos, e o último `print`, fora deles, aparece sempre. O `else` apanha todos os casos em que a condição deu `False`, e por isso não precisa de perguntar nada.
+O `else` apanha todos os casos em que a condição do `if` deu `False`, e por isso não precisa de perguntar nada.
 
 ## Mais de dois caminhos: a cadeia com `elif`
 
-O inventário classifica as tábuas em três estados: esgotado, baixo e normal. A seleção encadeada usava `Senão se`, e em Python escreve-se `elif`, com condição e dois pontos. As condições avaliam-se de cima para baixo, a primeira verdadeira ganha, e se nenhuma for verdadeira corre o `else`.
+O programa passa a dar três respostas sobre as Poké Balls: não tens nenhuma, tens poucas ou chegam. A seleção encadeada usava `Senão se`, e em Python escreve-se `elif`, com condição e dois pontos.
 
 ```python
-# estado_stock.py: classifica as tábuas do inventário em esgotadas, poucas ou normais.
+# estado_bolas.py: diz se não tens Poké Balls, se tens poucas ou se chegam.
 LIMITE_AVISO = 5
 
-tabuas = int(input("Quantas tábuas tens? "))
-if tabuas == 0:
-    print("Esgotado")
-elif tabuas < LIMITE_AVISO:
-    print("Stock baixo")
+poke_balls = int(input("Quantas Poké Balls tens? "))
+if poke_balls == 0:
+    print("Não tens nenhuma")
+elif poke_balls < LIMITE_AVISO:
+    print("Tens poucas")
 else:
-    print("Stock normal")
+    print("Chegam")
 ```
 
-| tabuas | `tabuas == 0` | `tabuas < 5` | Bloco que corre | Ecrã |
-| ---: | --- | --- | --- | --- |
-| 0 | `True` | não é avaliada | o do `if` | `Esgotado` |
-| 3 | `False` | `True` | o do `elif` | `Stock baixo` |
-| 9 | `False` | `False` | o do `else` | `Stock normal` |
+A primeira condição verdadeira ganha, como na algoritmia. Com 0, aparece `Não tens nenhuma`, e a segunda pergunta já não se faz. Com 3, aparece `Tens poucas`, e com 9, `Chegam`. Rever: [Seleção encadeada](../01-algoritmos/03-decisoes-e-validacao.md#seleção-encadeada).
 
-Com 0, a segunda condição também daria `True`, mas a cadeia já acabou. O `if`, o `elif` e o `else` estão na mesma coluna, e é isso que mostra que são a mesma cadeia. Uma cadeia pode ter os `elif` que forem precisos, e o `else` no fim é opcional.
+O `if`, o `elif` e o `else` ficam na mesma coluna, e é isso que mostra que são a mesma cadeia. Uma cadeia pode ter os `elif` que forem precisos, e o `else` no fim é opcional.
 
 ### A ordem conta: o ramo inacessível
 
-Como a primeira condição verdadeira ganha, a ordem das condições muda o resultado. Com as duas perguntas trocadas, procura um número de tábuas que faça aparecer "Esgotado":
+A ordem das condições muda o resultado. Com as duas perguntas trocadas, procura um número de Poké Balls que faça aparecer "Não tens nenhuma":
 
-```python
-# estado_stock.py, com as perguntas trocadas: o ramo do Esgotado nunca corre.
-LIMITE_AVISO = 5
-
-tabuas = int(input("Quantas tábuas tens? "))
-if tabuas < LIMITE_AVISO:
-    print("Stock baixo")
-elif tabuas == 0:
-    print("Esgotado")
+```python fragment a cadeia do estado_bolas.py, com as duas perguntas trocadas
+if poke_balls < LIMITE_AVISO:
+    print("Tens poucas")
+elif poke_balls == 0:
+    print("Não tens nenhuma")
 else:
-    print("Stock normal")
+    print("Chegam")
 ```
 
-Esse número não existe. Com 0, a primeira condição já dá `True`. Para chegar ao `elif`, é preciso ter 5 tábuas ou mais, e aí `tabuas == 0` dá sempre `False`.
+Esse número não existe. Com 0, a primeira condição já dá `True`. Para chegar ao `elif`, é preciso ter 5 Poké Balls ou mais, e aí `poke_balls == 0` dá sempre `False`.
 
-Um **ramo inacessível** é um ramo que nenhum valor consegue fazer correr. O programa corre sem mensagem, mas um caso do enunciado nunca é tratado. Para o encontrares, pergunta a cada ramo que valor o faz correr. Quando uma condição está contida noutra, como o 0 dentro de `tabuas < 5`, a mais estreita vem primeiro.
+Um **ramo inacessível** é um ramo que nenhum valor consegue fazer correr. O programa corre sem mensagem, mas um caso do enunciado nunca é tratado. Para o encontrares, pergunta a cada ramo que valor o faz correr. Quando uma condição está contida noutra, como o 0 dentro de `poke_balls < 5`, a mais estreita vem primeiro.
 
 ## Juntar condições com `and`, `or` e `not`
 
@@ -215,132 +160,100 @@ Os operadores lógicos são os do pseudocódigo. Só mudam as palavras, escritas
 | `ou` | `or` | pelo menos uma das partes dá `True` |
 | `não` | `not` | a parte a seguir dá `False` |
 
-### `and`: as duas coisas ao mesmo tempo
-
-Para partir uma pedra, precisas de uma picareta e de pelo menos 2 de energia.
+Neste programa, para apanhar um Pokémon selvagem precisas de uma Poké Ball e de que ele tenha 20 de vida ou menos:
 
 ```python
-# picareta.py: partir uma pedra pede uma picareta e energia que chegue.
-ENERGIA_PARA_PARTIR = 2
+# captura.py: apanhar um Pokémon selvagem pede uma Poké Ball e que ele tenha pouca vida.
+VIDA_PARA_APANHAR = 20
 
-tem_picareta = True
-energia = int(input("Quanta energia tens? "))
-if tem_picareta and energia >= ENERGIA_PARA_PARTIR:
-    print("Partiste a pedra.")
+tem_poke_ball = True
+vida = int(input("Quanta vida tem o Pokémon selvagem? "))
+if tem_poke_ball and vida <= VIDA_PARA_APANHAR:
+    print("Apanhaste o Pokémon.")
 else:
-    print("Não consegues partir a pedra.")
+    print("O Pokémon escapou.")
 ```
 
-Com 2 de energia, aparece `Partiste a pedra.`. Com 1, aparece a outra frase, e com `tem_picareta = False` também. O `tem_picareta` entra na condição sozinho, porque já é um `bool`.
-
-### `or`: basta uma
+Com 20 de vida, aparece `Apanhaste o Pokémon.`. Com 21, aparece a outra frase, e com `tem_poke_ball = False` também. O `tem_poke_ball` entra na condição sozinho, porque já é um `bool`.
 
 O `or` serve, por exemplo, para aceitar uma resposta com maiúscula ou com minúscula:
 
 ```python
-# chave.py: aceita a resposta S ou s, porque as duas querem dizer sim.
-resposta = input("Tens a chave (S/N)? ")
+# guardar.py: aceita a resposta S ou s, porque as duas querem dizer sim.
+resposta = input("Queres guardar o jogo (S/N)? ")
 if resposta == "S" or resposta == "s":
-    print("A porta abriu.")
+    print("Jogo guardado.")
 else:
-    print("A porta continua fechada.")
+    print("O jogo não ficou guardado.")
 ```
 
-Com `S` ou com `s`, a porta abre. Cada lado do `or` é uma comparação completa. Escrever só `resposta == "S" or "s"` não dá erro, mas o bloco do `if` corre com qualquer resposta. O lado direito não é uma pergunta, e o Python trata-o como `True`.
+Com `S` ou com `s`, o jogo fica guardado. O erro típico é não repetir a comparação do outro lado. Escrever só `resposta == "S" or "s"` não dá erro, mas o bloco do `if` corre com qualquer resposta. O lado direito não é uma pergunta, e o Python trata-o como `True`.
 
-### `not`: o contrário
+O `not` serve sobretudo para os `bool`: `if not tem_poke_ball:` lê-se "se não tem uma Poké Ball". Com uma comparação, é melhor escrever a contrária: `vida > 20`, em vez de `not (vida <= 20)`.
 
-O `not` troca o valor da condição que vem a seguir, e serve sobretudo para os `bool`: `if not tem_picareta:` lê-se "se não tem a picareta". Com uma comparação, é melhor escrever a contrária: `energia < 2`, em vez de `not (energia >= 2)`.
-
-### Parênteses quando se misturam `and` e `or`
-
-Quando misturas os dois, usa parênteses para mostrar o que se avalia primeiro. Para abrir o portão com a chave ou com pelo menos 3 cristais, mas só de dia:
-
-```python fragment mostra só a condição; as variáveis vêm de um programa que não está aqui
-if (tem_chave or cristais >= 3) and de_dia:
-    print("O portão abriu.")
-```
-
-Sem os parênteses, o Python faria o `and` antes do `or`, e a chave abria o portão também de noite.
+Quando misturas `and` com `or`, põe parênteses. Num ginásio, o sítio do jogo onde se combate por medalhas, entras com um convite ou com 3 medalhas, mas só quando está aberto: `(tem_convite or medalhas >= 3) and aberto`. Sem os parênteses, o Python faz o `and` antes do `or`, e com o convite entravas também com o ginásio fechado. Rever: [Misturar `e` e `ou`](../01-algoritmos/03-decisoes-e-validacao.md#misturar-e-e-ou).
 
 ## Validar um valor: dentro e fora de um intervalo
 
-Um jogo tem os níveis de dificuldade 1, 2 e 3, e um 7 não pode entrar. Na algoritmia, a validação vinha em primeiro lugar, e em Python também. Um valor dentro de um intervalo escreve-se com `and`, e fora com `or`, com cada comparação trocada pela contrária:
-
-```python fragment as duas condições, só para comparar; o programa completo vem a seguir
-dificuldade >= 1 and dificuldade <= 3
-dificuldade < 1 or dificuldade > 3
-```
-
-```mermaid
-graph LR
-    A["até 0: fora"] --- B["1 a 3: dentro"] --- C["4 ou mais: fora"]
-```
-
-A reta tem três zonas, e os valores de fora estão nas duas pontas. Por isso, para estar fora, basta uma das comparações.
+No início do jogo, escolhes o teu primeiro Pokémon, o inicial, por um número: 1 é o Bulbasaur, 2 o Charmander e 3 o Squirtle. Um 7 não pode entrar. A validação vem em primeiro lugar, como na algoritmia. Dentro do intervalo, escreve-se `inicial >= 1 and inicial <= 3`. Fora, usa-se `or`, com cada comparação trocada pela contrária. Rever: [O contrário de um intervalo](../01-algoritmos/03-decisoes-e-validacao.md#o-contrário-de-um-intervalo) e [A reta com as regiões](../01-algoritmos/03-decisoes-e-validacao.md#a-reta-com-as-regiões).
 
 ```python
-# dificuldade.py: confirma o nível de dificuldade escolhido, de 1 a 3.
-DIFICULDADE_MINIMA = 1
-DIFICULDADE_MAXIMA = 3
+# inicial.py: confirma o número do Pokémon inicial, de 1 a 3.
+INICIAL_MINIMO = 1
+INICIAL_MAXIMO = 3
 
-dificuldade = int(input("Dificuldade (1 a 3)? "))
+inicial = int(input("1 Bulbasaur, 2 Charmander, 3 Squirtle. Escolhe: "))
 # A validação vem primeiro: um valor fora do intervalo não se usa.
-if dificuldade < DIFICULDADE_MINIMA or dificuldade > DIFICULDADE_MAXIMA:
-    print("Essa dificuldade não existe.")
+if inicial < INICIAL_MINIMO or inicial > INICIAL_MAXIMO:
+    print("Esse inicial não existe.")
 else:
-    print("Dificuldade escolhida:", dificuldade)
+    print("Inicial escolhido:", inicial)
 ```
 
-| dificuldade | `dificuldade < 1` | `dificuldade > 3` | Com `or` | Ecrã |
-| ---: | --- | --- | --- | --- |
-| 0 | `True` | `False` | `True` | `Essa dificuldade não existe.` |
-| 1 | `False` | `False` | `False` | `Dificuldade escolhida: 1` |
-| 3 | `False` | `False` | `False` | `Dificuldade escolhida: 3` |
-| 4 | `False` | `True` | `True` | `Essa dificuldade não existe.` |
+Com 0 e com 4, aparece `Esse inicial não existe.`. Com 1 e com 3, os próprios limites, a escolha é aceite.
 
-O erro típico é ligar as duas comparações de fora com `and`. Nenhum número é ao mesmo tempo menor do que 1 e maior do que 3, por isso a condição dá sempre `False`. Com 7, aparece `Dificuldade escolhida: 7`, e o ramo do aviso ficou inacessível. Com valores do meio, como o 2, este erro não se nota.
+O erro típico é ligar as duas comparações de fora com `and`. Nenhum número é ao mesmo tempo menor do que 1 e maior do que 3, por isso a condição dá sempre `False`. Com 7, aparece `Inicial escolhido: 7`, e o ramo do aviso ficou inacessível. Com valores do meio, como o 2, este erro não se nota.
 
 Se a pessoa escrever `dois`, o programa para antes do `if`, com um `ValueError`, porque o `int` não consegue converter o texto. Por agora, quem usa o programa escreve um número inteiro.
 
 <details>
 <summary>Para ires mais longe: uma forma mais curta de escrever um intervalo</summary>
 
-O Python aceita também `1 <= dificuldade <= 3`, que se lê como na matemática. Vais encontrá-la em programas de outras pessoas. Nas aulas, escrevem-se duas comparações ligadas por `and`, como na algoritmia.
+O Python aceita também `1 <= inicial <= 3`, que se lê como na matemática. Vais encontrá-la em programas de outras pessoas. Nas aulas, escrevem-se duas comparações ligadas por `and`, como na algoritmia.
 
 </details>
 
 ## Uma decisão dentro de outra
 
-Um baú com cadeado só se abre com a chave, e só depois de aberto faz sentido contar as moedas. A segunda decisão vai para dentro do bloco da primeira, como a decisão aninhada do pseudocódigo.
+Aparece um Pokémon selvagem, e podes combater ou fugir. Só se combateres faz sentido perguntar a vida dele. A segunda decisão vai para dentro do bloco da primeira, como a decisão aninhada do pseudocódigo.
 
 ```python
-# bau.py: um baú com cadeado só se abre com a chave, e pode ter um tesouro.
-MOEDAS_DE_TESOURO = 100
+# selvagem.py: aparece um Pokémon selvagem, e podes combater ou fugir.
+VIDA_DE_UM_FORTE = 100
 
-chave = input("Tens a chave (S/N)? ")
-if chave == "S" or chave == "s":
-    print("O baú abriu.")
-    # Com o baú trancado, nem se perguntam as moedas.
-    moedas = int(input("Quantas moedas tem o baú? "))
-    if moedas >= MOEDAS_DE_TESOURO:
-        print("Encontraste um tesouro.")
+combater = input("Queres combater (S/N)? ")
+if combater == "S" or combater == "s":
+    print("O combate começou.")
+    # Quem foge nem precisa de saber a vida do Pokémon.
+    vida = int(input("Quanta vida tem o Pokémon selvagem? "))
+    if vida >= VIDA_DE_UM_FORTE:
+        print("Cuidado: este é forte.")
     else:
-        print("O baú tem", moedas, "moedas.")
+        print("Tens de lhe tirar", vida, "de vida.")
 else:
-    print("O baú está trancado. Precisas da chave.")
+    print("Fugiste.")
 ```
 
 ```text
-Tens a chave (S/N)? S
-O baú abriu.
-Quantas moedas tem o baú? 150
-Encontraste um tesouro.
+Queres combater (S/N)? S
+O combate começou.
+Quanta vida tem o Pokémon selvagem? 150
+Cuidado: este é forte.
 ```
 
-Com `N`, aparece só a frase do baú trancado, e o programa nem pergunta as moedas. Cada `else` pertence ao `if` que está na mesma coluna, acima dele.
+Com `N`, aparece só `Fugiste.`, e o programa nem pergunta a vida. Cada `else` pertence ao `if` que está na mesma coluna, acima dele.
 
-Aqui, uma cadeia com `elif` não chegava. Antes de saber se há tesouro, o programa tem sempre de dizer que o baú abriu e de perguntar as moedas. Quando não há nada em comum, a cadeia diz o mesmo com menos indentação.
+Aqui, uma cadeia com `elif` não chegava, porque há duas linhas a correr entre as duas perguntas. Quando não há nada entre elas, a cadeia diz o mesmo com menos indentação.
 
 ## Os casos de teste de cada ramo
 
@@ -349,32 +262,24 @@ Cada execução percorre só um caminho, e um caso que passa não diz nada dos o
 - cada ramo tem pelo menos um caso que o faz correr;
 - cada limite tem três casos: o valor imediatamente abaixo, o próprio limite e o valor imediatamente acima.
 
-Os resultados esperados escrevem-se antes de correr, a partir do enunciado. A tabela de entradas e saídas ganha uma coluna para o ramo. Para o `dificuldade.py`, com os limites 1 e 3:
+O `inicial.py` tem os limites 1 e 3, e por isso testa-se com 0, 1, 2, 3 e 4. O resultado de cada um escreve-se antes de correr. Rever: [Fronteiras e casos de teste](../01-algoritmos/03-decisoes-e-validacao.md#fronteiras-e-casos-de-teste).
 
-| dificuldade | Ramo | Resultado esperado | Porque se escolheu |
-| ---: | --- | --- | --- |
-| 0 | o do `if` | `Essa dificuldade não existe.` | Imediatamente abaixo do limite 1 |
-| 1 | o do `else` | `Dificuldade escolhida: 1` | O limite 1 |
-| 2 | o do `else` | `Dificuldade escolhida: 2` | Acima do limite 1 e abaixo do limite 3 |
-| 3 | o do `else` | `Dificuldade escolhida: 3` | O limite 3 |
-| 4 | o do `if` | `Essa dificuldade não existe.` | Imediatamente acima do limite 3 |
-
-Com `dificuldade >= DIFICULDADE_MAXIMA`, só o caso do 3 falhava. Testar com 2 e com 10 nunca o mostrava.
+O erro típico é testar só valores longe dos limites. Se a condição tivesse `inicial >= INICIAL_MAXIMO`, só o caso do 3 falhava. Testar com 2 e com 10 nunca o mostrava.
 
 ## Escolher entre valores certos com `match`
 
-O menu da bancada tem três opções: 1 para um baú, 2 para uma porta e 3 para sair. Com uma cadeia de `if`, cada condição repete `opcao ==`. Para comparar um só valor com vários valores fixos, o Python tem o **`match`**, que não repete o nome.
+O menu deste combate tem três opções: 1 para lutar, 2 para abrir a mochila e 3 para fugir. Com uma cadeia de `if`, cada condição repete `opcao ==`. Para comparar um só valor com vários valores fixos, o Python tem o **`match`**, que não repete o nome.
 
 ```python fragment precisa do Python 3.10 ou mais recente, por causa do match
-# menu_bancada.py: o menu da bancada de construção, com uma resposta para cada opção.
-opcao = int(input("1 Baú, 2 Porta, 3 Sair. Escolhe: "))
+# menu_combate.py: o menu de um combate, com uma resposta para cada opção.
+opcao = int(input("1 Lutar, 2 Mochila, 3 Fugir. Escolhe: "))
 match opcao:
     case 1:
-        print("Um baú gasta 8 tábuas.")
+        print("Escolhe um dos 4 ataques.")
     case 2:
-        print("Uma porta gasta 6 tábuas.")
+        print("Abriste a mochila.")
     case 3:
-        print("Até à próxima.")
+        print("Fugiste do combate.")
     case _:
         print("Essa opção não existe.")
 ```
@@ -383,61 +288,43 @@ O Python compara a `opcao` com cada `case`, de cima para baixo, e corre o bloco 
 
 | `opcao` | O `case` que a apanha | O que aparece |
 | ---: | --- | --- |
-| 1 | `case 1` | `Um baú gasta 8 tábuas.` |
-| 3 | `case 3` | `Até à próxima.` |
+| 1 | `case 1` | `Escolhe um dos 4 ataques.` |
+| 3 | `case 3` | `Fugiste do combate.` |
 | 7 | `case _` | `Essa opção não existe.` |
 
-Os valores de um `case` também podem ser textos, entre aspas:
+Os valores de um `case` também podem ser textos, entre aspas. Num combate, há tipos de Pokémon que ganham a outros:
 
 ```python fragment precisa do Python 3.10 ou mais recente, por causa do match
-# material.py: diz para que serve cada material do inventário.
-material = input("Que material queres usar? ")
-match material:
-    case "tábuas":
-        print("Com tábuas constróis baús e portas.")
-    case "pedra":
-        print("Com pedra constróis paredes.")
+# tipo.py: diz a que tipo ganha cada um dos três tipos dos iniciais.
+tipo = input("De que tipo é o teu Pokémon? ")
+match tipo:
+    case "fogo":
+        print("O fogo ganha à planta.")
+    case "água":
+        print("A água ganha ao fogo.")
+    case "planta":
+        print("A planta ganha à água.")
     case _:
-        print("Esse material não está no inventário.")
+        print("Esse tipo não está na lista.")
 ```
 
-Com `pedra`, aparece `Com pedra constróis paredes.`. Com `Pedra`, o programa cai no `case _`, porque o `P` maiúsculo é outro carácter. Sem as aspas, `case tábuas:` deixa de ser um texto, e o Python recusa o programa.
+Com `água`, aparece `A água ganha ao fogo.`. Com `Água`, o programa cai no `case _`, porque o `Á` maiúsculo é outro carácter. Sem as aspas, `case fogo:` deixa de ser um texto, e o Python recusa o programa.
 
-Nas aulas, o `match` usa-se só para comparar um valor com valores fixos. Para uma condição como `tabuas < 5`, ou para juntar condições, usa-se o `if`, e a cadeia de `if` serve sempre.
+Nas aulas, o `match` usa-se só para comparar um valor com valores fixos. Para uma condição como `poke_balls < 5`, ou para juntar condições, usa-se o `if`, e a cadeia de `if` serve sempre.
 
 O `match` precisa do Python 3.10 ou mais recente. Numa versão mais antiga, a linha do `match` dá `SyntaxError: invalid syntax`. Vês a versão com `python --version`, trocando o `python` pelo teu comando.
 
 ## Exemplo guiado: a nota do teste, do pseudocódigo ao Python
 
-Este problema está resolvido em pseudocódigo no [guia 03 da algoritmia](../01-algoritmos/03-decisoes-e-validacao.md#exemplo-guiado-classificar-a-nota-de-um-teste). Aqui passa-se para Python, com os mesmos casos de teste.
+O programa lê a nota de um teste, de 0 a 20, e escreve "Positiva", "Negativa" ou "Nota inválida". O problema, os nove casos de teste e o pseudocódigo são os do [exemplo guiado da algoritmia](../01-algoritmos/03-decisoes-e-validacao.md#exemplo-guiado-classificar-a-nota-de-um-teste). Aqui, passa-se para Python.
 
-### Passo 1: O enunciado
-
-> Um professor quer um programa que o ajude a classificar os testes. O programa lê a nota de um teste, que é um número inteiro na escala de 0 a 20. Se a nota for igual ou superior a 10, escreve "Positiva". Se for inferior a 10, escreve "Negativa". Se a nota escrita não pertencer à escala, o programa escreve "Nota inválida" e não a classifica.
-
-### Passo 2: Os casos de teste, antes do programa
-
-Os limites são o 0, o 10 e o 20, e cada um dá três casos:
-
-| Nota | Resultado esperado | Porque se escolheu |
-| ---: | --- | --- |
-| -1 | Nota inválida | Imediatamente abaixo do limite 0 |
-| 0 | Negativa | O próprio limite 0 |
-| 1 | Negativa | Imediatamente acima do limite 0 |
-| 9 | Negativa | Imediatamente abaixo do limiar 10 |
-| 10 | Positiva | O próprio limiar |
-| 11 | Positiva | Imediatamente acima do limiar |
-| 19 | Positiva | Imediatamente abaixo do limite 20 |
-| 20 | Positiva | O próprio limite 20 |
-| 21 | Nota inválida | Imediatamente acima do limite 20 |
-
-### Passo 3: O pseudocódigo
+### Passo 1: Partir do pseudocódigo
 
 ```text
 const NOTA_MINIMA = 0
 const NOTA_MAXIMA = 20
 const LIMIAR_POSITIVA = 10
-Escreve: "Nota do teste (inteiro de 0 a 20)?"
+Escreve: "Nota do teste (inteiro de 0 a 20)? "
 int nota = ler valor
 Se nota < NOTA_MINIMA ou nota > NOTA_MAXIMA
     Escreve: "Nota inválida"
@@ -447,7 +334,7 @@ Senão
     Escreve: "Negativa"
 ```
 
-### Passo 4: Traduzir linha a linha
+### Passo 2: Traduzir linha a linha
 
 | Pseudocódigo | Python | O que mudou |
 | --- | --- | --- |
@@ -459,23 +346,7 @@ Senão
 | `Senão` | `else:` | Sem condição, com os dois pontos |
 | `Escreve: "Positiva"` | `print("Positiva")` | O `print` |
 
-### Passo 5: O programa, parte a parte
-
-Começa-se pela validação, para confirmar que as notas fora da escala são apanhadas:
-
-```python
-# nota.py: classifica a nota de um teste, de 0 a 20, em positiva ou negativa.
-NOTA_MINIMA = 0
-NOTA_MAXIMA = 20
-
-nota = int(input("Nota do teste (inteiro de 0 a 20)? "))
-if nota < NOTA_MINIMA or nota > NOTA_MAXIMA:
-    print("Nota inválida")
-else:
-    print("Nota válida")
-```
-
-Com 21, escreve `Nota inválida`, e com 10, `Nota válida`. Falta classificar. Acrescenta-se a constante do limiar, e o `else` dá lugar a um `elif` e a um `else` novos. O programa completo fica assim:
+### Passo 3: O programa
 
 ```python
 # nota.py: classifica a nota de um teste, de 0 a 20, em positiva ou negativa.
@@ -495,26 +366,21 @@ else:
 
 O `elif` não pergunta se a nota é menor ou igual a 20, porque uma nota fora da escala já ficou no primeiro ramo. O `else` não tem condição, porque uma nota válida que não é positiva só pode ser negativa.
 
-### Passo 6: Correr os casos
+### Passo 4: Correr os nove casos
 
-O programa corre-se nove vezes, uma por linha da tabela do passo 2. Com 10, o próprio limiar:
+São três casos por limite, com os limites 0, 10 e 20. O programa corre-se uma vez por caso:
 
-```text
-Nota do teste (inteiro de 0 a 20)? 10
-Positiva
-```
+- com -1 e com 21, aparece `Nota inválida`;
+- com 0, 1 e 9, aparece `Negativa`;
+- com 10, 11, 19 e 20, aparece `Positiva`.
 
-Os outros oito casos dão também o resultado da tabela, e o programa está confirmado para os três ramos e os três limites.
-
-### Passo 7: O caso que apanha o operador trocado
-
-Imagina que tinhas escrito `elif nota > LIMIAR_POSITIVA:`, sem o igual. O programa corria sem mensagem. Dos nove casos, só o 10 falhava, com `Negativa` em vez de `Positiva`. A hipótese é "a condição da positiva não inclui o 10", e confirma-se com o valor: `10 > 10` dá `False`. A correção é voltar a pôr `>=` e correr outra vez os nove casos. O 9 e o 11 davam o resultado certo com os dois operadores, e é por isso que a tabela tem o próprio limiar.
+Se tivesses escrito `elif nota > LIMIAR_POSITIVA:`, sem o igual, só o 10 falhava, com `Negativa`. É por isso que os casos têm o próprio limiar, e não só o 9 e o 11.
 
 ## Erros frequentes
 
 ### Palavras do pseudocódigo no meio do Python
 
-Numa linha como `if nota >= 0 e nota <= 20:`, aparece `SyntaxError: invalid syntax`. Ficou uma palavra do pseudocódigo no código. Corrige-se trocando cada palavra pela do Python, com a tabela do passo 4 do exemplo guiado.
+Numa linha como `if nota >= 0 e nota <= 20:`, aparece `SyntaxError: invalid syntax`. Ficou uma palavra do pseudocódigo no código. Corrige-se trocando cada palavra pela do Python, com a tabela do passo 2 do exemplo guiado.
 
 ### Uma condição no `else`
 
@@ -522,18 +388,7 @@ Numa linha como `else nota < 10:`, aparece `SyntaxError: expected ':'`, com o `^
 
 ### Dois `if` separados em vez de uma cadeia
 
-Com a nota 21, aparecem duas mensagens, `Nota inválida` e `Positiva`. Acontece quando a validação e a classificação ficam em dois `if` seguidos:
-
-```python fragment dois if separados, com as constantes do nota.py
-if nota < NOTA_MINIMA or nota > NOTA_MAXIMA:
-    print("Nota inválida")
-if nota >= LIMIAR_POSITIVA:
-    print("Positiva")
-else:
-    print("Negativa")
-```
-
-O segundo `if`, encostado à margem, começa uma decisão nova, que corre sempre. Corrige-se trocando-o por `elif`: os resultados que são alternativas uns dos outros ficam numa só cadeia.
+Com a nota 21, aparecem duas mensagens, `Nota inválida` e `Positiva`. Acontece quando a classificação começa por outro `if`, encostado à margem, que é uma decisão nova e corre sempre. Corrige-se trocando-o por `elif`. Rever: [Dois `Se` separados em vez de uma cadeia](../01-algoritmos/03-decisoes-e-validacao.md#dois-se-separados-em-vez-de-uma-cadeia).
 
 ### O `elif` ou o `else` fora da coluna do seu `if`
 
@@ -545,17 +400,17 @@ Sem o `int`, a resposta do `input` fica um texto, e o `>=` dá erro:
 
 ```python
 # pedido_sem_int.py: compara a resposta do input com um número, sem a converter.
-baus = input("Quantos baús queres construir? ")
-if baus >= 1:
+quantos = input("Quantos Pidgey queres evoluir? ")
+if quantos >= 1:
     print("Pedido registado.")
 ```
 
 ```text
-Quantos baús queres construir? 3
+Quantos Pidgey queres evoluir? 3
 Traceback (most recent call last):
   File "C:\Users\aluno\Documents\lp-python\pedido_sem_int.py", line 3, in <module>
-    if baus >= 1:
-       ^^^^^^^^^
+    if quantos >= 1:
+       ^^^^^^^^^^^^
 TypeError: '>=' not supported between instances of 'str' and 'int'
 ```
 

@@ -4,14 +4,14 @@
 
 ## O que vais construir
 
-Vais fazer a bancada do laboratório 03 aguentar enganos, no ficheiro `bancada_segura.py`. Um texto que não é um número, ou um número fora de 1 a 5, já não fecha o programa: a bancada pede outra vez. Pelo caminho, segues o programa com o depurador do VS Code e registas um erro. No fim, o ecrã fica assim:
+Num jogo de Pokémon, um Pidgey evolui com 12 doces, isto é, passa a um Pokémon mais forte. Tens 36, e podes pedir de 1 a 5 evoluções. É o programa do laboratório 03, e agora o `evoluir_seguro.py` aguenta enganos. Com um texto, ou um número fora de 1 a 5, pede outra vez. No fim, o ecrã fica assim:
 
 ```text
-Quantos baús queres construir (1 a 5)? três
+Quantos Pidgey queres evoluir (1 a 5)? três
 Pedido inválido. Escreve um número de 1 a 5: 9
 Pedido inválido. Escreve um número de 1 a 5: 2
-Pedido aceite. Baús construídos: 2
-Tábuas no inventário: 8
+Pedido aceite. Evoluções feitas: 2
+Doces que tens: 12
 ```
 
 1. [Fase 1: Um erro de execução tem nome: a exceção](#fase-1-um-erro-de-execução-tem-nome-a-exceção)
@@ -29,32 +29,32 @@ Tábuas no inventário: 8
 - A pasta `lp-python`, aberta no VS Code, e o terminal do VS Code a trabalhar nessa pasta.
 - O comando com que corres os teus programas: `python`, `py` ou `python3`. Neste laboratório aparece `python`, e trocas pelo teu, se for outro.
 - A extensão Python, da Microsoft, que instalaste no tema 01. É ela que traz o depurador.
-- O ficheiro completo da [Paragem 5 do laboratório 03](03-selecao-laboratorio.md#paragem-5), que é o ponto de partida. Toda a gente parte dele, mesmo quem não acabou o laboratório 03, e o teu `bancada.py` fica como está.
+- O ficheiro completo da [Paragem 5 do laboratório 03](03-selecao-laboratorio.md#paragem-5), que é o ponto de partida. Toda a gente parte dele, mesmo quem não acabou o laboratório 03, e o teu `evoluir.py` fica como está.
 
 ## Preparar o projeto
 
-1. Cria o ficheiro novo. No painel Explorer, passa o rato por cima de `LP-PYTHON`, carrega no ícone `New File...`, escreve `bancada_segura.py` e carrega em Enter.
+1. Cria o ficheiro `evoluir_seguro.py` na pasta `lp-python`.
 
-2. Abre a [Paragem 5 do laboratório 03](03-selecao-laboratorio.md#paragem-5) e copia o ficheiro completo que lá está, da primeira à última linha, para o `bancada_segura.py`.
+2. Abre a [Paragem 5 do laboratório 03](03-selecao-laboratorio.md#paragem-5) e copia o ficheiro completo que lá está para o `evoluir_seguro.py`.
 
 3. A primeira linha diz o nome e o papel do ficheiro. Troca-a por esta:
 
    ```python
-   # bancada_segura.py: a bancada de construção do inventário, que aguenta enganos.
+   # evoluir_seguro.py: evoluir Pidgey com os teus doces, e aguentar enganos.
    ```
 
 4. Guarda, corre e escreve `3`:
 
    ```bash
-   python bancada_segura.py
+   python evoluir_seguro.py
    ```
 
    O que deves ver:
 
    ```text
-   Quantos baús queres construir (1 a 5)? 3
-   Pedido aceite. Baús construídos: 3
-   Tábuas no inventário: 0
+   Quantos Pidgey queres evoluir (1 a 5)? 3
+   Pedido aceite. Evoluções feitas: 3
+   Doces que tens: 0
    ```
 
    É o ecrã do laboratório 03, com o mesmo pedido. Se aparecer outra coisa, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
@@ -66,15 +66,14 @@ Escreves de propósito textos que não são números, e lês o nome da exceção
 1. Corre o programa e escreve `três`, por extenso. O que deves ver:
 
    ```text
-   Quantos baús queres construir (1 a 5)? três
+   Quantos Pidgey queres evoluir (1 a 5)? três
    Traceback (most recent call last):
-     File "C:\Users\aluno\Documents\lp-python\bancada_segura.py", line 10, in <module>
-       baus = int(input("Quantos baús queres construir (1 a 5)? "))
-              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     File "C:\Users\aluno\Documents\lp-python\evoluir_seguro.py", line 10, in <module>
+       quantos = int(input("Quantos Pidgey queres evoluir (1 a 5)? "))
    ValueError: invalid literal for int() with base 10: 'três'
    ```
 
-   O programa parou na linha 10, a da leitura, antes de escrever qualquer resposta. A exceção é o `ValueError`: o `int` recebeu um texto que não consegue converter.
+   O programa parou na linha 10, a da leitura, antes de escrever qualquer resposta. As linhas de cima já tinham corrido, também a 9, `doces = 36`, que não escreve nada no ecrã. A exceção é o `ValueError`: o `int` recebeu um texto que não consegue converter.
 
 2. Corre mais duas vezes: carrega só em Enter, e depois escreve `2.5`. O que deves ver, na última linha: `ValueError: invalid literal for int() with base 10: ''` e `ValueError: invalid literal for int() with base 10: '2.5'`. Três enganos diferentes dão a mesma exceção, com o texto escrito entre aspas simples no fim.
 
@@ -82,13 +81,11 @@ Escreves de propósito textos que não são números, e lês o nome da exceção
 
 O programa ainda para com os três textos, e sabes o nome da exceção.
 
-Pensa antes de continuares: a linha 9, `tabuas = 24`, chegou a correr? A resposta: sim. É um erro de execução, e as linhas antes da 10 correram. Só não se vê, porque a linha 9 não escreve nada.
-
 ## Fase 2: Apanhar o `ValueError` com `try` e `except`
 
 Escreves a função `e_inteiro`, que tenta converter o texto dentro de um `try` e devolve `True` ou `False`. O `except ValueError` apanha a exceção da conversão. Rever: [Apanhar o `ValueError` com `try` e `except`](../07-validar-e-depurar.md#apanhar-o-valueerror-com-try-e-except).
 
-1. Escreve a função. Entre `MAXIMO_BAUS = 5` e `tabuas = 24` já há uma linha em branco. Acrescenta lá a função e, por baixo dela, um comentário para a parte principal. Ficam duas linhas em branco antes do `def` e duas antes do comentário:
+1. Escreve a função. Entre `MAXIMO_EVOLUCOES = 5` e `doces = 36` já há uma linha em branco. Acrescenta lá a função e, por baixo dela, um comentário para a parte principal. Ficam duas linhas em branco antes do `def` e duas antes do comentário:
 
    ```python
    def e_inteiro(texto):
@@ -105,10 +102,10 @@ Escreves a função `e_inteiro`, que tenta converter o texto dentro de um `try` 
            return False
 
 
-   # A parte principal: um pedido de baús na bancada.
+   # A parte principal: um pedido para evoluir Pidgey.
    ```
 
-   A linha do comentário fica logo por cima de `tabuas = 24`. Guarda, corre e escreve `3`. O que deves ver: o ecrã da preparação. A função ainda não é chamada, e por isso nada muda.
+   A linha do comentário fica logo por cima de `doces = 36`. Guarda, corre e escreve `3`. O que deves ver: o ecrã da preparação. A função ainda não é chamada, e por isso nada muda.
 
 2. Testa a função sozinha. Entre a função e o comentário da parte principal, acrescenta estas linhas de teste, com duas linhas em branco antes e duas depois:
 
@@ -131,13 +128,13 @@ Escreves a função `e_inteiro`, que tenta converter o texto dentro de um `try` 
 
    As quatro linhas batem certo. Com `"três"`, o `int` deu `ValueError` dentro do `try`, e o `except` devolveu `False` sem parar o programa.
 
-3. Desliga as linhas de teste. Seleciona as quatro linhas que começam por `print(e_inteiro` e escolhe `Toggle Line Comment`, no menu Edit. Guarda, corre e escreve `3`. O que deves ver: o ecrã da preparação, sem as linhas de teste.
+3. Desliga as quatro linhas de teste, com `Toggle Line Comment`. Guarda, corre e escreve `3`. O que deves ver: o ecrã da preparação, sem as linhas de teste.
+
+4. Corre outra vez e escreve `três`. O que deves ver: o `ValueError` da fase 1, agora na linha 33. A função já existe, mas a parte principal ainda não a chama, e a leitura continua a ser `int(input(...))`.
 
 ### Paragem 2
 
 O ficheiro tem a função `e_inteiro`, com as quatro linhas de teste desligadas, e o ecrã é o da preparação.
-
-Pensa antes de continuares: com `três`, o programa ainda para na leitura? A resposta: sim. A função já existe, mas a leitura continua a ser `int(input(...))`, e a parte principal ainda não pergunta nada à função.
 
 ## Fase 3: O `except` diz que erro apanha
 
@@ -152,16 +149,16 @@ Estragas a função de propósito, com um nome mal escrito, e vês o que acontec
    False esperado: False
    ```
 
-   O primeiro teste falha, sem nenhuma mensagem. O `textp` deu `NameError`, e o `except:` sem nome apanhou-o como se o texto não fosse um número. Assim, a função diz `False` a tudo.
+   O primeiro teste falha, sem nenhuma mensagem. O `textp` deu `NameError`, e o `except:` sem nome apanhou-o como se o texto não fosse um número. Assim, a função diz `False` a tudo. Os outros três testes só passam porque esperavam `False`. Foi o `"3"`, um número verdadeiro, que mostrou o erro.
 
 2. Volta a pôr `except ValueError:`, e deixa o `textp`. Guarda e corre. O que deves ver:
 
    ```text
    Traceback (most recent call last):
-     File "C:\Users\aluno\Documents\lp-python\bancada_segura.py", line 25, in <module>
+     File "C:\Users\aluno\Documents\lp-python\evoluir_seguro.py", line 25, in <module>
        print(e_inteiro("3"), "esperado: True")
              ~~~~~~~~~^^^^^
-     File "C:\Users\aluno\Documents\lp-python\bancada_segura.py", line 18, in e_inteiro
+     File "C:\Users\aluno\Documents\lp-python\evoluir_seguro.py", line 18, in e_inteiro
        int(textp)
            ^^^^^
    NameError: name 'textp' is not defined. Did you mean: 'texto'?
@@ -175,41 +172,37 @@ Estragas a função de propósito, com um nome mal escrito, e vês o que acontec
 
 A função está como no fim da fase 2, com o `except ValueError` e as linhas de teste desligadas.
 
-Pensa antes de continuares: com o `except:` sem nome, porque é que os testes de `"três"`, `""` e `"2.5"` passaram, se a função estava errada? A resposta: esperavam `False`, e a função dava `False` a tudo. Só o teste com um número verdadeiro, o `"3"`, mostrou o erro.
-
 ## Fase 4: Perguntar se o texto é um número, antes de converter
 
 A leitura passa a guardar o texto e a pedi-lo outra vez enquanto `e_inteiro` disser que não é um número. É a validação repetida do tema 04, com a pergunta feita ao texto. Rever: [Perguntar se o texto é um número, antes de converter](../07-validar-e-depurar.md#perguntar-se-o-texto-é-um-número-antes-de-converter).
 
-1. Na parte principal, troca a linha da leitura, `baus = int(input("Quantos baús queres construir (1 a 5)? "))`, por estas cinco:
+1. Na parte principal, troca a linha da leitura, `quantos = int(input("Quantos Pidgey queres evoluir (1 a 5)? "))`, por estas cinco:
 
    ```python
-   texto = input("Quantos baús queres construir (1 a 5)? ")
+   texto = input("Quantos Pidgey queres evoluir (1 a 5)? ")
    # Enquanto o texto não for um número inteiro, pede-se outra vez.
    while not e_inteiro(texto):
-       texto = input("Isso não é um número inteiro. Quantos baús (1 a 5)? ")
-   baus = int(texto)
+       texto = input("Isso não é um número inteiro. Quantos Pidgey (1 a 5)? ")
+   quantos = int(texto)
    ```
 
 2. Guarda e corre. Escreve `três`, depois carrega só em Enter, e depois escreve `3`. O que deves ver:
 
    ```text
-   Quantos baús queres construir (1 a 5)? três
-   Isso não é um número inteiro. Quantos baús (1 a 5)? 
-   Isso não é um número inteiro. Quantos baús (1 a 5)? 3
-   Pedido aceite. Baús construídos: 3
-   Tábuas no inventário: 0
+   Quantos Pidgey queres evoluir (1 a 5)? três
+   Isso não é um número inteiro. Quantos Pidgey (1 a 5)? 
+   Isso não é um número inteiro. Quantos Pidgey (1 a 5)? 3
+   Pedido aceite. Evoluções feitas: 3
+   Doces que tens: 0
    ```
 
-   O programa pediu mais duas vezes, e o `3` passou. Os enganos já não fecham a bancada.
+   O programa pediu mais duas vezes, e o `3` passou. Os enganos já não fecham o programa. O ciclo só acaba quando `e_inteiro(texto)` devolve `True`, e por isso o `int(texto)` da linha a seguir já não dá `ValueError`.
 
-3. Corre outra vez e escreve `9`. O que deves ver: `Pedido inválido: pede de 1 a 5 baús.` e `Tábuas no inventário: 24`. O 9 é um número inteiro, e passou pelo `while`. É o `if` do laboratório 03 que o recusa, sem pedir outra vez.
+3. Corre outra vez e escreve `9`. O que deves ver: `Pedido inválido: pede de 1 a 5 Pidgey.` e `Doces que tens: 36`. O 9 é um número inteiro, e passou pelo `while`. É o `if` do laboratório 03 que o recusa, sem pedir outra vez.
 
 ### Paragem 4
 
-Um texto que não é um número faz a bancada pedir outra vez. Um número fora de 1 a 5 ainda é recusado de uma só vez.
-
-Pensa antes de continuares: porque é que o `baus = int(texto)`, a seguir ao ciclo, já não dá `ValueError`? A resposta: o `while` só acaba quando `e_inteiro(texto)` devolve `True`. Quando o programa chega a essa linha, o texto converte-se de certeza.
+Um texto que não é um número faz o programa pedir outra vez. Um número fora de 1 a 5 ainda é recusado de uma só vez.
 
 ## Fase 5: Primeiro o número, depois o intervalo
 
@@ -236,41 +229,41 @@ A função `e_inteiro_entre` junta as duas perguntas: primeiro se o texto é um 
 
    ```python
    # Enquanto o texto não for um número de 1 a 5, pede-se outra vez.
-   while not e_inteiro_entre(texto, MINIMO_BAUS, MAXIMO_BAUS):
+   while not e_inteiro_entre(texto, MINIMO_EVOLUCOES, MAXIMO_EVOLUCOES):
        texto = input("Pedido inválido. Escreve um número de 1 a 5: ")
    ```
 
 3. Tira o ramo que já não corre. Depois do ciclo, o número está sempre de 1 a 5, e o `if` do pedido inválido nunca dá `True`. Troca o comentário da validação, esse `if` e o seu `print`, e a linha do `elif`, por estas duas:
 
    ```python fragment o início da cadeia: o bloco do pedido aceite fica como estava
-   # O pedido já é um número de 1 a 5: falta ver se as tábuas chegam.
-   if precisas <= tabuas:
+   # O pedido já é um número de 1 a 5: falta ver se os doces chegam.
+   if precisos <= doces:
    ```
 
-   O resto da cadeia, o bloco do pedido aceite e o `else` do pedido recusado, fica como estava.
+   O resto da cadeia, o bloco do pedido aceite e o `else` do pedido recusado, fica como estava. As constantes `MINIMO_EVOLUCOES` e `MAXIMO_EVOLUCOES` também ficam: são os limites que o `while` passa à função.
 
 4. Guarda e corre. Escreve `três`, `9`, `0` e `2`. O que deves ver:
 
    ```text
-   Quantos baús queres construir (1 a 5)? três
+   Quantos Pidgey queres evoluir (1 a 5)? três
    Pedido inválido. Escreve um número de 1 a 5: 9
    Pedido inválido. Escreve um número de 1 a 5: 0
    Pedido inválido. Escreve um número de 1 a 5: 2
-   Pedido aceite. Baús construídos: 2
-   Tábuas no inventário: 8
+   Pedido aceite. Evoluções feitas: 2
+   Doces que tens: 12
    ```
 
-   Os dois tipos de engano fazem pedir outra vez, e só o 2 chega à conta das tábuas.
+   Os dois tipos de engano fazem pedir outra vez, e só o 2 chega à conta dos doces.
 
 5. Provoca um erro de propósito. Na `e_inteiro_entre`, passa a linha `numero = int(texto)` para logo a seguir ao comentário, antes do `if`. Guarda, corre e escreve `três`. O que deves ver:
 
    ```text
-   Quantos baús queres construir (1 a 5)? três
+   Quantos Pidgey queres evoluir (1 a 5)? três
    Traceback (most recent call last):
-     File "C:\Users\aluno\Documents\lp-python\bancada_segura.py", line 49, in <module>
-       while not e_inteiro_entre(texto, MINIMO_BAUS, MAXIMO_BAUS):
-                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-     File "C:\Users\aluno\Documents\lp-python\bancada_segura.py", line 32, in e_inteiro_entre
+     File "C:\Users\aluno\Documents\lp-python\evoluir_seguro.py", line 49, in <module>
+       while not e_inteiro_entre(texto, MINIMO_EVOLUCOES, MAXIMO_EVOLUCOES):
+                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     File "C:\Users\aluno\Documents\lp-python\evoluir_seguro.py", line 32, in e_inteiro_entre
        numero = int(texto)
    ValueError: invalid literal for int() with base 10: 'três'
    ```
@@ -279,16 +272,16 @@ A função `e_inteiro_entre` junta as duas perguntas: primeiro se o texto é um 
 
 ### Paragem 5
 
-A bancada pede outra vez até haver um número de 1 a 5. O ficheiro `bancada_segura.py` completo, como deve estar agora:
+O programa pede outra vez até haver um número de 1 a 5. O ficheiro `evoluir_seguro.py` completo, como deve estar agora:
 
 ```python
-# bancada_segura.py: a bancada de construção do inventário, que aguenta enganos.
-# O jogador pede baús, e o programa aceita ou recusa o pedido.
+# evoluir_seguro.py: evoluir Pidgey com os teus doces, e aguentar enganos.
+# Pedes quantos queres evoluir, e o programa aceita ou recusa o pedido.
 
 # As regras do jogo, que não mudam enquanto o programa corre.
-TABUAS_POR_BAU = 8
-MINIMO_BAUS = 1
-MAXIMO_BAUS = 5
+DOCES_POR_EVOLUCAO = 12
+MINIMO_EVOLUCOES = 1
+MAXIMO_EVOLUCOES = 5
 
 
 def e_inteiro(texto):
@@ -326,29 +319,27 @@ def e_inteiro_entre(texto, minimo, maximo):
 # print(e_inteiro("2.5"), "esperado: False")
 
 
-# A parte principal: um pedido de baús na bancada.
-tabuas = 24
-texto = input("Quantos baús queres construir (1 a 5)? ")
+# A parte principal: um pedido para evoluir Pidgey.
+doces = 36
+texto = input("Quantos Pidgey queres evoluir (1 a 5)? ")
 # Enquanto o texto não for um número de 1 a 5, pede-se outra vez.
-while not e_inteiro_entre(texto, MINIMO_BAUS, MAXIMO_BAUS):
+while not e_inteiro_entre(texto, MINIMO_EVOLUCOES, MAXIMO_EVOLUCOES):
     texto = input("Pedido inválido. Escreve um número de 1 a 5: ")
-baus = int(texto)
-precisas = baus * TABUAS_POR_BAU
+quantos = int(texto)
+precisos = quantos * DOCES_POR_EVOLUCAO
 
-# O pedido já é um número de 1 a 5: falta ver se as tábuas chegam.
-if precisas <= tabuas:
-    tabuas = tabuas - precisas
-    print("Pedido aceite. Baús construídos:", baus)
+# O pedido já é um número de 1 a 5: falta ver se os doces chegam.
+if precisos <= doces:
+    doces = doces - precisos
+    print("Pedido aceite. Evoluções feitas:", quantos)
 else:
     # Esta conta só se faz quando o pedido é recusado.
-    faltam = precisas - tabuas
-    print("Pedido recusado. Faltam", faltam, "tábuas.")
-print("Tábuas no inventário:", tabuas)
+    faltam = precisos - doces
+    print("Pedido recusado. Faltam", faltam, "doces.")
+print("Doces que tens:", doces)
 ```
 
 As duas funções estão em cima, por baixo das constantes, e só a `e_inteiro_entre` é chamada na parte principal. É ela que chama a `e_inteiro`, antes de converter.
-
-Pensa antes de continuares: a constante `MINIMO_BAUS` ainda serve para alguma coisa? A resposta: sim. É o argumento `minimo` da chamada no `while`. Se o mínimo mudar, muda-se só a constante.
 
 ## Fase 6: Os casos inválidos também se testam
 
@@ -367,7 +358,7 @@ Testas a `e_inteiro_entre` com casos normais, de fronteira e inválidos, e corre
    print(e_inteiro_entre("-2", 1, 5), "esperado: False")
    print(e_inteiro_entre("três", 1, 5), "esperado: False")
    print(e_inteiro_entre("", 1, 5), "esperado: False")
-   print(e_inteiro_entre("3 baús", 1, 5), "esperado: False")
+   print(e_inteiro_entre("3 Pidgey", 1, 5), "esperado: False")
    ```
 
    O `"3"` é o caso normal. Do `"0"` ao `"6"`, são os três casos de cada limite. Os quatro últimos são inválidos de tipos diferentes: um negativo, um número por extenso, o Enter sem nada e um número com mais texto.
@@ -382,41 +373,37 @@ Testas a `e_inteiro_entre` com casos normais, de fronteira e inválidos, e corre
 
    O que deves ver, a seguir às onze linhas: `False`. O 4.0 vale o mesmo que o 4, mas o `int` só converte textos escritos como inteiros, sem ponto. Apaga a linha provisória e desliga as onze linhas de teste.
 
-4. Corre a parte principal com os casos desta tabela, um de cada vez, e compara o fim do ecrã com a tabela:
+4. Testa a parte principal com os casos desta tabela. Ela lê do teclado, e uma linha de teste ficava parada à espera da tua resposta. Por isso, corre o programa uma vez por caso e compara o fim do ecrã com a tabela:
 
    | O que escreves | O que deves ver no fim |
    | --- | --- |
-   | `3` | `Pedido aceite. Baús construídos: 3` e `Tábuas no inventário: 0` |
-   | `três`, depois `2` | Um `Pedido inválido`, e `Pedido aceite. Baús construídos: 2` e `Tábuas no inventário: 8` |
-   | `6`, depois `4` | Um `Pedido inválido`, e `Pedido recusado. Faltam 8 tábuas.` e `Tábuas no inventário: 24` |
-   | Enter, depois `0`, depois `1` | Dois `Pedido inválido`, e `Pedido aceite. Baús construídos: 1` e `Tábuas no inventário: 16` |
-   | `5` | `Pedido recusado. Faltam 16 tábuas.` e `Tábuas no inventário: 24` |
+   | `3` | `Pedido aceite. Evoluções feitas: 3` e `Doces que tens: 0` |
+   | `três`, depois `2` | Um `Pedido inválido`, e `Pedido aceite. Evoluções feitas: 2` e `Doces que tens: 12` |
+   | `6`, depois `4` | Um `Pedido inválido`, e `Pedido recusado. Faltam 12 doces.` e `Doces que tens: 36` |
+   | Enter, depois `0`, depois `1` | Dois `Pedido inválido`, e `Pedido aceite. Evoluções feitas: 1` e `Doces que tens: 24` |
+   | `5` | `Pedido recusado. Faltam 24 doces.` e `Doces que tens: 36` |
 
 ### Paragem 6
 
 As linhas de teste das duas funções estão no ficheiro, desligadas, e os cinco casos da tabela dão o que ela diz.
 
-Pensa antes de continuares: porque é que a parte principal se testa com uma tabela, a correr, e não com linhas de teste? A resposta: a parte principal lê do teclado. Uma linha de teste ficava parada à espera de que escrevesses. As funções não leem, e por isso testam-se sozinhas.
-
 ## Fase 7: O depurador para num ponto de paragem
 
 Pões um ponto de paragem na linha do `while` e vês, no painel `Variables`, o texto de cada volta. Rever: [O depurador para num ponto de paragem](../07-validar-e-depurar.md#o-depurador-para-num-ponto-de-paragem).
 
-1. Põe o ponto de paragem. A linha 60 é a do `while not e_inteiro_entre(...)`. Clica à esquerda do número 60, na margem do editor. O que deves ver: um ponto vermelho à esquerda do 60. Um segundo clique tira-o.
+1. Põe o ponto de paragem. A linha 60 é a do `while not e_inteiro_entre(...)`. Clica à esquerda do número 60, na margem do editor. O que deves ver: um ponto vermelho à esquerda do 60. Um segundo clique tira-o. O ponto é do VS Code, e não fica escrito no programa.
 
-2. Começa a depurar: carrega em F5. Num portátil ou no Mac, pode ser Fn+F5. Se o VS Code perguntar que depurador usar, escolhe `Python Debugger` e, a seguir, `Python File`. O que deves ver: o terminal faz a pergunta dos baús, como sempre.
+2. Começa a depurar: carrega em F5. Num portátil ou no Mac, pode ser Fn+F5. Se o VS Code perguntar que depurador usar, escolhe `Python Debugger` e, a seguir, `Python File`. O que deves ver: o terminal pergunta quantos Pidgey queres evoluir, como sempre.
 
-3. Clica no terminal, escreve `três` e carrega em Enter. O que deves ver: a linha 60 marcada a amarelo, e uma barra pequena de botões em cima, a meio. O programa parou antes de correr a linha 60. Na barra lateral, o painel `Variables` abre na parte `Locals`: procura `texto`, que tem `'três'`. Os grupos fechados, como `special variables`, não fazem falta.
+3. Clica no terminal e escreve `três`. O que deves ver: a linha 60 marcada a amarelo, e uma barra pequena de botões em cima, a meio. O programa parou antes de correr a linha 60. Na barra lateral, o painel `Variables` abre na parte `Locals`: procura `texto`, que tem `'três'`. Não há lá nenhum `quantos`, porque a linha 62, `quantos = int(texto)`, ainda não correu. Os grupos fechados, como `special variables`, não fazem falta.
 
 4. Carrega em F5 para continuar. O programa corre a linha 60, e o terminal pede outra vez: `Pedido inválido. Escreve um número de 1 a 5:`. Sempre que o programa para, o VS Code põe o cursor no editor. Clica no terminal antes de escreveres, senão o que escreves vai parar ao código. Escreve `9`. O que deves ver: o programa parado outra vez na linha 60, e `texto` com `'9'`. A linha do `while` corre em cada volta, e o programa para lá em todas.
 
-5. Carrega em F5, clica no terminal, escreve `2` e carrega outra vez em F5. O que deves ver no terminal: `Pedido aceite. Baús construídos: 2` e `Tábuas no inventário: 8`. Com o 2, o ciclo acabou, e o programa correu até ao fim.
+5. Carrega em F5, clica no terminal, escreve `2` e carrega outra vez em F5. O que deves ver no terminal: `Pedido aceite. Evoluções feitas: 2` e `Doces que tens: 12`. Com o 2, o ciclo acabou, e o programa correu até ao fim.
 
 ### Paragem 7
 
 Sabes pôr um ponto de paragem, começar com F5 e ver uma variável no painel `Variables`. O ponto de paragem da linha 60 fica, para a fase seguinte.
-
-Pensa antes de continuares: no passo 3, o painel mostrava `baus`? A resposta: não. A linha 62, `baus = int(texto)`, ainda não tinha corrido, e a variável ainda não existia.
 
 ## Fase 8: Avançar uma linha de cada vez, com F10 e F11
 
@@ -426,19 +413,19 @@ Avanças uma linha de cada vez com F10 e entras na função `e_inteiro_entre` co
 
 2. Carrega em F10. A linha 60 corre inteira, com a chamada da função, e a condição dá `True`. O que deves ver: a linha 61 a amarelo, a do `input` do corpo.
 
-3. Carrega em F10 outra vez. O terminal pede outra vez o número. Clica no terminal, escreve `2` e carrega em Enter. O que deves ver: a linha 60 a amarelo outra vez, e `texto` com `'2'`.
+3. Carrega em F10 outra vez. O terminal pede outra vez o número. Clica no terminal e escreve `2`. O que deves ver: a linha 60 a amarelo outra vez, e `texto` com `'2'`.
 
 4. Carrega em F11, para entrares na função que a linha 60 chama. O que deves ver: a linha 32, `if not e_inteiro(texto):`, a amarelo, dentro da `e_inteiro_entre`. No painel `Variables`, aparecem as variáveis da função: `texto` com `'2'`, `minimo` com 1 e `maximo` com 5. No Mac, se o F11 mostrar a secretária, usa o botão `Step Into` da barra de depuração.
 
+   A `doces` saiu da parte `Locals`, que só mostra as variáveis do sítio onde o programa está parado. Está na parte `Globals`, que aparece fechada.
+
 5. Carrega em F10 duas vezes. O que deves ver: primeiro a linha 34, `numero = int(texto)`, e depois a linha 35, a do `return`, com `numero` a 2 no painel. O F10 da linha 32 correu a `e_inteiro` inteira, sem entrar nela, e deu `True`.
 
-6. Carrega em F5. O que deves ver: o programa corre até ao fim, com `Pedido aceite. Baús construídos: 2`. A linha 60 não volta a parar, porque o ciclo acabou.
+6. Carrega em F5. O que deves ver: o programa corre até ao fim, com `Pedido aceite. Evoluções feitas: 2`. O programa não volta a parar na linha 60, porque o ciclo acabou.
 
 ### Paragem 8
 
 Sabes avançar uma linha com F10 e entrar numa função com F11. O ponto de paragem da linha 60 continua lá.
-
-Pensa antes de continuares: no passo 4, porque é que a parte `Locals` do painel deixou de mostrar `tabuas`? A resposta: `Locals` mostra as variáveis do sítio onde o programa está parado, e dentro da função são os parâmetros e as variáveis locais dela. As da parte principal, como `tabuas`, passam para a parte `Globals`, que está fechada.
 
 ## Fase 9: O registo de depuração, no fim do ficheiro
 
@@ -450,12 +437,12 @@ Provocas um erro de lógica e encontras a causa com a rotina da depuração e co
        input("Pedido inválido. Escreve um número de 1 a 5: ")
    ```
 
-2. Observa e reproduz. Corre o programa no terminal, sem o depurador, com `python bancada_segura.py`. Escreve `9` e depois `2`. O que deves ver: o programa pede outra vez, mesmo com o 2, e não para de pedir. Clica no terminal e carrega em Ctrl+C. O fim do ecrã é parecido com isto:
+2. Observa e reproduz. Corre o programa no terminal, sem o depurador, com `python evoluir_seguro.py`. Escreve `9` e depois `2`. O que deves ver: o programa pede outra vez, mesmo com o 2, e não para de pedir. Clica no terminal e carrega em Ctrl+C. O fim do ecrã é parecido com isto:
 
    ```text
    Pedido inválido. Escreve um número de 1 a 5: 2
    Pedido inválido. Escreve um número de 1 a 5: ^CTraceback (most recent call last):
-     File "C:\Users\aluno\Documents\lp-python\bancada_segura.py", line 61, in <module>
+     File "C:\Users\aluno\Documents\lp-python\evoluir_seguro.py", line 61, in <module>
        input("Pedido inválido. Escreve um número de 1 a 5: ")
        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    KeyboardInterrupt
@@ -475,8 +462,8 @@ Provocas um erro de lógica e encontras a causa com a rotina da depuração e co
 
    ```python
    # Registo de depuração
-   # Erro observado: com 9 e depois 2, esperava-se "Pedido aceite. Baús
-   #   construídos: 2", e o programa pedia outra vez, sem parar.
+   # Erro observado: com 9 e depois 2, esperava-se "Pedido aceite.
+   #   Evoluções feitas: 2", e o programa pedia outra vez, sem parar.
    #   É um erro de lógica: o programa corria sem mensagem.
    # Hipótese: o texto escrito no corpo do while não ficava guardado em texto,
    #   e o while voltava a testar o 9.
@@ -490,16 +477,16 @@ Provocas um erro de lógica e encontras a causa com a rotina da depuração e co
 
 ### Paragem 9
 
-O `bancada_segura.py` está completo. O ficheiro, como deve estar no fim:
+O `evoluir_seguro.py` está completo. O ficheiro, como deve estar no fim:
 
 ```python
-# bancada_segura.py: a bancada de construção do inventário, que aguenta enganos.
-# O jogador pede baús, e o programa aceita ou recusa o pedido.
+# evoluir_seguro.py: evoluir Pidgey com os teus doces, e aguentar enganos.
+# Pedes quantos queres evoluir, e o programa aceita ou recusa o pedido.
 
 # As regras do jogo, que não mudam enquanto o programa corre.
-TABUAS_POR_BAU = 8
-MINIMO_BAUS = 1
-MAXIMO_BAUS = 5
+DOCES_POR_EVOLUCAO = 12
+MINIMO_EVOLUCOES = 1
+MAXIMO_EVOLUCOES = 5
 
 
 def e_inteiro(texto):
@@ -545,31 +532,31 @@ def e_inteiro_entre(texto, minimo, maximo):
 # print(e_inteiro_entre("-2", 1, 5), "esperado: False")
 # print(e_inteiro_entre("três", 1, 5), "esperado: False")
 # print(e_inteiro_entre("", 1, 5), "esperado: False")
-# print(e_inteiro_entre("3 baús", 1, 5), "esperado: False")
+# print(e_inteiro_entre("3 Pidgey", 1, 5), "esperado: False")
 
 
-# A parte principal: um pedido de baús na bancada.
-tabuas = 24
-texto = input("Quantos baús queres construir (1 a 5)? ")
+# A parte principal: um pedido para evoluir Pidgey.
+doces = 36
+texto = input("Quantos Pidgey queres evoluir (1 a 5)? ")
 # Enquanto o texto não for um número de 1 a 5, pede-se outra vez.
-while not e_inteiro_entre(texto, MINIMO_BAUS, MAXIMO_BAUS):
+while not e_inteiro_entre(texto, MINIMO_EVOLUCOES, MAXIMO_EVOLUCOES):
     texto = input("Pedido inválido. Escreve um número de 1 a 5: ")
-baus = int(texto)
-precisas = baus * TABUAS_POR_BAU
+quantos = int(texto)
+precisos = quantos * DOCES_POR_EVOLUCAO
 
-# O pedido já é um número de 1 a 5: falta ver se as tábuas chegam.
-if precisas <= tabuas:
-    tabuas = tabuas - precisas
-    print("Pedido aceite. Baús construídos:", baus)
+# O pedido já é um número de 1 a 5: falta ver se os doces chegam.
+if precisos <= doces:
+    doces = doces - precisos
+    print("Pedido aceite. Evoluções feitas:", quantos)
 else:
     # Esta conta só se faz quando o pedido é recusado.
-    faltam = precisas - tabuas
-    print("Pedido recusado. Faltam", faltam, "tábuas.")
-print("Tábuas no inventário:", tabuas)
+    faltam = precisos - doces
+    print("Pedido recusado. Faltam", faltam, "doces.")
+print("Doces que tens:", doces)
 
 # Registo de depuração
-# Erro observado: com 9 e depois 2, esperava-se "Pedido aceite. Baús
-#   construídos: 2", e o programa pedia outra vez, sem parar.
+# Erro observado: com 9 e depois 2, esperava-se "Pedido aceite.
+#   Evoluções feitas: 2", e o programa pedia outra vez, sem parar.
 #   É um erro de lógica: o programa corria sem mensagem.
 # Hipótese: o texto escrito no corpo do while não ficava guardado em texto,
 #   e o while voltava a testar o 9.
@@ -579,16 +566,15 @@ print("Tábuas no inventário:", tabuas)
 # Novo teste: os cinco casos da fase 6 e as linhas de teste batem certo.
 ```
 
-As funções fazem as perguntas ao texto, e as suas linhas de teste ficam desligadas por baixo delas. A parte principal só lê, pede outra vez e faz a conta das tábuas. O registo fica no fim, sem mudar o número de nenhuma linha.
-
-Pensa antes de terminares: o ponto de paragem da linha 60 fica guardado no ficheiro? A resposta: não. O ponto vermelho é do VS Code, e não do programa. Quem abrir o `bancada_segura.py` noutro computador não o vê.
+As funções fazem as perguntas ao texto, e as suas linhas de teste ficam desligadas por baixo delas. A parte principal só lê, pede outra vez e faz a conta dos doces. O registo fica no fim, sem mudar o número de nenhuma linha.
 
 ## Se alguma coisa falhar
 
 1. Guardaste as alterações? Só corre o que está guardado, também com o depurador.
 2. O terminal está na pasta certa? O caminho escrito antes do `>` ou do `%` tem de acabar em `lp-python`.
-3. Estás a correr o `bancada_segura.py`, e não o `bancada.py` do laboratório 03?
-4. A tua mensagem tem outras palavras, ou não tem os sinais por baixo da linha? Noutras versões do Python, o nome do erro é o mesmo. Se o número da linha for outro, procura a linha pelo texto que a mensagem mostra.
+3. Estás a correr o `evoluir_seguro.py`, e não o `evoluir.py` do laboratório 03?
+4. Não encontras forma de criar o `evoluir_seguro.py`? Vê a [fase 1 do laboratório 01](01-do-algoritmo-ao-programa-laboratorio.md#fase-1-correr-um-programa).
+5. A tua mensagem tem outras palavras, ou não tem os sinais por baixo da linha? Noutras versões do Python, o nome do erro é o mesmo. Se o número da linha for outro, procura a linha pelo texto que a mensagem mostra.
 
 ### A lista do F5 não tem `Python Debugger`
 
@@ -620,19 +606,19 @@ Ficou uma linha de teste ligada. Seleciona as linhas que começam por `print(` e
 
 ### O programa pede outra vez, mesmo com um número de 1 a 5
 
-Confirma que a linha 61 começa por `texto = `, depois dos quatro espaços, e que o `while` chama a `e_inteiro_entre` com `MINIMO_BAUS` e `MAXIMO_BAUS`. Para parar o programa, clica no terminal e carrega em Ctrl+C.
+Confirma que a linha 61 começa por `texto = `, depois dos quatro espaços, e que o `while` chama a `e_inteiro_entre` com `MINIMO_EVOLUCOES` e `MAXIMO_EVOLUCOES`. Para parar o programa, clica no terminal e carrega em Ctrl+C.
 
 ## Desafios
 
-1. Vários pedidos. A bancada atende pedidos até se escrever 0, e as tábuas vão baixando de pedido para pedido. Um 0 acaba, um número de 1 a 5 é um pedido, e o resto faz pedir outra vez. Testa-o com 2, 2 e 0: o segundo pedido é recusado, porque só ficam 8 tábuas. Pista: o 0 passa a ser um número válido na pergunta, e há um ciclo à volta do pedido inteiro.
+1. Vários pedidos. O programa atende pedidos até se escrever 0, e os doces vão baixando de pedido para pedido. Um 0 acaba, um número de 1 a 5 é um pedido, e o resto faz pedir outra vez. Testa-o com 2, 2 e 0: o segundo pedido é recusado, porque só ficam 12 doces. Pista: o 0 passa a ser um número válido na pergunta, e há um ciclo à volta do pedido inteiro.
 
-2. As tábuas do início. Antes do pedido, o programa pergunta quantas tábuas há no inventário, de 0 a 200, e pede outra vez enquanto a resposta não servir. Testa-o com `cem`, `300` e `40`, e depois com 5 baús. Pista: a `e_inteiro_entre` serve para as duas perguntas.
+2. Os doces do início. Antes do pedido, o programa pergunta quantos doces tens, de 0 a 200, e pede outra vez enquanto a resposta não servir. Testa-o com `cem`, `300` e `60`, e depois com 5 Pidgey. Pista: a `e_inteiro_entre` serve para as duas perguntas.
 
-3. A confirmação. Antes de fazer a conta das tábuas, o programa pergunta `Confirmas o pedido (s/n)?` e só aceita `s` ou `n`. Com `n`, aparece `Pedido cancelado.`, e as tábuas não mudam. Testa-o também com `talvez`. Pista: para validar um texto que não é um número, não é preciso `try`.
+3. A confirmação. Antes de fazer a conta dos doces, o programa pergunta `Confirmas o pedido (s/n)?` e só aceita `s` ou `n`. Com `n`, aparece `Pedido cancelado.`, e os doces não mudam. Testa-o também com `talvez`. Pista: para validar um texto que não é um número, não é preciso `try`.
 
 ## Antes de terminares
 
-- [ ] O `bancada_segura.py` pede outra vez com um texto que não é um número e com um número fora de 1 a 5.
+- [ ] O `evoluir_seguro.py` pede outra vez com um texto que não é um número e com um número fora de 1 a 5.
 - [ ] As duas funções têm a sua docstring e as suas linhas de teste, desligadas com `#`.
 - [ ] O registo de depuração da fase 9 está no fim do ficheiro.
 - [ ] Sabes pôr um ponto de paragem, começar com F5, avançar com F10 e entrar numa função com F11.

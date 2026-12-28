@@ -23,75 +23,70 @@ Usa as variáveis da algoritmia e a consola e os erros do tema 01. Rever: [Vari�
 
 ### Uma variável em Python não leva o tipo à frente
 
-Um jogo de construção tem de se lembrar de quantos troncos tens. Na algoritmia, um valor destes ficava numa variável, e em Python também.
+Num jogo de Pokémon, apanhas criaturas, como o Pidgey, e o jogo tem de se lembrar de quantas apanhaste. Na algoritmia, um valor destes ficava numa variável, e em Python também.
 
-Em pseudocódigo escrevias `int troncos = 7`. Em Python, escreve-se só o nome, o `=` e o valor:
+Em pseudocódigo escrevias `int pidgeys = 7`. Em Python, escreve-se só o nome, o `=` e o valor:
 
 ```python
-troncos = 7
+pidgeys = 7
 ```
 
-O `=` é a atribuição, como no pseudocódigo: guarda o valor da direita na variável da esquerda. O Python descobre o tipo pelo valor, e a variável nasce nesta linha.
+O `=` é a atribuição, como no pseudocódigo: guarda o valor da direita na variável da esquerda. O Python descobre o tipo pelo valor, e a variável nasce nesta linha. Rever: [Onde nasce uma variável, e com que tipo](../01-algoritmos/02-pseudocodigo.md#onde-nasce-uma-variável-e-com-que-tipo).
 
 Dentro de um `print`, o nome sem aspas dá o valor da variável, e com aspas dá a palavra. É a regra do `Escreve:` do pseudocódigo.
 
 ### O `print` põe um espaço entre os valores
 
-Quase sempre, um programa escreve um texto e um valor na mesma linha, como "Troncos: 7". Como no pseudocódigo, as partes separam-se com vírgulas. Prevê o que escreve cada `print`:
+Quase sempre, um programa escreve um texto e um valor na mesma linha, como "Pidgey: 7". Como no pseudocódigo, as partes separam-se com vírgulas. Prevê o que escreve cada `print`:
 
 ```python
 # espacos.py: o print com vírgulas, com e sem espaços dentro das aspas.
-caixas = 2
-print("Vão", caixas, "caixas")
-print("Vão ", caixas, " caixas")
+pocoes = 2
+print("Tens", pocoes, "poções")
+print("Tens ", pocoes, " poções")
 ```
 
 ```text
-Vão 2 caixas
-Vão  2  caixas
+Tens 2 poções
+Tens  2  poções
 ```
 
 O `print` escreve os valores pela ordem e põe sozinho um espaço entre cada dois. No segundo, os textos já traziam espaços, e ficam dois seguidos. No pseudocódigo das aulas, os espaços iam dentro das aspas; em Python, com vírgulas, não vão.
 
 ### Atribuir outra vez muda o valor
 
-Juntas mais três troncos, gastas dois numa mesa, e o número tem de mudar. Muda-se com outra atribuição, com o mesmo nome à esquerda. Primeiro calcula-se o lado direito, com o valor que a variável tem nesse momento. Depois guarda-se o resultado, e o valor antigo perde-se.
+Apanhas mais três Pidgey, libertas dois, e o número tem de mudar. Muda-se com outra atribuição, com o mesmo nome à esquerda. Como no pseudocódigo, primeiro calcula-se o lado direito, com o valor desse momento. Depois guarda-se o resultado, e o valor antigo perde-se.
 
 ```python
-# troncos.py: o número de troncos muda à medida que o jogador joga.
-troncos = 7
-print("No início:", troncos)
-troncos = troncos + 3
-print("Depois de apanhar mais:", troncos)
-troncos = troncos - 2
-print("Depois de construir uma mesa:", troncos)
+# pidgeys.py: o número de Pidgey muda à medida que o jogador joga.
+pidgeys = 7
+print("No início:", pidgeys)
+pidgeys = pidgeys + 3
+print("Depois de apanhar mais:", pidgeys)
+pidgeys = pidgeys - 2
+print("Depois de libertar dois:", pidgeys)
 ```
 
-A tabela de trace mostra o valor de `troncos` depois de cada linha. O número da linha é o que o VS Code mostra à esquerda.
+```text
+No início: 7
+Depois de apanhar mais: 10
+Depois de libertar dois: 8
+```
 
-| Linha | Instrução | `troncos` depois | O que aparece no ecrã |
-| ---: | --- | ---: | --- |
-| 2 | `troncos = 7` | 7 | nada |
-| 3 | `print("No início:", troncos)` | 7 | `No início: 7` |
-| 4 | `troncos = troncos + 3` | 10 | nada |
-| 5 | `print("Depois de apanhar mais:", troncos)` | 10 | `Depois de apanhar mais: 10` |
-| 6 | `troncos = troncos - 2` | 8 | nada |
-| 7 | `print("Depois de construir uma mesa:", troncos)` | 8 | `Depois de construir uma mesa: 8` |
+Em `pidgeys = pidgeys + 3`, o lado direito usa o 7 e dá 10, e só depois o 10 fica guardado. É a forma dos totalizadores da algoritmia, como `total = total + valor`. Rever: [Atribuição](../01-algoritmos/02-pseudocodigo.md#atribuição-dar-um-valor-não-é-perguntar-se-é-igual).
 
-Na linha 4, o lado direito usa o 7 e dá 10. Só depois o 10 fica guardado. É a forma dos totalizadores da algoritmia, como `total = total + valor`.
-
-Uma variável não se pode usar antes da linha onde nasce. Com o `print(troncos)` antes de `troncos = 7`, o programa para com `NameError: name 'troncos' is not defined`. Quer dizer "o nome 'troncos' não está definido". É um erro de execução, e as linhas de antes já correram.
+Uma variável não se pode usar antes da linha onde nasce. Com o `print(pidgeys)` antes de `pidgeys = 7`, o programa para com `NameError: name 'pidgeys' is not defined`. Quer dizer "o nome 'pidgeys' não está definido". É um erro de execução, e as linhas de antes já correram.
 
 ### Os nomes seguem regras e uma convenção
 
-Um nome bom diz o que a variável guarda: `troncos` diz mais do que `t` ou `x`. O Python só aceita nomes que cumpram estas regras:
+Um nome bom diz o que a variável guarda: `pidgeys` diz mais do que `p` ou `x`. O Python só aceita nomes que cumpram estas regras:
 
 - um nome tem letras, algarismos e o traço baixo, `_`;
 - não começa por um algarismo;
-- não tem espaços: `total tabuas = 3` dá um erro de sintaxe;
-- as maiúsculas contam: `troncos` e `Troncos` são variáveis diferentes.
+- não tem espaços: `total doces = 3` dá um erro de sintaxe;
+- as maiúsculas contam: `pidgeys` e `Pidgeys` são variáveis diferentes.
 
-Além das regras, há uma **convenção**, uma forma combinada entre programadores, que a linguagem não obriga a cumprir. Em Python, os nomes escrevem-se em minúsculas, com um traço baixo entre as palavras: `total_tabuas`. O `totalTabuas` do pseudocódigo das aulas funciona, mas não é a forma da linguagem.
+Além das regras, há uma **convenção**, uma forma combinada entre programadores, que a linguagem não obriga a cumprir. Em Python, os nomes escrevem-se em minúsculas, com um traço baixo entre as palavras: `total_doces`. O `totalDoces` do pseudocódigo das aulas funciona, mas não é a forma da linguagem.
 
 Os nomes escrevem-se sem acentos nem cedilhas, como `numero` e `preco`, para ficarem iguais em qualquer teclado. Os acentos ficam dentro das aspas.
 
@@ -105,10 +100,10 @@ O número 7 e o texto `"7"` parecem iguais no ecrã, mas com o primeiro fazem-se
 | --- | --- | --- | --- |
 | `int` | números inteiros | `7`, `0`, `-3` | `int` |
 | `float` | números com parte decimal | `2.5`, `7.0`, `-0.75` | `float` |
-| `str` | textos, entre aspas | `"pedra"`, `"7"` | `string` |
+| `str` | textos, entre aspas | `"Pidgey"`, `"7"` | `string` |
 | `bool` | verdadeiro ou falso | `True`, `False` | `bool`, com `true` e `false` |
 
-A parte decimal de um `float` escreve-se com ponto: dois e meio é `2.5`. Um `bool` guarda um sim ou um não, como `tem_picareta = True`. Neste tema, os `bool` só se guardam e escrevem.
+A parte decimal de um `float` escreve-se com ponto: dois e meio é `2.5`. Um `bool` guarda um sim ou um não, como `jogo_guardado = True`. Neste tema, os `bool` só se guardam e escrevem. Rever: [Tipos de dados](../01-algoritmos/02-pseudocodigo.md#tipos-de-dados).
 
 Para saber o tipo de um valor, usa-se o `type`, na consola do Python. O nome entre aspas simples é o tipo:
 
@@ -127,7 +122,7 @@ Os valores de um `bool` escrevem-se com maiúscula. Com `true` em minúsculas, c
 
 ### As contas: os operadores
 
-Um jogo faz contas a toda a hora, como quantas tábuas dão 7 troncos. Uma conta escrita num programa chama-se **expressão**. O sinal que diz que conta se faz chama-se **operador**.
+Um jogo faz contas a toda a hora. No Pokémon GO, cada Pidgey que apanhas dá 3 doces, e o jogo calcula quantos doces dão 7 Pidgey. Uma conta escrita num programa chama-se **expressão**. O sinal que diz que conta se faz chama-se **operador**.
 
 | Operador | O que faz | Exemplo | Resultado |
 | --- | --- | --- | ---: |
@@ -143,19 +138,19 @@ A multiplicação escreve-se com asterisco, porque o "x" é uma letra e podia se
 
 ### A divisão com `/` dá sempre um `float`
 
-Prevê quanto dá `6 / 2`. Dá `3.0`, e não `3`. A divisão com `/` dá sempre um `float`, mesmo quando a conta é exata, e o ponto zero mostra-o.
+`6 / 2` dá `3.0`, e não `3`. A divisão com `/` dá sempre um `float`, mesmo quando a conta é exata, e o ponto zero mostra-o.
 
 ### A divisão inteira e o resto
 
-Num baú cabem 8 tábuas, e tens 28. Fazes 3 baús completos, que levam 24 tábuas, e sobram 4. A divisão com `/` dava 3.5, e meio baú não existe.
+Com 12 doces, um Pidgey evolui, isto é, passa a um Pokémon mais forte. Se tiveres 30 doces, fazes 2 evoluções, que gastam 24, e sobram 6. No jogo, cada evolução ainda te devolve 1 doce, mas aqui não contamos com ele. A divisão com `/` dava 2.5, e meia evolução não existe.
 
-A **divisão inteira**, com `//`, diz quantas vezes um número cabe noutro: `28 // 8` dá `3`. O **resto**, com `%`, diz o que sobra: `28 % 8` dá `4`. No pseudocódigo, estas contas escrevem-se `div` e `resto`.
+A **divisão inteira**, com `//`, diz quantas vezes um número cabe noutro: `30 // 12` dá `2`. O **resto**, com `%`, diz o que sobra: `30 % 12` dá `6`. No pseudocódigo, estas contas escrevem-se `div` e `resto`.
 
-Confirmas as duas ao mesmo tempo. O divisor vezes a divisão inteira, mais o resto, dá o número de partida: 8 vezes 3, mais 4, dá 28.
+Confirmas as duas ao mesmo tempo. O divisor vezes a divisão inteira, mais o resto, dá o número de partida: 12 vezes 2, mais 6, dá 30.
 
-Quando o número é mais pequeno do que o divisor, não cabe nenhuma vez, e sobra tudo: `5 // 8` dá `0`, e `5 % 8` dá `5`.
+Quando o número é mais pequeno do que o divisor, não cabe nenhuma vez, e sobra tudo: `5 // 12` dá `0`, e `5 % 12` dá `5`.
 
-Usa `//` e `%` quando a parte decimal não faz sentido, como em baús, pessoas ou bilhetes. Usa `/` quando ela interessa, como numa média. Usa-os só com inteiros, com o número da esquerda igual ou maior do que zero e o divisor maior do que zero.
+Usa `//` e `%` quando a parte decimal não faz sentido, como em evoluções, pessoas ou bilhetes. Usa `/` quando ela interessa, como numa média. O `//` e o `%` usam-se só com inteiros. O número da esquerda não é negativo, e o divisor é maior do que zero.
 
 Dividir por zero, com `/`, `//` ou `%`, para o programa com `ZeroDivisionError`, o erro de divisão por zero.
 
@@ -194,21 +189,21 @@ Elevar a `0.5` é o mesmo que tirar a raiz quadrada. `49 ** 0.5` dá `7.0`, porq
 
 ## Constantes
 
-Num jogo, um tronco dá sempre 4 tábuas. Esse 4 é uma regra do jogo. Se aparecer solto em `tabuas = troncos * 4`, quem lê não sabe de onde vem. E se a regra mudar, tens de o procurar em todo o programa.
+Cada Pidgey apanhado dá sempre 3 doces. Esse 3 é uma regra do jogo. Se aparecer solto em `doces = pidgeys * 3`, quem lê não sabe de onde vem. E se a regra mudar, tens de o procurar em todo o programa.
 
 Em pseudocódigo, um valor destes era uma constante, com `const`. Em Python não há `const`: uma constante é uma variável com o nome todo em maiúsculas, que os programadores combinam não mudar.
 
 ```python
-TABUAS_POR_TRONCO = 4
+DOCES_POR_CAPTURA = 3
 ```
 
-O Python não impede a mudança, mas o nome avisa quem lê. As constantes escrevem-se no início do programa, a seguir ao comentário, para se encontrarem depressa. A conta fica `tabuas = troncos * TABUAS_POR_TRONCO`, que se lê sem explicação.
+O Python não impede a mudança, mas o nome avisa quem lê. As constantes escrevem-se no início do programa, a seguir ao comentário, para se encontrarem depressa. A conta fica `doces = pidgeys * DOCES_POR_CAPTURA`, que se lê sem explicação. Rever: [Constantes](../01-algoritmos/02-pseudocodigo.md#constantes).
 
 ## Funções predefinidas
 
 ### Uma função predefinida já vem com o Python
 
-Tens 30 pedras e o teu amigo tem 45. A diferença é 15, mas `30 - 45` dá `-15`, e menos 15 pedras não diz nada. Falta uma maneira de ficar só com o número, sem o sinal.
+Tens 30 Poké Balls, as bolas com que se apanham os Pokémon, e o teu amigo tem 45. A diferença é 15, mas `30 - 45` dá `-15`, e menos 15 Poké Balls não diz nada. Falta uma maneira de ficar só com o número, sem o sinal.
 
 Uma **função predefinida** é uma função que já vem com o Python, pronta a usar. Chama-se como as funções que escreveste na algoritmia: o nome e, entre parênteses, os argumentos. O `type` é uma função predefinida, e o `print`, a que no tema 01 chamámos instrução, também.
 
@@ -230,10 +225,10 @@ Para arredondar as meias sempre para cima, como na escola, com números positivo
 
 ### O `input` devolve sempre um texto
 
-Até agora, os valores estavam escritos no programa. Para saber quantos troncos tem cada jogador, o programa tem de perguntar. Em pseudocódigo era o `ler valor`, e em Python é o `input`. Ele escreve a pergunta, espera que a pessoa escreva e carregue em Enter, e devolve o que ela escreveu.
+Até agora, os valores estavam escritos no programa. Para saber quantos Pidgey apanhou cada jogador, o programa tem de perguntar. Em pseudocódigo era o `ler valor`, e em Python é o `input`. Ele escreve a pergunta, espera que a pessoa escreva e carregue em Enter, e devolve o que ela escreveu.
 
 ```python
-nome = input("Como se chama o teu mundo? ")
+nome = input("Como se chama o teu Pokémon? ")
 ```
 
 A pergunta acaba num espaço, dentro das aspas, para a resposta não ficar colada ao ponto de interrogação.
@@ -242,20 +237,20 @@ O `input` devolve sempre um texto, um `str`, mesmo que a pessoa escreva um núme
 
 ```python
 # tipo_lido.py: confirma de que tipo é o valor que o input devolve.
-troncos = input("Quantos troncos tens? ")
-print(type(troncos))
+pidgeys = input("Quantos Pidgey apanhaste? ")
+print(type(pidgeys))
 ```
 
 ```text
-Quantos troncos tens? 7
+Quantos Pidgey apanhaste? 7
 <class 'str'>
 ```
 
-O `type` diz o tipo de `troncos`, e o `print` escreve-o. Em `troncos` ficou o texto `"7"`, e não o número 7.
+O `type` diz o tipo de `pidgeys`, e o `print` escreve-o. Em `pidgeys` ficou o texto `"7"`, e não o número 7.
 
 ### Converter um texto num número
 
-Um texto não serve para contas. Na consola, `"7" * 4` dá `'7777'`: entre um texto e um número, o `*` repete o texto. E não aparece nenhuma mensagem. É um erro de lógica, que só a comparação com o resultado esperado mostra.
+Um texto não serve para contas. Na consola, `"7" * 3` dá `'777'`: entre um texto e um número, o `*` repete o texto. E não aparece nenhuma mensagem. É um erro de lógica, que só a comparação com o resultado esperado mostra.
 
 Para fazer contas, converte-se o texto num número. **Converter** é transformar um valor de um tipo noutro, e há uma função para cada tipo:
 
@@ -268,18 +263,18 @@ Para fazer contas, converte-se o texto num número. **Converter** é transformar
 A forma habitual junta a leitura e a conversão numa só linha:
 
 ```python
-# tabuas.py: lê os troncos do jogador e diz quantas tábuas dão.
-TABUAS_POR_TRONCO = 4
+# doces_capturas.py: lê os Pidgey que apanhaste e diz quantos doces dão.
+DOCES_POR_CAPTURA = 3
 
 # O int converte o texto escrito no teclado num número inteiro.
-troncos = int(input("Quantos troncos tens? "))
-tabuas = troncos * TABUAS_POR_TRONCO
-print("Tábuas:", tabuas)
+pidgeys = int(input("Quantos Pidgey apanhaste? "))
+doces = pidgeys * DOCES_POR_CAPTURA
+print("Doces:", doces)
 ```
 
 ```text
-Quantos troncos tens? 7
-Tábuas: 28
+Quantos Pidgey apanhaste? 7
+Doces: 21
 ```
 
 A linha da leitura tem uma chamada dentro de outra, e lê-se de dentro para fora:
@@ -288,20 +283,20 @@ A linha da leitura tem uma chamada dentro de outra, e lê-se de dentro para fora
 graph LR
     A["7, no teclado"] -- "input" --> B["texto '7'"]
     B -- "int" --> C["número 7"]
-    C -- "=" --> D["troncos"]
+    C -- "=" --> D["pidgeys"]
 ```
 
-O `input` faz a pergunta e devolve o texto `'7'`. O `int` recebe esse texto e devolve o número 7. Só então o 7 fica guardado em `troncos`.
+O `input` faz a pergunta e devolve o texto `'7'`. O `int` recebe esse texto e devolve o número 7. Só então o 7 fica guardado em `pidgeys`.
 
 ### Quando o texto não é um número
 
 O `int` só converte textos que são números inteiros, e o `float` só converte textos que são números. Se a pessoa escrever `doze`, o programa para:
 
 ```text
-Quantos troncos tens? doze
+Quantos Pidgey apanhaste? doze
 Traceback (most recent call last):
-  File "C:\Users\aluno\Documents\lp-python\tabuas.py", line 5, in <module>
-    troncos = int(input("Quantos troncos tens? "))
+  File "C:\Users\aluno\Documents\lp-python\doces_capturas.py", line 5, in <module>
+    pidgeys = int(input("Quantos Pidgey apanhaste? "))
 ValueError: invalid literal for int() with base 10: 'doze'
 ```
 
@@ -309,32 +304,32 @@ A mensagem quer dizer "valor inválido para o `int()` na base 10: 'doze'". A bas
 
 ## Juntar textos
 
-Uma frase como `Tábuas: 28!` não se faz com vírgulas, porque o `print` punha um espaço antes do ponto de exclamação. Para teres exatamente os espaços que escolheste, juntam-se textos com o `+`.
+Uma frase como `Doces: 21!` não se faz com vírgulas, porque o `print` punha um espaço antes do ponto de exclamação. Para teres exatamente os espaços que escolheste, juntam-se textos com o `+`.
 
-Entre dois textos, o `+` não soma: junta-os. `"Baú" + " de madeira"` dá `'Baú de madeira'`, e os espaços são só os que estão dentro das aspas.
+Entre dois textos, o `+` não soma: junta-os. `"Poké" + " Ball"` dá `'Poké Ball'`, e os espaços são só os que estão dentro das aspas.
 
 Entre um texto e um número, o `+` não sabe o que fazer:
 
 ```text
->>> print("Tábuas: " + 28)
+>>> print("Doces: " + 21)
 Traceback (most recent call last):
   File "<python-input-0>", line 1, in <module>
-    print("Tábuas: " + 28)
-          ~~~~~~~~~~~^~~~
+    print("Doces: " + 21)
+          ~~~~~~~~~~^~~~
 TypeError: can only concatenate str (not "int") to str
 ```
 
-A mensagem quer dizer "só se pode juntar um texto a um texto, e não um `int`". Para juntar, converte-se o número em texto, com `str`: `"Tábuas: " + str(28)` dá `'Tábuas: 28'`.
+A mensagem quer dizer "só se pode juntar um texto a um texto, e não um `int`". Para juntar, converte-se o número em texto, com `str`: `"Doces: " + str(21)` dá `'Doces: 21'`. Com outro `+`, a frase do início fica sem espaços a mais: `"Doces: " + str(21) + "!"` dá `'Doces: 21!'`.
 
 ## Partes de um texto: índices e cortes
 
 ### Um índice dá um carácter
 
-No jogo, cada objeto do inventário tem um código, como `PED-015`. As três primeiras letras dizem o material, e os algarismos depois do hífen dizem o número. Para mostrar só o material, o programa precisa de uma parte do texto.
+A Pokédex é a lista de todos os Pokémon, e cada um tem lá um número. Um programa pode guardar o número e o nome num só código, como `025-Pikachu`: três algarismos, um hífen e o nome. Para mostrar só o nome, precisa de uma parte do texto.
 
-Um texto é uma sequência de caracteres. Um **carácter** é uma letra, um algarismo, um espaço ou um sinal. A posição de cada um é o seu índice, e os índices contam-se a partir do 0, como nos arrays da algoritmia. Também se pode contar a partir do fim, com índices negativos.
+Um texto é uma sequência de caracteres. Um **carácter** é uma letra, um algarismo, um espaço ou um sinal. A posição de cada um é o seu índice, e os índices contam-se a partir do 0, como nos arrays da algoritmia. Num texto do Python, também se pode contar a partir do fim, com índices negativos. Rever: [O índice de cada elemento](../01-algoritmos/04-repeticao-e-padroes.md#o-índice-de-cada-elemento).
 
-| Carácter | `p` | `e` | `d` | `r` | `a` |
+| Carácter | `Z` | `u` | `b` | `a` | `t` |
 | --- | --- | --- | --- | --- | --- |
 | Índice | 0 | 1 | 2 | 3 | 4 |
 | Índice negativo | -5 | -4 | -3 | -2 | -1 |
@@ -342,33 +337,33 @@ Um texto é uma sequência de caracteres. Um **carácter** é uma letra, um alga
 O índice escreve-se entre parênteses retos, a seguir ao texto ou à variável:
 
 ```text
->>> material = "pedra"
->>> material[0]
-'p'
->>> material[4]
-'a'
->>> material[-1]
-'a'
+>>> pokemon = "Zubat"
+>>> pokemon[0]
+'Z'
+>>> pokemon[4]
+'t'
+>>> pokemon[-1]
+'t'
 ```
 
-`material[4]` e `material[-1]` dão o mesmo, porque são duas formas de dizer a última posição. Um índice que não existe, como `material[5]`, para o programa com `IndexError: string index out of range`, "índice do texto fora do intervalo".
+`pokemon[4]` e `pokemon[-1]` dão o mesmo, porque são duas formas de dizer a última posição. Um índice que não existe, como `pokemon[5]`, para o programa com `IndexError: string index out of range`, "índice do texto fora do intervalo".
 
 ### Um corte dá vários caracteres seguidos
 
 Um **corte**, a que em inglês se chama slicing, escreve-se `texto[início:fim]`. Começa no índice do início e vai até ao índice do fim menos um: o carácter do fim já não entra.
 
-| Carácter | `p` | `e` | `d` | `r` | `a` |
+| Carácter | `Z` | `u` | `b` | `a` | `t` |
 | --- | --- | --- | --- | --- | --- |
 | Índice | 0 | 1 | 2 | 3 | 4 |
-| Entra em `material[1:4]`? | não | sim | sim | sim | não |
+| Entra em `pokemon[1:4]`? | não | sim | sim | sim | não |
 
 Prevê o resultado de cada linha:
 
 ```text
->>> material[0:3]
-'ped'
->>> material[1:4]
-'edr'
+>>> pokemon[0:3]
+'Zub'
+>>> pokemon[1:4]
+'uba'
 ```
 
 A conta do fim menos o início diz quantos caracteres entram: 3 menos 0 dá 3.
@@ -376,35 +371,35 @@ A conta do fim menos o início diz quantos caracteres entram: 3 menos 0 dá 3.
 Sem o início, o corte começa no princípio do texto. Sem o fim, vai até ao fim do texto:
 
 ```text
->>> material[:3]
-'ped'
->>> material[2:]
-'dra'
->>> material[-3:]
-'dra'
+>>> pokemon[:3]
+'Zub'
+>>> pokemon[2:]
+'bat'
+>>> pokemon[-3:]
+'bat'
 ```
 
 O último corte começa no índice -3, o terceiro a contar do fim, e por isso dá os três últimos caracteres.
 
-Com os cortes, o código dos objetos separa-se nas suas partes:
+Com os cortes, o código separa-se nas suas partes:
 
 ```python
-# codigo.py: separa as partes do código de um objeto do inventário.
-codigo = input("Código do objeto? ")
-# As três primeiras letras são o material; os algarismos começam depois do hífen.
-print("Material:", codigo[0:3])
-print("Número:", int(codigo[4:]))
+# pokedex.py: separa o número e o nome no código de um Pokémon.
+codigo = input("Código do Pokémon? ")
+# Os três primeiros algarismos são o número; o nome começa depois do hífen.
+print("Número:", int(codigo[0:3]))
+print("Nome:", codigo[4:])
 ```
 
 ```text
-Código do objeto? PED-015
-Material: PED
-Número: 15
+Código do Pokémon? 025-Pikachu
+Número: 25
+Nome: Pikachu
 ```
 
-O hífen está no índice 3, e por isso o número começa no índice 4. O corte dá o texto `'015'`, e o `int` converte-o.
+O hífen está no índice 3, e por isso o nome começa no índice 4. O primeiro corte dá o texto `'025'`, e o `int` converte-o.
 
-O erro típico é esperar que o carácter do fim entre no corte. Quem quer as três primeiras letras e escreve `codigo[0:2]` fica só com duas, `'PE'`.
+O erro típico é esperar que o carácter do fim entre no corte. Quem quer os três algarismos e escreve `codigo[0:2]` fica só com dois, `'02'`.
 
 <details>
 <summary>Para ires mais longe: o passo de um corte</summary>
@@ -412,10 +407,10 @@ O erro típico é esperar que o carácter do fim entre no corte. Quem quer as tr
 Para ler um texto ao contrário, ou só de dois em dois caracteres, um corte pode ter um terceiro número, o passo: `texto[início:fim:passo]`. Sem ele, o passo é 1.
 
 ```text
->>> material[::2]
-'pda'
->>> material[::-1]
-'ardep'
+>>> pokemon[::2]
+'Zbt'
+>>> pokemon[::-1]
+'tabuZ'
 ```
 
 Na primeira linha, o corte vai do princípio ao fim, de dois em dois: os índices 0, 2 e 4. Na segunda, o passo é -1, e o corte anda para trás, por isso o texto aparece ao contrário.
@@ -433,25 +428,23 @@ Um bilhete custa 2,50 €, e parece natural guardá-lo como `2.5`. Mas experimen
 
 O computador não consegue guardar exatamente muitos números com parte decimal, e fica um erro muito pequeno. Num jogo, ninguém nota. Com dinheiro, os erros acumulam-se, e uma conta deixa de bater certo ao cêntimo.
 
-Por isso, o dinheiro guarda-se em cêntimos, num `int`, porque os inteiros são sempre exatos. O bilhete de 2,50 € guarda-se como `250`.
+Por isso, o dinheiro guarda-se em cêntimos, num `int`, porque os inteiros são sempre exatos. O bilhete de 2,50 € guarda-se como `250`. Rever: [Tipos de dados](../01-algoritmos/02-pseudocodigo.md#tipos-de-dados).
 
 Para mostrar em euros, usam-se o `//` e o `%`, porque um euro tem 100 cêntimos. Com 750 cêntimos, `750 // 100` dá `7`, os euros, e `750 % 100` dá `50`, os cêntimos que sobram.
 
 ## Testar com uma tabela de entradas e saídas
 
-Um programa pode dar certo com 7 troncos e errado com 0. Um caso só não chega para confiar nele.
+Um programa pode dar certo com 7 Pidgey e errado com 0, e por isso testa-se com vários casos. Uma tabela de entradas e saídas é a tabela de casos esperados da algoritmia. Cada linha tem o que se escreve no teclado e o que deve aparecer no ecrã. Escreve-se antes de correr, com o resultado calculado à mão.
 
-Uma **tabela de entradas e saídas** tem uma linha por caso de teste: o que se escreve no teclado e o que deve aparecer. Escreve-se antes de correr, com o resultado calculado à mão, porque depois de veres o resultado é fácil aceitar o que apareceu. Um caso passa quando o ecrã mostra o que calculaste.
+Para o `doces_capturas.py`:
 
-Para o `tabuas.py`:
-
-| Troncos | Conta à mão | Saída esperada |
+| Pidgey | Conta à mão | Saída esperada |
 | ---: | --- | --- |
-| 0 | 0 vezes 4 dá 0 | `Tábuas: 0` |
-| 1 | 1 vezes 4 dá 4 | `Tábuas: 4` |
-| 7 | 7 vezes 4 dá 28 | `Tábuas: 28` |
+| 0 | 0 vezes 3 dá 0 | `Doces: 0` |
+| 1 | 1 vezes 3 dá 3 | `Doces: 3` |
+| 7 | 7 vezes 3 dá 21 | `Doces: 21` |
 
-Escolhem-se casos que experimentem situações diferentes, como o valor mais pequeno que o programa aceita e um caso normal.
+Um caso passa quando o ecrã mostra o que calculaste. O erro típico é correr primeiro e copiar para a tabela o que apareceu: assim, todos os casos passam, mesmo com o programa errado. Rever: [O resultado esperado decide-se antes de executar](../01-algoritmos/05-testar-depurar-e-melhorar.md#o-resultado-esperado-decide-se-antes-de-executar) e [Casos normais, de fronteira e inválidos](../01-algoritmos/05-testar-depurar-e-melhorar.md#casos-normais-de-fronteira-e-inválidos).
 
 ## Exemplo guiado: os bilhetes do torneio
 
@@ -566,7 +559,6 @@ Com `preco = 2,5` e `print("Preço:", preco)`, aparece `Preço: (2, 5)`, sem nen
 - Converter: transformar um valor de um tipo noutro, como o texto `"7"` no número 7.
 - Carácter: uma letra, um algarismo, um espaço ou um sinal de um texto.
 - Corte: uma parte de um texto, escrita `texto[início:fim]`, que vai do índice do início até ao do fim menos um.
-- Tabela de entradas e saídas: uma linha por caso de teste, com o que se escreve no teclado e o que deve aparecer.
 
 ## O que vem a seguir
 

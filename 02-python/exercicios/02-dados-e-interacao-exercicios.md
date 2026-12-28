@@ -2,11 +2,11 @@
 
 # Ficha de exercícios: Dados e interação
 
-Praticas as variáveis, as contas, a leitura do teclado com a conversão e o dinheiro em cêntimos. Os exercícios 1 a 4 são obrigatórios. Guarda os ficheiros na tua pasta `lp-python`. Cada programa começa por um comentário que diz o que faz, e as regras fixas, como os 60 minutos de uma hora, ficam em constantes. Antes de correres, calcula à mão o resultado de cada caso. Uma resposta escrita fica num comentário, com `#`. Para rever: o [guia do tema](../02-dados-e-interacao.md) e o [laboratório](../laboratorios/02-dados-e-interacao-laboratorio.md).
+Praticas as variáveis, as contas, a leitura do teclado com a conversão, os textos juntos com `+` e o dinheiro em cêntimos. Os exercícios 1 a 7 são obrigatórios. Trabalha na pasta `lp-python`, e escreve as respostas dos exercícios 1 e 6 num ficheiro `respostas-02.md`, com o número do exercício. Cada programa começa por um comentário que diz o que faz, e as regras fixas, como os 60 minutos de uma hora, ficam em constantes. Antes de correres, calcula à mão o resultado de cada caso. Para rever: o [guia do tema](../02-dados-e-interacao.md) e o [laboratório](../laboratorios/02-dados-e-interacao-laboratorio.md).
 
 ## Exercício 1: Prever na consola
 
-Prevê o resultado de cada linha, como a consola do Python o mostraria, e confirma-o na consola. Para cada linha em que te enganaste, explica numa frase o que o Python fez. Escreve as frases num ficheiro `prever_na_consola.py`, só com comentários, um por linha. Se acertaste em todas, escreve-o num comentário.
+Prevê o resultado de cada linha, como a consola do Python o mostraria, e confirma-o na consola. Para cada linha em que te enganaste, explica numa frase o que o Python fez.
 
 ```text
 >>> 20 // 6
@@ -27,7 +27,20 @@ Em cada linha, pergunta-te primeiro se a conta dá um `int` ou um `float`.
 
 </details>
 
-## Exercício 2: O tempo de jogo
+## Exercício 2: A descarga do jogo
+
+Queres descarregar um jogo que ocupa 60 gigabytes. Escreve o programa `descarga.py`, que pergunta quantos gigabytes a tua internet descarrega por hora e escreve quantas horas demora. Com 8, escreve:
+
+```text
+Gigabytes por hora? 8
+Demora 7.5 horas
+```
+
+Com 20, escreve `Demora 3.0 horas`. Com 48, escreve `Demora 1.25 horas`.
+
+Rever: [Converter um texto num número](../02-dados-e-interacao.md#converter-um-texto-num-número) e [As contas: os operadores](../02-dados-e-interacao.md#as-contas-os-operadores).
+
+## Exercício 3: O tempo de jogo
 
 O jogo regista em minutos o tempo de cada sessão. Escreve o programa `tempo.py`, que pergunta os minutos de duas sessões seguidas e escreve o tempo das duas juntas em horas e minutos. Com 70 e 65 minutos, escreve:
 
@@ -48,9 +61,37 @@ Começa pelas contas que farias à mão no caso de 70 e 65 minutos. Repara que c
 
 </details>
 
-## Exercício 3: Que erro é este?
+## Exercício 4: O cacifo ao lado
 
-Três colegas escreveram programas que leem um valor do teclado, e nenhum dá o resultado esperado. Para cada um, diz que tipo de erro é: de sintaxe, de execução ou de lógica. Diz também qual é a causa e como se corrige, no programa ou no que se escreve no teclado. Escreve as respostas num ficheiro `que_erro.py`, só com comentários, com uma parte para cada programa.
+Os cacifos da escola têm uma letra e um número, como `B12`, e o cacifo ao lado tem o número a seguir. Escreve o programa `cacifo.py`, que pergunta a letra e o número do teu cacifo e diz qual é o do lado. O código do cacifo e o ponto final ficam juntos, sem espaços:
+
+```text
+Letra do teu cacifo? B
+Número do teu cacifo? 12
+O cacifo ao lado é o B13.
+```
+
+Com a letra C e o número 9, escreve `O cacifo ao lado é o C10.`.
+
+Rever: [Juntar textos](../02-dados-e-interacao.md#juntar-textos).
+
+## Exercício 5: A nota do filme
+
+Dois amigos viram o mesmo filme, e cada um deu-lhe uma nota de 0 a 10, que pode ter parte decimal. Escreve o programa `filme.py`, que pergunta as duas notas e escreve a média, com `/10` logo a seguir ao número:
+
+```text
+Nota do primeiro amigo? 7.5
+Nota do segundo amigo? 9
+Média: 8.25/10
+```
+
+Com 6 e 8, escreve `Média: 7.0/10`. Com 10 e 0, escreve `Média: 5.0/10`.
+
+Rever: [Converter um texto num número](../02-dados-e-interacao.md#converter-um-texto-num-número) e [A ordem das contas é a da matemática](../02-dados-e-interacao.md#a-ordem-das-contas-é-a-da-matemática).
+
+## Exercício 6: Que erro é este?
+
+Três colegas escreveram programas que leem um valor do teclado, e nenhum dá o resultado esperado. Para cada um, diz que tipo de erro é: de sintaxe, de execução ou de lógica. Diz também qual é a causa e como se corrige, no programa ou no que se escreve no teclado.
 
 Programa A. Devia dizer a altura do salto do jogador em centímetros. A pessoa escreveu `2.5`.
 
@@ -110,7 +151,7 @@ Lê a última linha de cada mensagem e traduz as palavras. No programa C, que n�
 
 </details>
 
-## Exercício 4: A conta do jogo
+## Exercício 7: A conta do jogo
 
 Alguns amigos querem comprar juntos um jogo que custa 20 € e dividir a conta em partes iguais. Escreve o programa `conta.py`, que pergunta quantos amigos pagam, escreve quanto paga cada um, em euros e cêntimos, e diz quantos cêntimos ficam por dividir. Com 3 amigos, escreve:
 
@@ -135,13 +176,13 @@ Quantas divisões há neste problema, e por que ordem se fazem?
 
 ### Desafio 1: A média das estrelas
 
-No fim de cada nível, o jogo dá de 1 a 5 estrelas. O jogo mostra também a média de dois níveis, arredondada ao inteiro mais próximo como na escola, com as meias para cima.
+Numa loja de aplicações, cada pessoa dá a uma app de 1 a 5 estrelas. A loja mostra a média das estrelas que duas pessoas deram, arredondada ao inteiro mais próximo como na escola, com as meias para cima.
 
-Escreve o programa `estrelas.py`, que pergunta as estrelas dos dois níveis e escreve a média arredondada com `round`. Com 3 e 4, escreve:
+Escreve o programa `estrelas.py`, que pergunta as estrelas das duas pessoas e escreve a média arredondada com `round`. Com 3 e 4, escreve:
 
 ```text
-Estrelas do primeiro nível? 3
-Estrelas do segundo nível? 4
+Estrelas da primeira pessoa? 3
+Estrelas da segunda pessoa? 4
 Média: 4 estrelas
 ```
 
@@ -164,13 +205,16 @@ Um jogo mostra quanto falta para o fim de um evento em horas, minutos e segundos
 
 ### Desafio 3: O `round` com casas decimais
 
-O `round` aceita um segundo argumento, separado do primeiro por uma vírgula. Na consola, experimenta `round(3.14159, 2)`, `round(3.14159, 1)` e `round(2.71828, 3)`. Descobre o que faz o segundo argumento e explica-o, com um exemplo. Depois responde: o dinheiro guarda-se em cêntimos, num `int`; porque é que não se usa o `round` com duas casas para as contas do dinheiro? Escreve as duas respostas num ficheiro `round_com_casas.py`, só com comentários.
+O `round` aceita um segundo argumento, separado do primeiro por uma vírgula. Na consola, experimenta `round(3.14159, 2)`, `round(3.14159, 1)` e `round(2.71828, 3)`. Descobre o que faz o segundo argumento e explica-o, com um exemplo. Depois responde: o dinheiro guarda-se em cêntimos, num `int`; porque é que não se usa o `round` com duas casas para as contas do dinheiro? Escreve as duas respostas no `respostas-02.md`.
 
 ## Critérios de conclusão
 
-- O `prever_na_consola.py` tem uma frase para cada linha do exercício 1 em que te enganaste.
+- O `descarga.py` escreve as horas certas nos três casos do enunciado.
 - O `tempo.py` dá o resultado certo nos quatro casos do enunciado.
-- O `que_erro.py` tem, para cada programa do exercício 3, o tipo de erro, a causa e a correção.
+- O `cacifo.py` escreve o código do cacifo do lado nos dois casos, sem espaços a mais.
+- O `filme.py` dá a média certa nos três casos, com `/10` logo a seguir ao número.
 - O `conta.py` usa só cêntimos nas contas e dá o resultado certo nos três casos.
+- O `respostas-02.md` tem uma frase para cada linha do exercício 1 em que te enganaste.
+- Tem também, para cada programa do exercício 6, o tipo de erro, a causa e a correção.
 
 ![Rodapé](../../imagens/rodape.png)
