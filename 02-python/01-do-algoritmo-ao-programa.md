@@ -22,7 +22,7 @@ Usa o que fizeste na algoritmia. Rever: [O que é um algoritmo](../01-algoritmos
 
 ## Um programa é um algoritmo escrito para o computador
 
-Na algoritmia, quem executava os algoritmos eras tu, com papel e lápis. Com três casos de teste, leva uns minutos. Com os resultados de todos os jogos de uma liga, ninguém o faria à mão. Um computador executa milhões de instruções por segundo, mas não percebe português nem o pseudocódigo das aulas.
+Na algoritmia, quem executava os algoritmos eras tu, com papel e lápis. Com três casos de teste, leva uns minutos. Para a classificação de uma liga inteira, com centenas de jogos, ninguém o faria à mão. Um computador executa milhões de instruções por segundo, mas não percebe português nem o pseudocódigo das aulas.
 
 Para lhe dar instruções, usa-se uma linguagem de programação, com poucas palavras e regras rigorosas. Nela, cada instrução quer dizer uma só coisa. Um algoritmo escrito numa linguagem destas é um programa. O mesmo passo, em pseudocódigo e em Python:
 
@@ -36,7 +36,7 @@ print("Olá")
 
 O Python é a linguagem deste módulo, na versão 3, e lê-se quase como o pseudocódigo das aulas. Rever: [Algoritmia e programação](../01-algoritmos/01-do-problema-ao-algoritmo.md#algoritmia-e-programação).
 
-Quem executa o programa é o **interpretador**, um programa que lê o teu e confirma que está bem escrito. Depois executa as instruções uma a uma, de cima para baixo. Faz o que tu fazias com a tabela de trace, mas não se cansa nem adivinha. Executa o que está escrito, mesmo quando não é o que querias dizer. Um computador "com o Python instalado" é um computador com o interpretador.
+Quem executa o programa é o **interpretador**, um programa que lê o ficheiro que escreveste e confirma que está bem escrito. Depois executa as instruções uma a uma, de cima para baixo. Faz o que tu fazias com a tabela de trace, mas não se cansa nem adivinha. Executa o que está escrito, mesmo quando não é o que querias dizer. Um computador "com o Python instalado" é um computador com o interpretador.
 
 ## O ciclo de vida de um programa
 
@@ -54,7 +54,7 @@ Saltar a análise é o erro típico. Sem saber o que o programa tem de fazer, n�
 
 ### Em cascata ou aos bocados
 
-À forma de decidir por que ordem e quantas vezes se fazem as fases chama-se metodologia de desenvolvimento. Na forma **em cascata**, cada fase faz-se uma só vez, por inteiro, antes da seguinte. Um erro da análise só aparece nos testes, no fim. Na forma **incremental**, o programa cresce aos bocados, e cada bocado passa por todas as fases: escreves poucas linhas, corres, testas e só depois continuas.
+A metodologia de desenvolvimento diz por que ordem se fazem as fases, e quantas vezes. Na forma **em cascata**, cada fase faz-se uma só vez, por inteiro, antes da seguinte. Um erro da análise só aparece nos testes, no fim. Na forma **incremental**, o programa cresce aos bocados, e cada bocado passa por todas as fases: escreves poucas linhas, corres, testas e só depois continuas.
 
 Num ecrã de abertura com dez linhas, a diferença vê-se no primeiro erro. Em cascata, escreves as dez e corres no fim, e o erro pode estar em qualquer uma. De forma incremental, corres a cada duas linhas, e o erro está quase sempre nas duas últimas que escreveste. Nas aulas trabalhas de forma incremental.
 
@@ -132,7 +132,7 @@ Olá da consola
 
 Quando uma linha é só um texto, a consola mostra-o, com aspas simples à volta para dizer que é um texto. Num ficheiro, essa linha não escrevia nada: só o `print` escreve.
 
-O que escreves na consola não fica guardado, e por isso ela serve para experimentar. Para sair, escreve-se `exit()`. Um comando do terminal escrito na consola, como `python ola.py`, dá `SyntaxError`. A regra é esta: com `>>>`, escreves Python; sem `>>>`, escreves comandos.
+O que escreves na consola não fica guardado, e por isso ela serve para experimentar. Para sair, escreve-se `exit()`. Um comando do terminal escrito na consola, como `python ola.py`, dá `SyntaxError`, um erro na escrita. A regra é esta: com `>>>`, escreves Python; sem `>>>`, escreves comandos. Se aparecer `...`, falta fechar um parêntese: escreve-o e carrega em Enter.
 
 ## Do editor de texto ao editor de código
 
@@ -199,7 +199,7 @@ Cada `Escreve:` passou a uma linha com `print`, pela mesma ordem, e o texto entr
 
 ### As regras de escrita do Python
 
-O pseudocódigo aceitava uma frase clara, se a lógica estivesse certa. O Python não aceita nada fora das regras, a sintaxe. Para os programas deste tema, são estas:
+O pseudocódigo aceitava uma frase clara, se a lógica estivesse certa. O Python não aceita nada fora das suas regras de escrita, a que se chama sintaxe. Para os programas deste tema, são estas:
 
 1. A instrução escreve-se `print`, toda em minúsculas: `Print` é outra palavra.
 2. O que se escreve vai entre parênteses, e cada parêntese que abre tem de fechar.
@@ -263,12 +263,14 @@ O programa correu até ao fim, sem mensagem, mas a última linha não é a esper
 
 O nome do erro, antes dos dois pontos na última linha, ajuda. Mas o que decide o tipo é o que aconteceu: se correu alguma linha, e se houve mensagem.
 
+Quando o erro está na primeira instrução, não aparece nenhuma linha, seja ele de sintaxe ou de execução. Aí decide a mensagem. Se começa por `Traceback`, o programa chegou a correr, e o erro é de execução.
+
 ### Como se lê uma mensagem de erro
 
 A mensagem de um erro de execução chama-se **traceback**, que quer dizer rasto, e lê-se de baixo para cima:
 
 1. A última linha diz o nome do erro e, depois dos dois pontos, uma descrição curta. Começa sempre por aqui.
-2. Por cima, está a instrução onde o Python deu pelo problema, com sinais `^` por baixo da parte suspeita.
+2. Por cima, está a instrução onde o Python deu pelo problema, quase sempre com sinais `^` por baixo da parte suspeita.
 3. Mais acima, a linha com `File` diz o ficheiro e o número da linha, a seguir a `line`.
 
 O caminho do ficheiro muda de computador para computador.
@@ -323,7 +325,7 @@ print("O meu primeiro programa correu.")
 # Comando que funciona: python
 # Versão: Python 3.14.8
 # O que apareceu: as duas linhas, pela ordem do programa
-# Erros: uma aspa por fechar na linha 3, erro de sintaxe, corrigido
+# Erro provocado: a aspa por fechar, SyntaxError na linha 3
 ```
 
 Se a tua mensagem de erro não for igual à de um colega, compara as versões antes de pensar que o erro é outro.
@@ -406,8 +408,9 @@ print("A tesoura corta o papel.")
 print("O papel embrulha a pedra.")
 print("Se escolherem o mesmo, é empate.")
 
-# Depuração: faltava a linha "O papel embrulha a pedra.", um erro de lógica.
-# Hipótese: faltava o print da terceira regra. Acrescentei-o antes do empate.
+# Caso: deviam aparecer cinco linhas, e faltou "O papel embrulha a pedra.".
+# Causa: o programa não tinha o print da terceira regra, um erro de lógica.
+# Mudei: acrescentei esse print, antes do print do empate.
 ```
 
 Agora o que aparece é igual, linha a linha, ao resultado esperado do passo 1.

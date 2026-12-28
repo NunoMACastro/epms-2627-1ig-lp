@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Do algoritmo ao programa
 
-Praticas a passagem de um algoritmo para Python, os três tipos de erro e a depuração com método. Praticas também as fases do ciclo de vida e a escolha da ferramenta. Os exercícios 1 a 6 são obrigatórios. Trabalha na pasta `lp-python`, e escreve as respostas dos exercícios 3, 5 e 6 num ficheiro `respostas-01.md`, com o número do exercício. Para rever: o [guia do tema](../01-do-algoritmo-ao-programa.md) e o [laboratório](../laboratorios/01-do-algoritmo-ao-programa-laboratorio.md).
+Praticas a passagem de um algoritmo para Python, os três tipos de erro e a depuração com método. Praticas também as fases do ciclo de vida e a escolha da ferramenta. Os exercícios 1 a 7 são obrigatórios. Trabalha na pasta `lp-python`, e escreve as respostas dos exercícios 3, 5 e 6 num ficheiro `respostas-01.md`, com o número do exercício. O `.md` é de [Markdown](../../consulta/markdown-formatacao-basica.md), um texto simples. Para rever: o [guia do tema](../01-do-algoritmo-ao-programa.md) e o [laboratório](../laboratorios/01-do-algoritmo-ao-programa-laboratorio.md).
 
 ## Exercício 1: Prever o ecrã
 
@@ -22,7 +22,7 @@ Rever: [Do `Escreve:` ao `print`](../01-do-algoritmo-ao-programa.md#do-escreve-a
 <details>
 <summary>Pista</summary>
 
-Lê cada linha como o interpretador a leria, de cima para baixo.
+Procura cada `#` do programa e vê se está dentro ou fora das aspas.
 
 </details>
 
@@ -183,7 +183,7 @@ Quatro colegas disseram estas frases na sala. Para cada uma, diz se está certa 
 1. A Beatriz: "Abri o meu `ola.py` no Bloco de Notas e as cores desapareceram todas. O ficheiro estragou-se."
 2. A Inês: "Copiei para o VS Code um programa de uma apresentação que encontrei na internet. O texto ficou igual ao da apresentação, letra a letra, por isso tem de correr."
 3. O Rui: "Escrevi na consola do Python as cinco linhas do ecrã de abertura do meu jogo, e funcionaram todas. Amanhã abro a consola outra vez e mostro-as ao professor."
-4. O Tomás: "O VS Code sublinhou o `Print` da linha 3 do meu programa. Por isso, quando o correr, não vai aparecer nenhuma linha."
+4. O Tomás: "O VS Code sublinhou o `Print` da última linha do meu programa. Mesmo assim, quando o correr, as outras linhas vão aparecer."
 
 Rever: [Do editor de texto ao editor de código](../01-do-algoritmo-ao-programa.md#do-editor-de-texto-ao-editor-de-código), [A consola do Python](../01-do-algoritmo-ao-programa.md#a-consola-do-python) e [Os três tipos de erro](../01-do-algoritmo-ao-programa.md#os-três-tipos-de-erro).
 
@@ -191,6 +191,28 @@ Rever: [Do editor de texto ao editor de código](../01-do-algoritmo-ao-programa.
 <summary>Pista</summary>
 
 Em cada frase, pergunta-te que ferramenta está em causa, o que ela faz e o que não faz.
+
+</details>
+
+## Exercício 7: A Poké Ball
+
+As Poké Balls são as bolas com que se apanham os Pokémon. Escreve o programa `pokebola.py`, que desenha uma no ecrã, só com caracteres do teclado, e tem um comentário no início. O ecrã tem de ficar igual a este, espaço por espaço:
+
+```text
+ *****
+*     *
+***O***
+*     *
+ *****
+POKÉ BALL
+```
+
+Rever: [Do `Escreve:` ao `print`](../01-do-algoritmo-ao-programa.md#do-escreve-ao-print).
+
+<details>
+<summary>Pista</summary>
+
+A primeira linha começa por um espaço, que também aparece no ecrã.
 
 </details>
 
@@ -232,5 +254,6 @@ Na consola do Python, descobre se o Python aceita um texto entre aspas simples, 
 - O `respostas-01.md` tem o exercício 3, com o tipo de cada erro, a linha, como o soubeste e a correção.
 - Tem também o exercício 5, com as seis letras por ordem e a fase de cada uma.
 - No exercício 6, diz se cada frase está certa ou errada, e porquê.
+- O `pokebola.py` desenha a bola igual à do enunciado, com o nome por baixo.
 
 ![Rodapé](../../imagens/rodape.png)

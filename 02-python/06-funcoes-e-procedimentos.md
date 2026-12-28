@@ -22,7 +22,7 @@ Usa as funções da algoritmia, as funções predefinidas do tema 02 e as listas
 
 ## Do pseudocódigo para Python, com `def`
 
-Na algoritmia, a função `mostraStock` juntou num só três blocos quase iguais. Aqui escreves uma parecida, que mostra os objetos da tua mochila, num jogo de Pokémon. A forma de pensar é a mesma, e só mudam as palavras:
+Na algoritmia, a função `mostraObjeto` juntou num só três blocos quase iguais, um por objeto da mochila de um jogo de Pokémon. Aqui escreves a mesma função em Python. A forma de pensar é a mesma, e só mudam as palavras:
 
 | Pseudocódigo | Python |
 | --- | --- |

@@ -17,7 +17,7 @@ Usa os ciclos da algoritmia e os blocos do tema 03. Rever: [Enquanto](../01-algo
 7. [O contador e o acumulador](#o-contador-e-o-acumulador)
 8. [Contar só algumas voltas](#contar-só-algumas-voltas)
 9. [A média, só quando há valores](#a-média-só-quando-há-valores)
-10. [Exemplo guiado: contar pedidos válidos e totalizar unidades](#exemplo-guiado-contar-pedidos-válidos-e-totalizar-unidades)
+10. [Exemplo guiado: contar compras válidas e somar Poké Balls](#exemplo-guiado-contar-compras-válidas-e-somar-poké-balls)
 
 ## Repetir com `while`
 
@@ -307,9 +307,9 @@ else:
 
 Com 12, 0, 9 e o -1, a média é `7.0`, com o ponto zero, porque a divisão com `/` dá sempre um `float`. Com 12, 0, 8 e o -1, aparece `6.666666666666667`: quando a conta não é certa, o Python escreve muitas casas decimais. Com o -1 logo à primeira, aparece `Sem dias, não há média.`, sem chegar à divisão. Sem o `if`, o programa escrevia as duas primeiras linhas e parava com `ZeroDivisionError: division by zero`, o erro de divisão por zero do tema 02.
 
-## Exemplo guiado: contar pedidos válidos e totalizar unidades
+## Exemplo guiado: contar compras válidas e somar Poké Balls
 
-O programa lê as quantidades dos pedidos de uma papelaria, até se escrever 0. Conta os pedidos de 1 a 50 unidades, soma as unidades deles e recusa os outros, com um aviso. O enunciado, os quatro casos de teste e o pseudocódigo são os do [exemplo guiado da algoritmia](../01-algoritmos/04-repeticao-e-padroes.md#exemplo-guiado-contar-pedidos-válidos-e-totalizar-unidades). Aqui, passa-se para Python.
+As Poké Balls, as bolas com que se apanham os Pokémon, compram-se na loja do jogo. O programa lê a quantidade de cada compra, até se escrever 0. Conta as compras de 1 a 50 bolas, soma as bolas delas e recusa as outras, com um aviso. O enunciado, os quatro casos de teste e o pseudocódigo são os do [exemplo guiado da algoritmia](../01-algoritmos/04-repeticao-e-padroes.md#exemplo-guiado-contar-compras-válidas-e-somar-poké-balls). Aqui, passa-se para Python.
 
 ### Passo 1: Partir do pseudocódigo
 
@@ -317,23 +317,23 @@ O programa lê as quantidades dos pedidos de uma papelaria, até se escrever 0. 
 const SENTINELA = 0
 const QUANTIDADE_MINIMA = 1
 const QUANTIDADE_MAXIMA = 50
-int pedidosValidos = 0
-int pedidosRecusados = 0
-int totalUnidades = 0
-Escreve: "Quantidade do pedido (0 para terminar)?"
+int comprasValidas = 0
+int comprasRecusadas = 0
+int totalBolas = 0
+Escreve: "Quantidade da compra (0 para terminar)?"
 int quantidade = ler valor
 Enquanto quantidade != SENTINELA
     Se quantidade >= QUANTIDADE_MINIMA e quantidade <= QUANTIDADE_MAXIMA
-        pedidosValidos = pedidosValidos + 1
-        totalUnidades = totalUnidades + quantidade
+        comprasValidas = comprasValidas + 1
+        totalBolas = totalBolas + quantidade
     Senão
-        pedidosRecusados = pedidosRecusados + 1
-        Escreve: "Pedido recusado: ", quantidade, " unidades"
-    Escreve: "Quantidade do pedido (0 para terminar)?"
+        comprasRecusadas = comprasRecusadas + 1
+        Escreve: "Compra recusada: ", quantidade, " Poké Balls"
+    Escreve: "Quantidade da compra (0 para terminar)?"
     quantidade = ler valor
-Escreve: "Pedidos válidos: ", pedidosValidos
-Escreve: "Total de unidades: ", totalUnidades
-Escreve: "Pedidos recusados: ", pedidosRecusados
+Escreve: "Compras válidas: ", comprasValidas
+Escreve: "Total de Poké Balls: ", totalBolas
+Escreve: "Compras recusadas: ", comprasRecusadas
 ```
 
 ### Passo 2: Traduzir linha a linha
@@ -341,39 +341,39 @@ Escreve: "Pedidos recusados: ", pedidosRecusados
 | Pseudocódigo | Python | O que mudou |
 | --- | --- | --- |
 | `const SENTINELA = 0` | `SENTINELA = 0` | Sem `const` |
-| `int pedidosValidos = 0` | `pedidos_validos = 0` | Sem o tipo, e o nome com traço baixo |
+| `int comprasValidas = 0` | `compras_validas = 0` | Sem o tipo, e o nome com traço baixo |
 | `Escreve: "..."` e `int quantidade = ler valor` | `quantidade = int(input("..."))` | As duas linhas juntam-se, antes do ciclo e no fim do corpo |
 | `Enquanto condição` | `while condição:` | `while`, e os dois pontos no fim |
 | `Se ... e ...` | `if ... and ...:` | `if` e `and`, com os dois pontos |
-| `pedidosValidos = pedidosValidos + 1` | `pedidos_validos += 1` | A forma curta |
-| `totalUnidades = totalUnidades + quantidade` | `total_unidades += quantidade` | A forma curta, que soma o valor |
+| `comprasValidas = comprasValidas + 1` | `compras_validas += 1` | A forma curta |
+| `totalBolas = totalBolas + quantidade` | `total_bolas += quantidade` | A forma curta, que soma o valor |
 | `Senão` | `else:` | Com os dois pontos |
-| `Escreve: "Pedido recusado: ", quantidade, " unidades"` | `print("Pedido recusado:", quantidade, "unidades")` | Sem os espaços dentro das aspas, que o `print` já põe |
+| `Escreve: "Compra recusada: ", quantidade, " Poké Balls"` | `print("Compra recusada:", quantidade, "Poké Balls")` | Sem os espaços dentro das aspas, que o `print` já põe |
 
 ### Passo 3: O programa
 
 ```python
-# pedidos.py: conta os pedidos válidos da papelaria e soma as unidades, até ao 0.
+# compras.py: conta as compras válidas da loja e soma as Poké Balls, até ao 0.
 SENTINELA = 0
 QUANTIDADE_MINIMA = 1
 QUANTIDADE_MAXIMA = 50
 
-pedidos_validos = 0
-pedidos_recusados = 0
-total_unidades = 0
-quantidade = int(input("Quantidade do pedido (0 para terminar)? "))
+compras_validas = 0
+compras_recusadas = 0
+total_bolas = 0
+quantidade = int(input("Quantidade da compra (0 para terminar)? "))
 while quantidade != SENTINELA:
-    # Cada pedido vai para um só ramo: ou é válido, ou é recusado.
+    # Cada compra vai para um só ramo: ou é válida, ou é recusada.
     if quantidade >= QUANTIDADE_MINIMA and quantidade <= QUANTIDADE_MAXIMA:
-        pedidos_validos += 1
-        total_unidades += quantidade
+        compras_validas += 1
+        total_bolas += quantidade
     else:
-        pedidos_recusados += 1
-        print("Pedido recusado:", quantidade, "unidades")
-    quantidade = int(input("Quantidade do pedido (0 para terminar)? "))
-print("Pedidos válidos:", pedidos_validos)
-print("Total de unidades:", total_unidades)
-print("Pedidos recusados:", pedidos_recusados)
+        compras_recusadas += 1
+        print("Compra recusada:", quantidade, "Poké Balls")
+    quantidade = int(input("Quantidade da compra (0 para terminar)? "))
+print("Compras válidas:", compras_validas)
+print("Total de Poké Balls:", total_bolas)
+print("Compras recusadas:", compras_recusadas)
 ```
 
 Lê-se de cima para baixo como o pseudocódigo. As linhas dentro do `if` e do `else` têm oito espaços, porque o `if` está dentro do `while`. A leitura do fim do corpo volta aos quatro espaços, e por isso corre em todas as voltas.
@@ -383,30 +383,30 @@ Lê-se de cima para baixo como o pseudocódigo. As linhas dentro do `if` e do `e
 Com 12, 60, 30, -4, 50 e o 0, o ecrã fica assim:
 
 ```text
-Quantidade do pedido (0 para terminar)? 12
-Quantidade do pedido (0 para terminar)? 60
-Pedido recusado: 60 unidades
-Quantidade do pedido (0 para terminar)? 30
-Quantidade do pedido (0 para terminar)? -4
-Pedido recusado: -4 unidades
-Quantidade do pedido (0 para terminar)? 50
-Quantidade do pedido (0 para terminar)? 0
-Pedidos válidos: 3
-Total de unidades: 92
-Pedidos recusados: 2
+Quantidade da compra (0 para terminar)? 12
+Quantidade da compra (0 para terminar)? 60
+Compra recusada: 60 Poké Balls
+Quantidade da compra (0 para terminar)? 30
+Quantidade da compra (0 para terminar)? -4
+Compra recusada: -4 Poké Balls
+Quantidade da compra (0 para terminar)? 50
+Quantidade da compra (0 para terminar)? 0
+Compras válidas: 3
+Total de Poké Balls: 92
+Compras recusadas: 2
 ```
 
 Os outros três casos confirmam o resto:
 
 - com 0 logo à primeira, os três resultados são 0, e não aparece nenhum aviso;
-- com 1, 50, 51 e o 0, há 2 válidos, 51 unidades e 1 recusado;
-- com 75 e o 0, há 0 válidos, 0 unidades e 1 recusado.
+- com 1, 50, 51 e o 0, há 2 válidas, 51 bolas e 1 recusada;
+- com 75 e o 0, há 0 válidas, 0 bolas e 1 recusada.
 
 ### Passo 5: O caso que apanha o contador fora do `if`
 
-Imagina que `pedidos_validos += 1` tinha ficado com quatro espaços, antes do `if`. O programa corria sem mensagem. Com 75 e o 0, dava 1 válido e 1 recusado, e só houve um pedido. A hipótese é "o contador dos válidos conta todos os pedidos".
+Imagina que `compras_validas += 1` tinha ficado com quatro espaços, antes do `if`. O programa corria sem mensagem. Com 75 e o 0, dava 1 válida e 1 recusada, e só houve uma compra. A hipótese é "o contador das válidas conta todas as compras".
 
-Confirma-se com uma linha de observação, `print("(observação) válidos =", pedidos_validos)`, posta em dois sítios. Uma fica logo a seguir à linha do `while`, com quatro espaços. A outra fica logo a seguir ao ciclo, encostada à margem. Os válidos sobem em todas as voltas. A correção é pôr o contador dentro do `if`, com oito espaços. No fim, tiram-se as linhas de observação e voltam a correr-se os quatro casos.
+Confirma-se com uma linha de observação, `print("(observação) válidas =", compras_validas)`, posta em dois sítios. Uma fica logo a seguir à linha do `while`, com quatro espaços. A outra fica logo a seguir ao ciclo, encostada à margem. As válidas sobem em todas as voltas. A correção é pôr o contador dentro do `if`, com oito espaços. No fim, tiram-se as linhas de observação e voltam a correr-se os quatro casos.
 
 ## Erros frequentes
 

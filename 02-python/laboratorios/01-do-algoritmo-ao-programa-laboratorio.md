@@ -20,7 +20,7 @@ lp-python/
 
 ## O que precisas
 
-- O Python 3. Confirmas que o tens no passo 4 da fase 1, quando o primeiro programa corre, e a versão na fase 2.
+- O Python 3. A fase 1 confirma que o tens, quando o primeiro programa corre. A versão vê-se na fase 2.
 - O VS Code, com a extensão Python, da Microsoft. Confirmas a extensão na fase 3; sem ela, o laboratório faz-se na mesma.
 - O caderno, para o mapa da janela.
 
@@ -164,7 +164,7 @@ Percorres as ferramentas que o VS Code junta na mesma janela, com o `ola.py`, e 
 
 6. Abre o painel dos problemas, no menu View, com a opção Problems. O que deves ver: um ou dois problemas na linha 3. Carrega nele, e o cursor salta para a linha. Sem a extensão, a lista fica vazia. Depois desfaz a alteração com Ctrl+Z, ou Cmd+Z, até a bola voltar a ser um X. No mapa, escreve "sublinhado" no editor e "problemas" no painel de baixo.
 
-7. Experimenta as sugestões. No fim da linha 3, carrega em Enter e escreve `pri`. O que deves ver: uma lista com `print`. Carrega em Tab para a aceitar e escreve `(`: o VS Code escreve sozinho o `)`. Se abrir uma caixa de explicação, fecha-a com Esc. No mapa, escreve "sugestões" no editor. Depois apaga a linha 4 inteira: com o cursor nela, carrega em Ctrl+Shift+K, ou Cmd+Shift+K no macOS. Guarda.
+7. Experimenta as sugestões. No fim da linha 3, carrega em Enter e escreve `pri`. O que deves ver: uma lista com `print`. Carrega em Tab para aceitares a sugestão e escreve `(`: o VS Code escreve sozinho o `)`. Se abrir uma caixa de explicação, fecha-a com Esc. No mapa, escreve "sugestões" no editor. Depois apaga a linha 4 inteira: com o cursor nela, carrega em Ctrl+Shift+K, ou Cmd+Shift+K no macOS. Guarda.
 
 8. Olha para a barra de estado. Põe o cursor no fim da linha 2. O que deves ver, entre outras coisas: `Ln 2, Col 22`, linha 2, coluna 22. É assim que confirmas a linha de que fala uma mensagem de erro. No mapa, escreve "barra de estado" na faixa do fundo.
 
@@ -172,7 +172,7 @@ Percorres as ferramentas que o VS Code junta na mesma janela, com o `ola.py`, e 
 
 ### Paragem 3
 
-O teu mapa da janela tem nove ferramentas, cada uma na sua zona, e o `ola.py` está como estava. Corre com o comando e com o botão.
+O teu mapa da janela tem nove ferramentas, ou oito sem a extensão, cada uma na sua zona, e o `ola.py` está como estava. Corre com o comando e com o botão.
 
 ## Fase 4: Do `Escreve:` ao `print`
 
@@ -188,7 +188,7 @@ Escreve: "Quem escolher o número maior ganha a ronda."
 Escreve: "O duelo acaba quando alguém ganha três rondas."
 ```
 
-1. Antes de escreveres o programa, decide o resultado esperado: o que aparece no ecrã, linha a linha. A resposta: as cinco linhas, pela ordem do algoritmo, sem aspas.
+1. O resultado esperado decide-se antes de escreveres o programa. São as cinco linhas, pela ordem do algoritmo, sem aspas.
 
    ```text
    DUELO DE DADOS
@@ -240,7 +240,7 @@ Provocas um erro de execução e um erro de lógica no `abertura.py`, e comparas
    NameError: name 'Print' is not defined. Did you mean: 'print'?
    ```
 
-   As três primeiras linhas apareceram, e o programa parou na linha 6, porque o Python não conhece `Print`. A última linha quer dizer "o nome 'Print' não está definido. Querias dizer 'print'?". É um erro de execução, porque as linhas de antes correram.
+   As três primeiras linhas apareceram, e o programa parou na linha 6, porque o Python não conhece `Print`. A última linha quer dizer "o nome 'Print' não está definido. Querias dizer 'print'?". É um erro de execução, porque o programa começou a correr: as linhas de antes apareceram, e a mensagem começa por `Traceback`.
 
 2. Corrige: volta a pôr `print` em minúsculas, guarda e corre. O que deves ver: as cinco linhas.
 
@@ -278,7 +278,7 @@ Os dois comentários dizem o que é o ficheiro, e os cinco `print` seguem a orde
 
 1. Guardaste o ficheiro? O Python corre o que está no disco. Uma bola cheia no separador, no lugar do X, quer dizer que há alterações por guardar.
 2. Estás na pasta certa? O caminho antes do `>` ou do `%`, como `C:\Users\aluno\Documents\lp-python>`, tem de acabar em `lp-python`. Se não acabar, abre um terminal novo, no menu Terminal.
-3. Estás na consola sem quereres? Se a linha começa por `>>>`, escreve `exit()`.
+3. Estás na consola sem quereres? Se a linha começa por `>>>`, escreve `exit()`. Se começa por `...`, falta fechar um parêntese: escreve `)` e carrega em Enter. Para desistires da linha, carrega em Ctrl+C.
 4. A tua mensagem tem outras palavras? As deste laboratório são as do Python 3.14. O nome do erro, antes dos dois pontos, é o mesmo noutras versões.
 
 ### O Windows diz que não conhece o `python`, ou abre a Microsoft Store
@@ -299,18 +299,18 @@ Confirma que cada linha tem `print`, e não `Escreve:`. Uma linha copiada do pse
 
 ## Desafios
 
-1. Uma linha em branco. Muda o `abertura.py` para aparecer uma linha em branco entre o nome do jogo e as regras.
+1. Uma linha em branco. Muda o `abertura.py` para aparecer uma linha em branco entre o nome do jogo e as regras. Pista: entre as aspas pode não haver nada.
 
 2. O ecrã de abertura de outro jogo. Escolhe um jogo de cartas ou de tabuleiro que conheças, como o jogo do galo. Escreve em pseudocódigo um ecrã de abertura com o nome e três regras, e depois passa-o para Python, num ficheiro novo. Testa-o com o resultado esperado, decidido antes de correr.
 
 3. O erro que ninguém vê. Num dos teus programas, provoca um erro de lógica que não troque a ordem das linhas. Dá-o a um colega, com o resultado esperado, e vê se ele o encontra.
 
-4. Sem o VS Code. Num computador com Windows, abre o `ola.py` no Bloco de Notas. No Explorador de Ficheiros, carrega no ficheiro com o botão direito, escolhe Abrir com e depois Bloco de Notas. Muda o texto da linha 2, guarda e corre-o no terminal. Compara o Bloco de Notas com o VS Code e escreve, num comentário no fim do `ola.py`, o que lhe falta.
+4. Com o Bloco de Notas. Num computador com Windows, abre o `ola.py` no Bloco de Notas. No Explorador de Ficheiros, carrega no ficheiro com o botão direito, escolhe Abrir com e depois Bloco de Notas. Muda o texto da linha 2, guarda e corre-o no terminal do VS Code. Compara o Bloco de Notas com o VS Code e escreve, num comentário no fim do `ola.py`, o que lhe falta.
 
 ## Antes de terminares
 
 - [ ] O `ola.py` corre e tem, num comentário no fim, o registo da execução, com o comando e a versão do Python.
 - [ ] O `abertura.py` corre e escreve as cinco linhas, pela ordem do pseudocódigo.
-- [ ] O mapa da janela está desenhado, com as nove ferramentas da fase 3.
+- [ ] O mapa da janela está desenhado, com as ferramentas da fase 3.
 
 ![Rodapé](../../imagens/rodape.png)
