@@ -4,7 +4,7 @@
 
 Neste guia aprendes a guardar versões dos teus programas com o Git, e vês por onde passa uma alteração até ficar guardada. No fim, fazes o mesmo com os botões do VS Code, com o armazém do jogo de construção como exemplo.
 
-Usa o terminal do VS Code, os comandos e os caminhos das pastas. Rever: [As quatro ferramentas](../02-python/01-do-algoritmo-ao-programa.md#as-quatro-ferramentas). Para praticar: [laboratório](laboratorios/01-versoes-e-ambiente-laboratorio.md) e [ficha de exercícios](exercicios/01-versoes-e-ambiente-exercicios.md).
+Usa o terminal do VS Code, os comandos e os caminhos das pastas. Rever: [O terminal trabalha numa pasta](../02-python/01-do-algoritmo-ao-programa.md#o-terminal-trabalha-numa-pasta). Para praticar: [laboratório](laboratorios/01-versoes-e-ambiente-laboratorio.md) e [ficha de exercícios](exercicios/01-versoes-e-ambiente-exercicios.md).
 
 ## Neste guia
 

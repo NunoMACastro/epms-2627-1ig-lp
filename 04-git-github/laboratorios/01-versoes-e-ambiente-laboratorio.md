@@ -36,19 +36,19 @@ Documentos/
 
 ## Preparar o projeto
 
-1. Cria a pasta de treino. No Explorador de Ficheiros, abre a pasta Documentos, onde está a `lp-python`. Carrega com o botão direito num espaço vazio e escolhe Novo e depois Pasta. Dá-lhe o nome `treino-git` e carrega em Enter. No Mac, no Finder, carrega com o botão direito e escolhe Nova pasta.
+1. Cria a pasta `treino-git` em Documentos, ao lado da `lp-python`.
 
-2. Copia os ficheiros do jogo para a pasta de treino. Abre a `lp-python`, carrega no `galo.py` e, com a tecla Ctrl carregada, no `galo_plano.md`, para escolheres os dois. Depois carrega em Ctrl+C. Abre a `treino-git` e carrega em Ctrl+V. No Mac, usa Cmd em vez de Ctrl. O que deves ver: os dois ficheiros dentro da `treino-git`, e os originais ainda na `lp-python`.
+2. Copia o `galo.py` e o `galo_plano.md` da `lp-python` para a `treino-git`. Copia, e não movas: os originais ficam onde estão. O que deves ver: os dois ficheiros dentro da `treino-git`, e os originais ainda na `lp-python`.
 
-3. Abre a pasta de treino no VS Code: no menu File, escolhe Open Folder... e depois a pasta `treino-git`. Se o VS Code perguntar se confias nos autores dos ficheiros, carrega em "Yes, I trust the authors". O que deves ver: no painel Explorer, à esquerda, o nome `TREINO-GIT`, com o `galo.py` e o `galo_plano.md`.
+3. Abre a pasta `treino-git` no VS Code. O que deves ver: no painel Explorer, à esquerda, o nome `TREINO-GIT`, com o `galo.py` e o `galo_plano.md`.
 
 ## Fase 1: O terminal recebe comandos
 
 Abres o terminal dentro da pasta de treino e confirmas que o Git está instalado. Rever: [O terminal recebe comandos](../01-versoes-e-ambiente.md#o-terminal-recebe-comandos).
 
-1. Abre o terminal: no menu Terminal, escolhe New Terminal. O que deves ver: um painel em baixo, com uma linha que acaba no caminho da pasta, como `PS C:\Users\aluno\Documents\treino-git>`. O caminho acaba em `treino-git`, e por isso os comandos vão trabalhar na cópia. Se acabar noutra pasta, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+1. Abre o terminal. O que deves ver: uma linha que acaba no caminho da pasta, como `PS C:\Users\aluno\Documents\treino-git>`. O caminho acaba em `treino-git`, e por isso os comandos vão trabalhar na cópia. Antes de cada comando do Git, olha para o fim desta linha, porque o comando trabalha na pasta onde o terminal está. Se acabar noutra pasta, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
-2. Escreve este comando e carrega em Enter:
+2. Escreve este comando:
 
    ```bash
    git --version
@@ -59,8 +59,6 @@ Abres o terminal dentro da pasta de treino e confirmas que o Git está instalado
 ### Paragem 1
 
 O terminal está aberto na pasta `treino-git` e responde ao `git --version`.
-
-Pensa antes de continuares: porque é que, antes de cada comando do Git, convém olhar para o fim da linha do terminal? A resposta: os comandos do Git trabalham na pasta onde o terminal está. Se ela não for a que querias, o comando mexe noutra pasta.
 
 ## Fase 2: Um repositório é uma pasta com memória
 
@@ -80,7 +78,7 @@ Transformas a pasta de treino num repositório e vês o que o Git encontra lá d
    git init -b main
    ```
 
-   O que deves ver: `Initialized empty Git repository in` e o caminho da pasta, acabado em `treino-git/.git/`. A pasta `.git` foi criada, escondida.
+   O que deves ver: `Initialized empty Git repository in` e o caminho da pasta, acabado em `treino-git/.git/`. A pasta `.git` foi criada, escondida. É nela que o Git guarda as versões. Se a apagasses, os ficheiros ficavam na pasta, mas perdias todas as versões.
 
 3. Corre outra vez o `git status`. O que deves ver:
 
@@ -103,8 +101,6 @@ Transformas a pasta de treino num repositório e vês o que o Git encontra lá d
 
 A pasta de treino é um repositório, ainda sem commits.
 
-Pensa antes de continuares: se apagasses a pasta `.git`, o que perdias? A resposta: todas as versões guardadas. Os ficheiros ficavam na pasta, mas a pasta deixava de ser um repositório, sem nenhum commit.
-
 ## Fase 3: A identidade do autor
 
 Dizes ao Git quem assina os commits desta pasta, com uma identidade inventada, porque é um repositório de treino. Rever: [A identidade do autor](../01-versoes-e-ambiente.md#a-identidade-do-autor).
@@ -124,7 +120,7 @@ Dizes ao Git quem assina os commits desta pasta, com uma identidade inventada, p
    git config user.email "aluno.treino@example.com"
    ```
 
-   O que deves ver: nada. Os comandos de configuração não respondem quando correm bem.
+   O que deves ver: nada. Os comandos de configuração não respondem quando correm bem. Nenhum dos dois leva `--global`: com essa opção, a identidade ficava no portátil inteiro, e podia ir parar aos commits de um colega.
 
 3. Confirma com `git config user.name`. O que deves ver: `Aluno de Treino`.
 
@@ -132,13 +128,11 @@ Dizes ao Git quem assina os commits desta pasta, com uma identidade inventada, p
 
 A pasta `treino-git` tem uma identidade, que vai ficar em todos os commits desta pasta.
 
-Pensa antes de continuares: porque é que os comandos não levam `--global`? A resposta: com `--global`, a identidade ficava para o portátil inteiro, e ia parar aos commits do colega que o usasse a seguir.
-
 ## Fase 4: O .gitignore diz o que fica de fora
 
 Crias o `.gitignore` antes do primeiro commit e confirmas que ele funciona. Rever: [O .gitignore diz o que fica de fora](../01-versoes-e-ambiente.md#o-gitignore-diz-o-que-fica-de-fora).
 
-1. No painel Explorer, passa o rato por cima do nome `TREINO-GIT` e carrega no ícone New File... que aparece ao lado. Escreve `.gitignore` e carrega em Enter. Escreve lá estas linhas e guarda, com Ctrl+S, ou Cmd+S no Mac:
+1. Cria o ficheiro `.gitignore` na pasta `treino-git`. Escreve lá estas linhas e guarda:
 
    ```text
    # Ficheiros que o sistema operativo cria sozinho e que não são do projeto.
@@ -149,15 +143,13 @@ Crias o `.gitignore` antes do primeiro commit e confirmas que ele funciona. Reve
 
 2. Para pôr o `.gitignore` à prova, cria da mesma maneira um ficheiro vazio chamado `desktop.ini`. Antes de continuares, prevê: o `desktop.ini` vai aparecer no `git status`?
 
-3. Corre o `git status`. O que deves ver: em `Untracked files`, o `.gitignore` aparece, ao lado dos dois ficheiros do jogo, e o `desktop.ini` não. Isto quer dizer que o Git está a ignorar o `desktop.ini`, como o `.gitignore` manda.
+3. Corre o `git status`. O que deves ver: em `Untracked files`, o `.gitignore` aparece, ao lado dos dois ficheiros do jogo, e o `desktop.ini` não. Isto quer dizer que o Git está a ignorar o `desktop.ini`, como o `.gitignore` manda. O `.gitignore` faz-se antes do primeiro commit porque só vale para os ficheiros que o Git ainda não segue. Um ficheiro que já entrou num commit fica no histórico, mesmo que depois o escrevas no `.gitignore`.
 
 4. Apaga o `desktop.ini` de teste: no painel Explorer, carrega nele com o botão direito, escolhe Delete e confirma.
 
 ### Paragem 4
 
 O `.gitignore` está na pasta e funciona, e ainda não há nenhum commit.
-
-Pensa antes de continuares: porque é que o `.gitignore` se faz antes do primeiro commit? A resposta: só vale para os ficheiros que o Git ainda não segue. Um ficheiro que entrou num commit fica no histórico, mesmo que depois o escrevas no `.gitignore`.
 
 ## Fase 5: O comando git add escolhe o que entra no commit
 
@@ -202,8 +194,6 @@ Pões dois ficheiros na área de preparação, um de cada vez, e vês o `git sta
 
 Dois ficheiros estão na área de preparação, e ainda nada está no histórico.
 
-Pensa antes de continuares: se agora fizesses o commit, que ficheiros entravam nele? A resposta: o `.gitignore` e o `galo.py`, os dois que estão em `Changes to be committed`. O `galo_plano.md` ficava de fora, em `Untracked files`.
-
 ## Fase 6: O git diff --cached mostra o que vai entrar no commit
 
 Vês, linha a linha, o que está na área de preparação, antes de o guardares. Rever: [O git diff --cached mostra o que vai entrar no commit](../01-versoes-e-ambiente.md#o-git-diff---cached-mostra-o-que-vai-entrar-no-commit).
@@ -214,15 +204,13 @@ Vês, linha a linha, o que está na área de preparação, antes de o guardares.
    git diff --cached
    ```
 
-   O que deves ver: primeiro o `.gitignore`, com as quatro linhas que escreveste, e depois o `galo.py`, com as linhas todas do teu programa. Cada linha tem `+` à frente, porque os dois ficheiros são novos e vão entrar inteiros. O `galo_plano.md` não aparece, porque não está na área de preparação.
+   O que deves ver: primeiro o `.gitignore`, com as quatro linhas que escreveste, e depois o `galo.py`, com as linhas todas do teu programa. Cada linha tem `+` à frente, porque os dois ficheiros são novos e vão entrar inteiros. O `galo_plano.md` não aparece, porque não está na área de preparação. Se não aparecer nada, a área de preparação está vazia, porque faltou o `git add`. Um commit nesse momento não guardava nada.
 
 2. Se o teu programa é comprido, a última linha do terminal fica `:` ou `(END)`. Anda com as setas, para leres o resto, e sai com a tecla `q`. O que deves ver: a linha do terminal outra vez, a acabar em `treino-git`.
 
 ### Paragem 6
 
 Sabes exatamente o que vai entrar no primeiro commit: o `.gitignore` e o `galo.py`, inteiros.
-
-Pensa antes de continuares: se o `git diff --cached` não mostrasse nada, o que queria isso dizer? A resposta: que a área de preparação estava vazia, porque faltou o `git add`. Um commit nesse momento não guardava nada.
 
 ## Fase 7: Um commit guarda uma alteração com sentido
 
@@ -286,13 +274,11 @@ Fazes os dois primeiros commits: o programa e, à parte, o plano. Rever: [Um com
 
 O histórico tem dois commits, e a pasta de trabalho é igual ao último.
 
-Pensa antes de continuares: se agora mudares o plano, o commit que acabaste de fazer muda também? A resposta: não. O commit guardou o plano como estava. A mudança fica na pasta de trabalho, até a preparares e fazeres outro commit.
-
 ## Fase 8: A pasta de trabalho, a área de preparação e o histórico
 
 Acompanhas uma alteração pelas três zonas, e vês o que acontece quando mudas um ficheiro depois do `git add`. Rever: [A pasta de trabalho, a área de preparação e o histórico](../01-versoes-e-ambiente.md#a-pasta-de-trabalho-a-área-de-preparação-e-o-histórico).
 
-1. No fim do `galo_plano.md`, numa linha nova, escreve `Esta é a cópia de treino do plano.` e guarda. Corre o `git status`. O que deves ver: o `galo_plano.md` em `Changes not staged for commit`, com `modified` à frente. A alteração está só na pasta de trabalho.
+1. No fim do `galo_plano.md`, numa linha nova, escreve `Esta é a cópia de treino do plano.` e guarda. Corre o `git status`. O que deves ver: o `galo_plano.md` em `Changes not staged for commit`, com `modified` à frente. A alteração está só na pasta de trabalho. O commit do plano, da fase 7, não mudou, e continua a ter o plano como estava.
 
 2. Prepara o ficheiro:
 
@@ -316,7 +302,7 @@ Acompanhas uma alteração pelas três zonas, e vês o que acontece quando mudas
 
    O mesmo ficheiro está nos dois grupos. A primeira linha que escreveste está na área de preparação, e a segunda só na pasta de trabalho.
 
-4. Confirma com o `git diff --cached`. O que deves ver: a linha `+Esta é a cópia de treino do plano.`, e, por cima dela, as últimas linhas do teu plano, sem sinal. A segunda linha não aparece, porque ainda não a preparaste. Se a última linha antiga do plano aparecer duas vezes, com `-` e com `+`, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+4. Confirma com o `git diff --cached`. O que deves ver: a linha `+Esta é a cópia de treino do plano.`, e, por cima dela, as últimas linhas do teu plano, sem sinal. A segunda linha não aparece, porque ainda não a preparaste. Um commit feito agora guardava só a primeira, e a segunda ficava na pasta de trabalho. Se a última linha antiga do plano aparecer duas vezes, com `-` e com `+`, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
 5. Prepara outra vez o ficheiro, confirma e guarda:
 
@@ -332,8 +318,6 @@ Acompanhas uma alteração pelas três zonas, e vês o que acontece quando mudas
 
 O histórico tem três commits, e o `git status` diz `nothing to commit, working tree clean`.
 
-Pensa antes de continuares: se no passo 3 tivesses feito logo o commit, sem o segundo `git add`, o que ficava guardado? A resposta: só a primeira linha. A segunda ficava na pasta de trabalho, e o `git status` continuava a mostrar o ficheiro em `Changes not staged for commit`.
-
 ## Fase 9: O painel Source Control
 
 Fazes um commit só com o rato, no painel do Git do VS Code, e confirmas no terminal. Rever: [O painel Source Control](../01-versoes-e-ambiente.md#o-painel-source-control).
@@ -348,21 +332,19 @@ Fazes um commit só com o rato, no painel do Git do VS Code, e confirmas no term
 
 5. Na caixa Message, por cima dos grupos, escreve `Acrescenta uma nota feita no painel` e carrega no botão Commit. O que deves ver: os grupos ficam vazios. Se o VS Code perguntar se quer preparar todas as alterações, fecha a pergunta, sem carregar em Always, e repete o passo 4.
 
-6. No terminal, corre o `git log --oneline`. O que deves ver: quatro commits, com `Acrescenta uma nota feita no painel` em cima. O commit feito no painel está no mesmo histórico.
+6. No terminal, corre o `git log --oneline`. O que deves ver: quatro commits, com `Acrescenta uma nota feita no painel` em cima. O commit feito no painel está no mesmo histórico, porque o painel usa o mesmo Git que o terminal.
 
 ### Paragem 9
 
 O histórico da pasta de treino tem quatro commits, um deles feito no painel Source Control.
 
-Pensa antes de continuares: o commit que fizeste no painel é diferente dos que fizeste no terminal? A resposta: não. O painel usa o mesmo Git, e o commit entrou no mesmo histórico, como mostra o `git log --oneline`.
-
 ## Fase 10: O jogo do galo no Git
 
 Passas o jogo para uma pasta só dele e fazes lá o que treinaste, com a tua identidade. Acabas com dois commits: o programa e o plano. Rever: [Exemplo guiado: o armazém no Git](../01-versoes-e-ambiente.md#exemplo-guiado-o-armazém-no-git).
 
-1. Cria a pasta do jogo e passa para lá os dois ficheiros. No Explorador de Ficheiros, cria a pasta `jogo-do-galo` na pasta Documentos, como fizeste com a `treino-git`. Abre a `lp-python`, escolhe o `galo.py` e o `galo_plano.md` e carrega em Ctrl+X, para os cortar. Abre a `jogo-do-galo` e carrega em Ctrl+V. No Mac, copia os ficheiros com Cmd+C e, na pasta nova, cola-os com Option+Cmd+V, que os move. O que deves ver: os dois ficheiros dentro da `jogo-do-galo`, e já não na `lp-python`. A partir de agora, o jogo continua nesta pasta, e há uma só cópia dele.
+1. Cria a pasta `jogo-do-galo` em Documentos e move para lá o `galo.py` e o `galo_plano.md` da `lp-python`. Desta vez é mover, e não copiar. O que deves ver: os dois ficheiros dentro da `jogo-do-galo`, e já não na `lp-python`. A partir de agora, o jogo continua nesta pasta, e há uma só cópia dele.
 
-2. Abre a pasta do jogo: no menu File, escolhe Open Folder... e depois a `jogo-do-galo`. Abre um terminal novo, com New Terminal, no menu Terminal. O que deves ver: a linha do terminal acaba em `jogo-do-galo`, e não em `treino-git`.
+2. Abre a `jogo-do-galo` no VS Code, e um terminal novo. O que deves ver: a linha do terminal acaba em `jogo-do-galo`, e não em `treino-git`.
 
 3. Confirma que o jogo ainda corre na pasta nova, com o comando com que corres os teus programas, `python`, `py` ou `python3`:
 
@@ -409,21 +391,22 @@ Passas o jogo para uma pasta só dele e fazes lá o que treinaste, com a tua ide
 
    O que deves ver: o `git diff --cached` mostra o teu plano, e o commit responde `1 file changed`. O `git status` diz `nothing to commit, working tree clean`.
 
+   Cada mudança futura no jogo guarda-se pelo mesmo caminho. Vês o `git status`, preparas os ficheiros um a um, confirmas com o `git diff --cached` e fazes o commit.
+
 9. Corre o `git log --oneline`. O que deves ver: dois commits, `Acrescenta o plano do jogo do galo` em cima e `Guarda a primeira versão do jogo do galo` em baixo.
 
 ### Paragem 10
 
 O teu jogo do galo é um repositório, com a tua identidade, o `.gitignore` e dois commits. A `lp-python` já não tem os ficheiros do jogo.
 
-Pensa antes de continuares: daqui em diante, quando mudares o jogo, o que fazes para guardar a mudança? A resposta: vês o `git status` e preparas os ficheiros dessa mudança, um a um, com `git add`. Confirmas com o `git diff --cached` e fazes um commit com uma mensagem que diz o que mudou.
-
 ## Se alguma coisa falhar
 
-Primeiro, três verificações rápidas:
+Primeiro, quatro verificações rápidas:
 
 1. Estás na pasta certa? Olha para o fim da linha do terminal. Se não for a pasta onde queres trabalhar, abre-a no VS Code, com Open Folder, e abre um terminal novo.
 2. O que diz o `git status`? Lê-o antes de tentares outra coisa. As sugestões entre parênteses ajudam, mas não corras a que diz `discard changes`, que deita fora alterações.
 3. Guardaste o ficheiro? No VS Code, um ficheiro por guardar tem uma bolinha no separador, e o Git só vê o que está guardado.
+4. Não te lembras de como se abre uma pasta no VS Code, se cria um ficheiro ou se abre o terminal? Vê o [laboratório 01 de Python](../../02-python/laboratorios/01-do-algoritmo-ao-programa-laboratorio.md#preparar-o-projeto).
 
 ### O terminal diz que git não é reconhecido
 
@@ -468,6 +451,10 @@ Acrescentaste uma linha no fim do plano. Na resposta do `git diff --cached`, a a
 ### O git status mostra pastas que não são do projeto
 
 Aparecem pastas como `lp-python/`, ou `Desktop/` e `Downloads/`, porque o `git init` foi feito com outra pasta aberta no VS Code. Não faças nenhum commit e chama o professor.
+
+### O jogo ainda está também na `lp-python`
+
+Os ficheiros foram copiados, e não movidos, e há duas versões do jogo. Confirma que os dois estão na `jogo-do-galo` e apaga os da `lp-python`. No Mac, depois de Cmd+C, é Option+Cmd+V que move em vez de copiar.
 
 ### O python galo.py responde can't open file
 

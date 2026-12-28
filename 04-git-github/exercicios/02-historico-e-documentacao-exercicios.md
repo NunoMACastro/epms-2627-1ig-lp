@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Histórico e documentação
 
-Praticas a leitura do histórico, as duas formas do `git diff`, o README, o `--amend` e as tags. Os exercícios 1 a 5 são obrigatórios. Cria uma pasta `ficha-git-02` na pasta Documentos, com um ficheiro `respostas.md` para as respostas escritas. Em cada resposta, escreve o número do exercício e a letra da alínea. Para rever: o [guia do tema](../02-historico-e-documentacao.md) e o [laboratório](../laboratorios/02-historico-e-documentacao-laboratorio.md).
+Praticas a leitura do histórico, as duas formas do `git diff`, o README, o `--amend` e as tags. Os exercícios 1 a 5 são obrigatórios. Trabalha numa pasta `ficha-git-02`, em Documentos, com as respostas num ficheiro `respostas.md`, cada uma com o número e a letra. Para rever: o [guia do tema](../02-historico-e-documentacao.md) e o [laboratório](../laboratorios/02-historico-e-documentacao-laboratorio.md).
 
 ## O cenário
 

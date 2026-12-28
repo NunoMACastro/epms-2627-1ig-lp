@@ -28,7 +28,7 @@ c6586f7 Acrescenta o README do jogo do galo
 
 ## Preparar o projeto
 
-1. No menu File, escolhe Open Folder... e abre a `jogo-do-galo`. Abre um terminal, com New Terminal, no menu Terminal. O que deves ver: a linha do terminal acaba em `jogo-do-galo`.
+1. Abre a `jogo-do-galo` no VS Code, e um terminal. O que deves ver: a linha do terminal acaba em `jogo-do-galo`.
 
 2. Corre o `git status`. O que deves ver: `nothing to commit, working tree clean`. Se o `git status` mostrar o `galo.py` ou o `galo_plano.md` em `Changes not staged for commit`, continuaste o jogo depois do último commit. Faz o commit dessa mudança antes de começares. Prepara cada ficheiro com `git add`, confirma com o `git diff --cached` e faz o commit, com uma mensagem tua.
 
@@ -58,7 +58,7 @@ Lês o histórico completo do teu jogo, com o autor e a data de cada commit. Rev
        Guarda a primeira versão do jogo do galo
    ```
 
-   No teu, o autor tem o teu nome e o teu email `example.com`, e as datas e os códigos são outros. Se fizeste mais commits do jogo, aparecem em cima.
+   Os commits vão do mais recente para o mais antigo, e o `(HEAD -> main)` está no mais recente. No teu, o autor tem o teu nome e o teu email `example.com`, e as datas e os códigos são outros. Se fizeste mais commits do jogo, aparecem em cima.
 
 2. Corre a versão curta, `git log --oneline`. O que deves ver: os mesmos commits, um por linha, cada um com os 7 primeiros caracteres do código.
 
@@ -66,15 +66,13 @@ Lês o histórico completo do teu jogo, com o autor e a data de cada commit. Rev
 
 Sabes ler, no `git log`, quem fez cada commit do teu jogo, quando e porquê.
 
-Pensa antes de continuares: o primeiro commit da lista é o mais antigo ou o mais recente? A resposta: o mais recente. É o que tem o `(HEAD -> main)`, e o `git log` mostra os commits do mais recente para o mais antigo.
-
 ## Fase 2: O git show mostra o que um commit mudou
 
 Vês as linhas que um commit acrescentou, a partir do código dele. Rever: [O git show mostra o que um commit mudou](../02-historico-e-documentacao.md#o-git-show-mostra-o-que-um-commit-mudou).
 
 1. No `git log --oneline`, encontra o commit "Acrescenta o plano do jogo do galo". Seleciona o código dele com o rato, no terminal, e copia-o, com Ctrl+C, ou Cmd+C no Mac. No Windows, se o Ctrl+C não copiar, carrega com o botão direito no texto selecionado.
 
-2. Escreve `git show`, um espaço, e cola o código, com Ctrl+V, ou Cmd+V no Mac. No exemplo:
+2. Escreve `git show`, um espaço, e cola o código. No exemplo:
 
    ```bash
    git show 693121f
@@ -82,17 +80,17 @@ Vês as linhas que um commit acrescentou, a partir do código dele. Rever: [O gi
 
    O que deves ver: primeiro o código completo, o autor, a data e a mensagem do commit. Depois, o `galo_plano.md`, com todas as linhas do teu plano com `+` à frente, porque esse commit criou o ficheiro.
 
+3. Vê também o primeiro commit do jogo. Corre o `git log --oneline`, copia o código da última linha e usa-o no `git show`. O que deves ver: o `.gitignore` e o `galo.py`, os dois ficheiros que esse commit guardou. Se não couberem no ecrã, anda com as setas e sai com a tecla `q`.
+
 ### Paragem 2
 
 Sabes ver o que qualquer commit do teu jogo mudou, a partir do código dele.
-
-Pensa antes de continuares: no `git show` do primeiro commit do jogo, que ficheiros aparecem? A resposta: o `.gitignore` e o `galo.py`, os dois ficheiros que esse commit guardou. Se tiveres tempo, confirma com o código do primeiro commit.
 
 ## Fase 3: O README diz o que é o projeto e como se usa
 
 Escreves o README do teu jogo, em Markdown, e guarda-lo num commit. Rever: [O README diz o que é o projeto e como se usa](../02-historico-e-documentacao.md#o-readme-diz-o-que-é-o-projeto-e-como-se-usa).
 
-1. No painel Explorer, passa o rato por cima do nome `JOGO-DO-GALO` e carrega no ícone New File... que aparece ao lado. Escreve `README.md` e carrega em Enter.
+1. Cria o ficheiro `README.md` na pasta `jogo-do-galo`.
 
 2. Escreve no `README.md` este texto. Se o teu jogo se corre com `py` ou `python3`, troca o `python` no bloco "Como correr":
 
@@ -117,7 +115,7 @@ Escreves o README do teu jogo, em Markdown, e guarda-lo num commit. Rever: [O RE
    | `README.md` | esta descrição |
    ````
 
-   Guarda o ficheiro.
+   Guarda o ficheiro. Se mais tarde mudares o nome do `galo.py`, muda-o também no README, no bloco "Como correr" e na tabela dos ficheiros.
 
 3. Carrega em Ctrl+Shift+V, ou Cmd+Shift+V no Mac. O que deves ver: o README formatado, com o título grande, as duas secções, o comando num bloco cinzento e a tabela. Se a tabela aparecer como texto, confirma a linha `| --- | --- |` por baixo do cabeçalho, com o mesmo número de colunas. Fecha a pré-visualização.
 
@@ -136,8 +134,6 @@ Escreves o README do teu jogo, em Markdown, e guarda-lo num commit. Rever: [O RE
 ### Paragem 3
 
 O teu jogo tem um README, guardado num commit.
-
-Pensa antes de continuares: se mais tarde mudares o nome do `galo.py`, o que mais tens de mudar? A resposta: o README, no bloco "Como correr" e na tabela dos ficheiros, para ele não dizer o que já não é verdade.
 
 ## Fase 4: O git diff e o git diff --cached comparam zonas diferentes
 
@@ -162,7 +158,7 @@ Mudas dois ficheiros, preparas só um, e vês o que cada forma do `git diff` mos
    git diff --cached
    ```
 
-   O que deves ver: o `git diff` mostra só o `galo_plano.md`, com a linha nova com `+`. O `git diff --cached` mostra só o `README.md`, com a secção "Como se joga" com `+`. Cada um olha para uma zona diferente. Se a última linha antiga do plano aparecer com `-` e com `+`, não é um erro: vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
+   O que deves ver: o `git diff` mostra só o `galo_plano.md`, com a linha nova com `+`. O `git diff --cached` mostra só o `README.md`, com a secção "Como se joga" com `+`. Cada um olha para uma zona diferente. O `git diff` não mostra o que já está preparado: se corresses só esse, parecia que a secção do README tinha desaparecido. Se a última linha antiga do plano aparecer com `-` e com `+`, não é um erro: vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
 4. Guarda as duas alterações em dois commits, primeiro o README, que já está preparado:
 
@@ -179,13 +175,11 @@ Mudas dois ficheiros, preparas só um, e vês o que cada forma do `git diff` mos
 
 O histórico do jogo tem mais dois commits, um para o README e outro para o plano, e o `git status` diz `nothing to commit, working tree clean`.
 
-Pensa antes de continuares: se no passo 3 tivesses corrido só o `git diff`, o que pensavas da secção do README? A resposta: que tinha desaparecido, porque o `git diff` não mostra o que já está preparado. Estava na área de preparação, e era o `git diff --cached` que a mostrava.
-
 ## Fase 5: O git commit --amend substitui o último commit
 
 Na cópia de treino, fazes um commit com um erro na mensagem e corriges o último commit duas vezes. Rever: [O git commit --amend substitui o último commit](../02-historico-e-documentacao.md#o-git-commit---amend-substitui-o-último-commit).
 
-1. Abre a cópia de treino: no menu File, escolhe Open Folder... e depois a `treino-git`. Abre um terminal novo. O que deves ver: a linha do terminal acaba em `treino-git`, e o `git status` diz `nothing to commit, working tree clean`. Se mostrar alterações dos desafios do tema 01, faz o commit delas primeiro. O `--amend` faz-se aqui, e nunca na pasta do jogo.
+1. Abre a cópia de treino, a `treino-git`, no VS Code, e um terminal novo. O que deves ver: a linha do terminal acaba em `treino-git`, e o `git status` diz `nothing to commit, working tree clean`. Se mostrar alterações dos desafios do tema 01, faz o commit delas primeiro. O `--amend` faz-se aqui, e nunca na pasta do jogo.
 
 2. Crias as notas de treino e ligas o plano a elas, e o commit sai com dois enganos, de propósito. No fim do `galo_plano.md`, numa linha nova, escreve `As notas de treino estão no notas.md.` e guarda. Cria na pasta o ficheiro `notas.md`, só com a linha `# Notas de treino`, e guarda. Depois prepara só o plano e faz o commit com um erro na mensagem:
 
@@ -213,6 +207,8 @@ Na cópia de treino, fazes um commit com um erro na mensagem e corriges o últim
 
    O que deves ver: o commit corrigido tem a mensagem certa e um código novo, como `5ad37fd`, e o commit com "plnao" já não aparece. O commit de baixo não mudou. A resposta do `--amend` tem uma linha `Date`, com a data do commit original.
 
+   O `--amend` trocou o commit por outro. Se o antigo já estivesse no GitHub, o GitHub ficava com ele, e o teu computador com o novo. É por isso que o treinas aqui, e não no projeto que vai para o GitHub.
+
 4. Corre o `git status`. O que deves ver: o `notas.md` em `Untracked files`. A mensagem do commit fala das notas de treino, e o plano já aponta para elas, mas o ficheiro ficou de fora.
 
 5. Junta o ficheiro esquecido ao último commit:
@@ -229,13 +225,11 @@ Na cópia de treino, fazes um commit com um erro na mensagem e corriges o últim
 
 O último commit da cópia de treino tem a mensagem certa e os dois ficheiros da mesma alteração. A cópia de treino tem cinco commits: os dois `--amend` não acrescentaram nenhum.
 
-Pensa antes de continuares: se o jogo do galo já estivesse no GitHub, o que acontecia a um `--amend` no último commit dele? A resposta: o GitHub ficava com o commit antigo, e o teu computador com o novo, com outro código. Os dois deixavam de bater certo. É por isso que o `--amend` se treina na cópia de treino, e não no projeto que vai para o GitHub.
-
 ## Fase 6: Uma tag dá nome a uma versão
 
 De volta à pasta do jogo, marcas a versão de hoje com uma tag anotada. Rever: [Uma tag dá nome a uma versão](../02-historico-e-documentacao.md#uma-tag-dá-nome-a-uma-versão).
 
-1. Abre outra vez a `jogo-do-galo`, com Open Folder..., e um terminal novo. O que deves ver: a linha do terminal acaba em `jogo-do-galo`, e o `git status` diz `nothing to commit, working tree clean`.
+1. Abre outra vez a `jogo-do-galo`, e um terminal novo. O que deves ver: a linha do terminal acaba em `jogo-do-galo`, e o `git status` diz `nothing to commit, working tree clean`.
 
 2. O jogo ainda não está acabado, e por isso a versão é `v0.1`. Cria a tag:
 
@@ -252,7 +246,7 @@ De volta à pasta do jogo, marcas a versão de hoje com uma tag anotada. Rever: 
    git log --oneline
    ```
 
-   O que deves ver: a tag ao lado do commit mais recente, como `2115608 (HEAD -> main, tag: v0.1) Liga o plano ao README`.
+   O que deves ver: a tag ao lado do commit mais recente, como `2115608 (HEAD -> main, tag: v0.1) Liga o plano ao README`. A tag não anda: quando fizeres outro commit, o `(HEAD -> main)` passa para ele, e a `v0.1` continua neste.
 
 4. Vê a tag por dentro, com `git show v0.1`. O que deves ver: primeiro `tag v0.1`, o teu nome em `Tagger`, a data e a mensagem da tag. Depois, o commit dela, com as linhas que esse commit mudou.
 
@@ -260,15 +254,14 @@ De volta à pasta do jogo, marcas a versão de hoje com uma tag anotada. Rever: 
 
 O teu jogo tem um README, cinco commits ou mais, e a tag `v0.1` no último.
 
-Pensa antes de continuares: se amanhã fizeres mais um commit no jogo, onde fica a `v0.1`? A resposta: no mesmo commit de hoje. A tag não anda: o commit novo fica por cima, com o `(HEAD -> main)`, e a `v0.1` continua a marcar a versão de hoje.
-
 ## Se alguma coisa falhar
 
-Primeiro, três verificações rápidas:
+Primeiro, quatro verificações rápidas:
 
 1. Estás na pasta certa? Confirma o fim da linha do terminal. O `--amend` faz-se na `treino-git`, e tudo o resto na `jogo-do-galo`.
 2. O que diz o `git status`? Lê-o antes de tentares outra coisa, e lê também as sugestões entre parênteses, menos a do `discard changes`, que deita fora o teu trabalho.
 3. Guardaste o ficheiro? O Git só vê o que está guardado no disco, e um ficheiro por guardar tem uma bolinha no separador do VS Code.
+4. Não sabes mudar de pasta no VS Code, ou criar o `README.md`? Vê o [laboratório 01 de Python](../../02-python/laboratorios/01-do-algoritmo-ao-programa-laboratorio.md#preparar-o-projeto).
 
 ### A última linha do terminal é : ou (END)
 

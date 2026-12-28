@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Versões e ambiente
 
-Praticas a leitura das respostas do Git e os comandos deste tema. Os exercícios 1 a 6 são obrigatórios. Cria uma pasta `ficha-git-01` na pasta Documentos. Escreve lá as respostas, num ficheiro `respostas.md`, com o número do exercício e a letra da alínea. O exercício 5 faz-se numa pasta `placar`, dentro da pasta da ficha. Para rever: o [guia do tema](../01-versoes-e-ambiente.md) e o [laboratório](../laboratorios/01-versoes-e-ambiente-laboratorio.md).
+Praticas a leitura das respostas do Git e os comandos deste tema. Os exercícios 1 a 6 são obrigatórios. Trabalha numa pasta `ficha-git-01`, em Documentos, com as respostas num ficheiro `respostas.md`, cada uma com o número e a letra. Para rever: o [guia do tema](../01-versoes-e-ambiente.md) e o [laboratório](../laboratorios/01-versoes-e-ambiente-laboratorio.md).
 
 ## O cenário
 

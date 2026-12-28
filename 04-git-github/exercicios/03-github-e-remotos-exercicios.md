@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: GitHub e remotos
 
-Praticas o envio e a receção de commits, a leitura do `git status` com um remoto e os cuidados com a conta do GitHub. Os exercícios 1 a 6 são obrigatórios. Cria uma pasta `ficha-git-03` na pasta Documentos, com um ficheiro `respostas.md` para as respostas escritas. Cada resposta leva o número do exercício e a letra da alínea. Para rever: o [guia do tema](../03-github-e-remotos.md) e o [laboratório](../laboratorios/03-github-e-remotos-laboratorio.md).
+Praticas o envio e a receção de commits, a leitura do `git status` com um remoto e os cuidados com a conta do GitHub. Os exercícios 1 a 6 são obrigatórios. Trabalha numa pasta `ficha-git-03`, em Documentos, com as respostas num ficheiro `respostas.md`, cada uma com o número e a letra. Para rever: o [guia do tema](../03-github-e-remotos.md) e o [laboratório](../laboratorios/03-github-e-remotos-laboratorio.md).
 
 ## O cenário
 
