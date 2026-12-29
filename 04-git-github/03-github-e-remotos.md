@@ -315,13 +315,15 @@ No início da aula, no terminal do VS Code, entras na tua conta:
 gh auth login
 ```
 
-O `gh auth login` faz três perguntas, em inglês, uma de cada vez. Em cada uma, a resposta certa já vem escolhida, e basta carregar em Enter. As respostas são estas:
+O `gh auth login` faz três perguntas, em inglês, uma de cada vez. A ordem pode mudar com a versão do `gh`. Por isso, lê cada uma antes de carregares em Enter. A resposta certa já vem escolhida:
 
-1. `GitHub.com`, o site onde tens a conta;
-2. `HTTPS`, a forma de o Git falar com o GitHub;
-3. `Login with a web browser`, para entrares pelo browser.
+| O que o `gh` pergunta | A resposta já escolhida |
+| --- | --- |
+| Em que site tens a conta | `GitHub.com` |
+| Como é que o Git fala com o GitHub | `HTTPS` |
+| Como queres entrar | `Login with a web browser` |
 
-Se aparecer também `Authenticate Git with your GitHub credentials?`, o portátil não está preparado: chama o professor. Num computador teu, em casa, essa pergunta aparece, e aí o Enter responde que sim, que é o certo.
+Pode aparecer outra pergunta, como `Authenticate Git with your GitHub credentials?` ou `How would you like to proceed?`. Na escola, quer dizer que o portátil não está preparado: não respondas e chama o professor. Num computador teu, em casa, é normal aparecer uma destas duas. Carrega em Enter, porque a resposta certa também já vem escolhida.
 
 No fim, o `gh` mostra um **código de uso único**, que só serve uma vez. Depois espera que carregues em Enter, para abrir o browser. O browser abre-se numa janela normal. Fecha-a sem entrar na conta, porque uma janela normal ficava com a tua conta aberta para o colega seguinte. Escreve o código em `github.com/login/device`, numa janela privada do browser, ou no telemóvel. Depois de o confirmares, o `gh` acaba sozinho.
 

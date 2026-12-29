@@ -427,7 +427,7 @@ Entras na tua conta do GitHub a partir do terminal, com a GitHub CLI, e confirma
    gh auth login
    ```
 
-   O `gh` faz três perguntas, em inglês, uma de cada vez. Em cada pergunta, a resposta certa já vem escolhida: carrega em Enter. As respostas são `GitHub.com`, `HTTPS` e `Login with a web browser`. Se aparecer também `Authenticate Git with your GitHub credentials?`, chama o professor, porque o portátil não foi preparado.
+   O `gh` faz três perguntas, em inglês, com a resposta certa já escolhida: `GitHub.com`, `HTTPS` e `Login with a web browser`. A ordem pode mudar: lê cada pergunta e só depois carrega em Enter. Se aparecer uma que não seja destas três, não respondas e chama o professor, porque o portátil não foi preparado.
 
 3. O `gh` mostra um código de uso único e fica à espera de um Enter. Carrega em Enter. O browser abre-se numa janela normal: fecha-a sem entrares na conta. Depois, na janela privada, onde tens o GitHub aberto, vai a `github.com/login/device`, escreve o código e confirma. Também o podes fazer no telemóvel, com a tua conta do GitHub.
 
