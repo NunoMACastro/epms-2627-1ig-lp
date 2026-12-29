@@ -60,9 +60,15 @@ Senão
     Escreve: "Derrota"
 ```
 
-Escreve um caso que mostre o erro, com o resultado esperado e o obtido. Depois corrige o algoritmo.
+Escolhe um caso que mostre o erro e corrige o algoritmo. Depois preenche o registo de depuração, que num erro pequeno como este fica só com três linhas:
 
-Rever: [Ramo em falta](../05-testar-depurar-e-melhorar.md#ramo-em-falta).
+| Passo do método | O que foi feito |
+| --- | --- |
+| Erro observado: o caso, o esperado e o obtido | |
+| Correção | |
+| Novo teste: um caso de cada resultado | |
+
+Rever: [Ramo em falta](../05-testar-depurar-e-melhorar.md#ramo-em-falta) e [O registo de depuração](../05-testar-depurar-e-melhorar.md#o-registo-de-depuração).
 
 ### Exercício 4: Depurar com método
 
@@ -456,7 +462,8 @@ Na alínea a), que variáveis existem depois de a chamada acabar? Na alínea b),
 ## Critérios de conclusão
 
 - Escrevi cada tabela de casos antes de ler ou de escrever o algoritmo. Têm os casos de cada limite e, quando o enunciado os prevê, os inválidos.
-- O meu registo de depuração do exercício 4 tem as cinco linhas, e quem não leu o resto percebe o erro e a correção.
+- O meu registo de depuração do exercício 3 tem as três linhas, e o do exercício 4 tem as cinco.
+- Quem só ler o registo do exercício 4 percebe o erro e a correção.
 - Nos exercícios 5 a 7, contei os passos sempre com a mesma regra.
 - As versões novas dos exercícios 6, 7, 14 e 15 escrevem o mesmo que as originais.
 - No exercício 8, escrevi o contrato e os casos antes do algoritmo, e a tabela inteira passa.

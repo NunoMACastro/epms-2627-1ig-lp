@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Seleção
 
-Praticas as comparações, o `if`, o `elif` e o `else`, os operadores `and`, `or` e `not`, e a validação. Os exercícios 1 a 7 são obrigatórios. Trabalha na pasta `lp-python`, e escreve as respostas dos exercícios 1 e 6 num ficheiro `respostas-03.md`, com o número do exercício. Antes de correres, calcula à mão o resultado de cada caso, a partir do enunciado. Para rever: o [guia do tema](../03-selecao.md) e o [laboratório](../laboratorios/03-selecao-laboratorio.md).
+Praticas as comparações, o `if`, o `elif` e o `else`, os operadores `and`, `or` e `not`, e a validação. Os exercícios 1 a 8 são obrigatórios. Trabalha na pasta `lp-python`, e escreve as respostas dos exercícios 1 e 7 num ficheiro `respostas-03.md`, com o número do exercício. Antes de correres, calcula à mão o resultado de cada caso, a partir do enunciado. Para rever: o [guia do tema](../03-selecao.md) e o [laboratório](../laboratorios/03-selecao-laboratorio.md).
 
 ## Exercício 1: Prever comparações
 
@@ -53,7 +53,21 @@ Escreve a frase certa para cada um dos quatro casos antes de escreveres a condi�
 
 </details>
 
-## Exercício 3: As estrelas do tempo
+## Exercício 3: O nível do adversário
+
+O nível de um Pokémon diz quão forte ele é. Antes de um combate, comparas o do teu com o do adversário. Escreve o programa `comparar_niveis.py`, que pergunta os dois níveis e escreve `O teu é mais forte.`, `São iguais.` ou `O adversário é mais forte.`. Com 20 e 15, o ecrã fica assim:
+
+```text
+Nível do teu Pokémon? 20
+Nível do adversário? 15
+O teu é mais forte.
+```
+
+Experimenta-o também com 12 e 12, e com 8 e 30.
+
+Rever: [Mais de dois caminhos: a cadeia com `elif`](../03-selecao.md#mais-de-dois-caminhos-a-cadeia-com-elif).
+
+## Exercício 4: As estrelas do tempo
 
 No fim de cada nível, o jogo dá estrelas pelo tempo que demoraste, em segundos inteiros. Até 30 segundos, inclusive, ganhas 3 estrelas. Mais de 30 e até 60, inclusive, ganhas 2. Mais de 60, ganhas 1.
 
@@ -75,7 +89,7 @@ Procura no enunciado as palavras "até" e "mais de". Que operador corresponde a 
 
 </details>
 
-## Exercício 4: O elevador
+## Exercício 5: O elevador
 
 O elevador de um prédio vai do piso -2, na garagem, ao piso 6. Escreve o programa `elevador.py`, que pergunta o piso. Se o piso existir, escreve `As portas vão fechar.`. Se não existir, escreve `Esse piso não existe.`. Com 4, o ecrã fica assim:
 
@@ -88,7 +102,7 @@ Os pisos -2, 0 e 6 também existem. Os pisos -3 e 7 não existem.
 
 Rever: [Validar um valor: dentro e fora de um intervalo](../03-selecao.md#validar-um-valor-dentro-e-fora-de-um-intervalo).
 
-## Exercício 5: A parede de escalada
+## Exercício 6: A parede de escalada
 
 A parede de escalada aceita pessoas dos 6 aos 75 anos, inclusive. Sobe com um instrutor quem tem até 12 anos, inclusive, ou quem vai pela primeira vez. Escreve o programa `escalada.py`, que pergunta a idade e se é a primeira vez, com `S` ou `N`, em maiúscula:
 
@@ -109,7 +123,7 @@ Podes subir, com instrutor.
 
 Rever: [Juntar condições com `and`, `or` e `not`](../03-selecao.md#juntar-condições-com-and-or-e-not) e [Validar um valor: dentro e fora de um intervalo](../03-selecao.md#validar-um-valor-dentro-e-fora-de-um-intervalo).
 
-## Exercício 6: O erro de cada programa
+## Exercício 7: O erro de cada programa
 
 Três colegas escreveram programas com decisões, e nenhum dá o resultado esperado. Para cada um, diz que tipo de erro é, de sintaxe, de execução ou de lógica, qual é a causa e como se corrige.
 
@@ -151,7 +165,7 @@ Resposta inválida.
 
 Programa C. Devia dizer `Perdeste.` com a vida a 0, `Estás bem.` acima de 50 e `Cuidado.` nos outros casos. Não chegou a perguntar nada.
 
-```python fragment programa C do exercício 6, para analisar
+```python fragment programa C do exercício 7, para analisar
 # vida.py: diz o estado da barra de vida do jogador, de 0 a 100.
 vida = int(input("Vida (0 a 100)? "))
 if vida > 50:
@@ -178,7 +192,7 @@ Lê a última linha da mensagem e traduz as palavras. Nos programas que não tê
 
 </details>
 
-## Exercício 7: A Liga Pokémon
+## Exercício 8: A Liga Pokémon
 
 A Liga Pokémon é o último desafio do jogo. As medalhas ganham-se nos ginásios das várias regiões. Para entrares, precisas de pelo menos 8 e da equipa completa. Quando não podes entrar, o programa diz o que te falta.
 
@@ -226,11 +240,12 @@ Escreve o programa `numero_pokedex.py`, que pergunta o código e escreve o tipo 
 ## Critérios de conclusão
 
 - O `notificacoes.py` escreve a frase certa nos quatro casos do enunciado.
+- O `comparar_niveis.py` escreve a frase certa nos três casos do enunciado.
 - O `estrelas_tempo.py` dá o resultado certo nos oito casos do enunciado.
 - O `elevador.py` aceita os pisos de -2 a 6 e recusa o -3 e o 7.
 - O `escalada.py` dá o resultado certo nos sete casos do enunciado.
 - O `liga.py` dá a frase certa nos cinco casos do enunciado.
 - O `respostas-03.md` tem uma frase para cada linha do exercício 1 em que falhaste.
-- Tem também, para cada programa do exercício 6, o tipo de erro, a causa e a correção.
+- Tem também, para cada programa do exercício 7, o tipo de erro, a causa e a correção.
 
 ![Rodapé](../../imagens/rodape.png)

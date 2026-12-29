@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Funções e procedimentos
 
-Praticas as funções que devolvem um valor com `return`, os procedimentos, a docstring e as linhas de teste. Os exercícios 1 a 8 são obrigatórios. Os ficheiros ficam na tua pasta `lp-python`, e as respostas por palavras vão em comentários, nos próprios ficheiros. Cada função que escreveres leva a sua docstring. As que devolvem um valor levam também linhas de teste, que desligas com `#` quando batem certo. Para rever: o [guia do tema](../06-funcoes-e-procedimentos.md) e o [laboratório](../laboratorios/06-funcoes-e-procedimentos-laboratorio.md).
+Praticas as funções que devolvem um valor com `return`, os procedimentos, a docstring e as linhas de teste. Os exercícios 1 a 10 são obrigatórios. Os ficheiros ficam na tua pasta `lp-python`, e as respostas por palavras vão em comentários, nos próprios ficheiros. Cada função que escreveres leva a sua docstring. As que devolvem um valor levam também linhas de teste, que desligas com `#` quando batem certo. Para rever: o [guia do tema](../06-funcoes-e-procedimentos.md) e o [laboratório](../laboratorios/06-funcoes-e-procedimentos-laboratorio.md).
 
 ## Exercício 1: O combate
 
@@ -162,7 +162,15 @@ Na parte principal, experimenta `print(mostrar_custo(3))`. O que aparece por bai
 
 </details>
 
-## Exercício 6: O primeiro mais forte
+## Exercício 6: Os Pokémon desmaiados
+
+Um Pokémon com a vida a 0 está desmaiado, e não pode combater. Escreve o programa `desmaiados.py`, com uma função `desmaiados(vidas)`, que recebe a lista com a vida de cada Pokémon e devolve quantos estão desmaiados. Com `[40, 0, 25, 0]`, devolve 2. Com `[]`, devolve 0.
+
+A parte principal escreve o resultado da primeira lista: `Desmaiados: 2`.
+
+Rever: [O `return` devolve um valor a quem chamou](../06-funcoes-e-procedimentos.md#o-return-devolve-um-valor-a-quem-chamou) e [Percorrer a lista pelo valor, com `for`](../05-ciclo-for-e-listas-simples.md#percorrer-a-lista-pelo-valor-com-for).
+
+## Exercício 7: O primeiro mais forte
 
 Num jogo de Pokémon, um ginásio é um sítio onde enfrentas vários treinadores seguidos, e cada um combate com um Pokémon. Esta lista tem o nível do Pokémon de cada treinador, pela ordem em que os enfrentas:
 
@@ -181,7 +189,7 @@ Com a lista `[8, 12, 25]`, a segunda linha passa a ser `Com o Eevee: nenhum trei
 
 Rever: [O `return` termina a função](../06-funcoes-e-procedimentos.md#o-return-termina-a-função).
 
-## Exercício 7: A sala de cinema
+## Exercício 8: A sala de cinema
 
 Uma sala de cinema guarda-se numa tabela, com uma linha por fila. Um `"."` é um lugar livre, e um `"X"` é um lugar ocupado:
 
@@ -193,15 +201,26 @@ sala = [
 ]
 ```
 
-Escreve o programa `cinema.py`, com duas funções:
+Escreve o programa `cinema.py`, com três funções:
 
 a) `lugares_livres(sala)` devolve quantos lugares estão livres na sala toda. Nesta sala, são 5.
 
 b) `sala_cheia(sala)` devolve `True` se já não houver nenhum lugar livre, e `False` se ainda houver.
 
-Com esta sala, o programa escreve `Lugares livres: 5`. Com uma sala sem lugares livres, escreve só `Sala cheia.`. As linhas de teste das duas funções incluem uma sala cheia e uma sala com um só lugar, livre.
+c) `esta_livre(sala, fila, lugar)` recebe o índice de uma fila e o de um lugar. Devolve `True` se esse lugar existir e estiver livre, e `False` se estiver ocupado ou se não existir.
 
-Rever: [Percorrer uma lista de listas: um `for` dentro de outro](../05-ciclo-for-e-listas-simples.md#percorrer-uma-lista-de-listas-um-for-dentro-de-outro) e [As funções calculam, e a parte principal escreve](../06-funcoes-e-procedimentos.md#as-funções-calculam-e-a-parte-principal-escreve).
+Com esta sala, o programa escreve `Lugares livres: 5`. Com uma sala sem lugares livres, escreve só `Sala cheia.`. As linhas de teste das duas primeiras funções incluem uma sala cheia e uma sala com um só lugar, livre. As da terceira usam a sala de cima, e por isso a `sala` escreve-se antes delas:
+
+| Chamada | Esperado |
+| --- | --- |
+| `esta_livre(sala, 0, 0)` | `True` |
+| `esta_livre(sala, 1, 2)` | `False` |
+| `esta_livre(sala, 3, 0)` | `False` |
+| `esta_livre(sala, 0, 4)` | `False` |
+| `esta_livre(sala, -1, 0)` | `False` |
+| `esta_livre(sala, 0, -1)` | `False` |
+
+Rever: [Percorrer uma lista de listas: um `for` dentro de outro](../05-ciclo-for-e-listas-simples.md#percorrer-uma-lista-de-listas-um-for-dentro-de-outro) e [Uma função que devolve `True` ou `False`](../06-funcoes-e-procedimentos.md#uma-função-que-devolve-true-ou-false). Para a alínea c): [Listas de listas: uma tabela numa só variável](../05-ciclo-for-e-listas-simples.md#listas-de-listas-uma-tabela-numa-só-variável) e [O índice é a posição de cada elemento](../05-ciclo-for-e-listas-simples.md#o-índice-é-a-posição-de-cada-elemento).
 
 <details>
 <summary>Pista</summary>
@@ -210,7 +229,7 @@ Um ciclo passa por cada fila, e outro, dentro dele, passa por cada lugar dessa f
 
 </details>
 
-## Exercício 8: O torneio de dardos
+## Exercício 9: O torneio de dardos
 
 Este programa mostra os pontos de três jogadores num torneio de dardos. Cada lista tem os pontos de cada lançamento, e acertar no centro do alvo vale 50. O programa funciona, mas repete as mesmas contas para cada jogador:
 
@@ -255,7 +274,7 @@ Raio: 150 pontos, 3 no centro
 Cometa: 0 pontos, 0 no centro
 ```
 
-Copia-o para o ficheiro `dardos.py` e reescreve-o com funções, sem nenhum ciclo na parte principal. O ecrã tem de continuar igual, letra a letra. Depois, junta um quarto jogador, o Trovão, com os lançamentos `[5, 50, 20]`, que acrescenta a linha `Trovão: 75 pontos, 1 no centro`.
+Copia-o para o ficheiro `dardos.py` e reescreve-o com funções, sem nenhum ciclo na parte principal. Uma delas é um procedimento, que escreve a linha de um jogador. O ecrã tem de continuar igual, letra a letra. Depois, junta um quarto jogador, o Trovão, com os lançamentos `[5, 50, 20]`, que acrescenta a linha `Trovão: 75 pontos, 1 no centro`.
 
 Rever: [As funções calculam, e a parte principal escreve](../06-funcoes-e-procedimentos.md#as-funções-calculam-e-a-parte-principal-escreve) e [A ordem no ficheiro: constantes, funções e parte principal](../06-funcoes-e-procedimentos.md#a-ordem-no-ficheiro-constantes-funções-e-parte-principal).
 
@@ -266,9 +285,7 @@ Começa por um só jogador: o que precisa o bloco dele de saber para escrever a 
 
 </details>
 
-## Desafios
-
-### Desafio 1: A tabela do torneio
+## Exercício 10: A tabela do torneio
 
 Os pontos de um torneio de dardos estão numa tabela, com uma linha por jogador e uma coluna por ronda:
 
@@ -280,17 +297,30 @@ torneio = [
 ]
 ```
 
-Escreve o programa `torneio_dardos.py`, com uma função `total_do_jogador(tabela, jogador)` e outra `total_da_ronda(tabela, ronda)`. Recebem o índice de uma linha ou de uma coluna e devolvem a soma dela. A parte principal mostra o total de cada jogador e de cada ronda, como `Jogador 1 fez 75 pontos` e `Ronda 1 teve 71 pontos`.
+Escreve o programa `torneio_dardos.py`, com uma função `total_do_jogador(tabela, jogador)` e outra `total_da_ronda(tabela, ronda)`. Recebem o índice de uma linha ou de uma coluna e devolvem a soma dela. A parte principal mostra o total de cada jogador e de cada ronda:
+
+```text
+Jogador 1 fez 75 pontos
+Jogador 2 fez 150 pontos
+Jogador 3 fez 51 pontos
+Ronda 1 teve 71 pontos
+Ronda 2 teve 120 pontos
+Ronda 3 teve 85 pontos
+```
+
+Experimenta-o também com o torneio `[[20, 50, 5], [1, 2, 3]]`, de dois jogadores e três rondas. Dá cinco linhas: os jogadores fazem 75 e 6 pontos, e as rondas têm 21, 52 e 8.
 
 Rever: [Listas de listas: uma tabela numa só variável](../05-ciclo-for-e-listas-simples.md#listas-de-listas-uma-tabela-numa-só-variável).
 
-### Desafio 2: As cartas repetidas
+## Desafios
+
+### Desafio 1: As cartas repetidas
 
 Num jogo de cartas, a mão é uma lista com os números das cartas. Escreve o programa `repetidos.py`, com uma função `tem_repetidos(cartas)`, que devolve `True` se algum número aparecer mais do que uma vez, e `False` se não aparecer. A função deixa de procurar assim que encontra a primeira repetida. Testa-a com `[]`, `[5]`, `[1, 2, 3]`, `[3, 7, 3]`, `[4, 9, 2, 9]` e `[8, 8]`.
 
 Rever: [O `return` termina a função](../06-funcoes-e-procedimentos.md#o-return-termina-a-função).
 
-### Desafio 3: As manobras de skate
+### Desafio 2: As manobras de skate
 
 Num jogo de skate, cada manobra de uma volta dá pontos. O programa `skate.py` devia mostrar o total da volta e o número da melhor manobra, a contar do 1, mas tem três erros, de propósito.
 
@@ -359,9 +389,11 @@ O primeiro erro não deixa o programa começar. Depois de o corrigires, a últim
 - O `montanha_russa.py` escreve as três linhas certas, e a `pode_entrar` dá o esperado com 139, 140 e 141.
 - O `medalha.py` dá a medalha certa nos dois lados de cada limite, e as linhas de teste mostram-no.
 - O `pocoes.py` diz se a compra se faz nos quatro casos, com o custo devolvido por uma função.
+- O `desmaiados.py` escreve `Desmaiados: 2`, e a função devolve 0 com a lista vazia.
 - O `ginasio_niveis.py` dá as duas linhas certas com as duas listas, e a função devolve -1 quando nenhum treinador é mais forte.
-- O `cinema.py` conta os lugares livres da sala, e escreve `Sala cheia.` quando não há nenhum.
-- O `dardos.py` escreve o mesmo ecrã com funções, sem ciclos na parte principal, e mostra também o Trovão.
+- O `cinema.py` conta os lugares livres da sala, e escreve `Sala cheia.` quando não há nenhum. A `esta_livre` dá o esperado nas seis chamadas da tabela.
+- O `dardos.py` escreve o mesmo ecrã com funções, uma delas um procedimento, sem ciclos na parte principal, e mostra também o Trovão.
+- O `torneio_dardos.py` dá o total de cada jogador e de cada ronda, nos dois torneios.
 - Cada função que escreveste tem a sua docstring, e as que devolvem um valor têm linhas de teste, desligadas com `#`.
 
 ![Rodapé](../../imagens/rodape.png)

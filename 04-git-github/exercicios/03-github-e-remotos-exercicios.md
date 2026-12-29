@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: GitHub e remotos
 
-Praticas o envio e a receção de commits, a leitura do `git status` com um remoto e os cuidados com a conta do GitHub. Os exercícios 1 a 8 são obrigatórios. Trabalha numa pasta `ficha-git-03`, em Documentos, com as respostas num ficheiro `respostas.md`, cada uma com o número e a letra. Para rever: o [guia do tema](../03-github-e-remotos.md) e o [laboratório](../laboratorios/03-github-e-remotos-laboratorio.md).
+Praticas o envio e a receção de commits, a leitura do `git status` com um remoto e os cuidados com a conta do GitHub. Os exercícios 1 a 9 são obrigatórios. Trabalha numa pasta `ficha-git-03`, em Documentos, com as respostas num ficheiro `respostas.md`, cada uma com o número e a letra. Para rever: o [guia do tema](../03-github-e-remotos.md) e o [laboratório](../laboratorios/03-github-e-remotos-laboratorio.md).
 
 ## Os dois projetos
 
@@ -86,21 +86,22 @@ Rever: [O git fetch traz os commits sem mexer nos teus ficheiros](../03-github-e
 
 ## Exercício 6: Um envio recusado
 
-Na escola, a Rita fez um commit, e o `git push` responde isto:
+Nas duas pastas dos filmes, faz com que um envio seja recusado:
+
+1. na `filmes-casa`, acrescenta um filme ao fim do `filmes.md`, faz o commit e envia-o;
+2. na `filmes`, sem trazeres nada do remoto, muda a frase do `README.md`, faz o commit e tenta enviá-lo.
+
+A resposta do segundo envio tem de ter esta linha:
 
 ```text
-To ../torneio-remoto.git
  ! [rejected]        main -> main (fetch first)
-error: failed to push some refs to '../torneio-remoto.git'
-hint: Updates were rejected because the remote contains work that you do not
-hint: have locally. This is usually caused by another repository pushing to
-hint: the same ref. If you want to integrate the remote changes, use
-hint: 'git pull' before pushing again.
 ```
 
-**a)** Explica o que aconteceu antes deste envio, para o remoto ter um commit que a escola não tem.
+Depois, resolve a recusa. No fim, a `filmes`, a `filmes-casa` e o remoto têm o filme novo e a frase nova.
 
-**b)** Depois de resolvida a recusa, quantos commits novos há no histórico da escola, em relação a antes do `git push` recusado? Explica porquê.
+**a)** Porque é que o Git recusou o envio? Que comandos usaste para resolver a recusa, e em que pasta correste cada um?
+
+**b)** Quantos commits novos ganhou o histórico da `filmes`, em relação a antes do `git push` recusado? Explica porquê.
 
 Rever: [Antes de começar, pull; no fim, push](../03-github-e-remotos.md#antes-de-começar-pull-no-fim-push).
 
@@ -151,16 +152,20 @@ Antes de cada comando, confirma no fim da linha do terminal em que pasta estás.
 
 </details>
 
-## Desafios
+## Exercício 9: As duas pontas da lista
 
-1. Nas pastas do exercício 8, escreve na `torneio` uma frase por baixo do título do `jogos.md`, e faz o commit sem enviar. Na `torneio-casa`, acrescenta um quinto jogo no fim da lista, faz o commit e envia. Faz com que as duas alterações cheguem às duas pastas e ao remoto. Cola no `respostas.md` a resposta do `git log --oneline --graph -4` e explica o desenho, comparado com o diagrama do commit de junção do guia.
+Nas pastas do exercício 8, escreve na `torneio` uma frase por baixo do título do `jogos.md`, e faz o commit sem enviar. Na `torneio-casa`, acrescenta um quinto jogo no fim da lista, faz o commit e envia. Faz com que as duas alterações cheguem às duas pastas e ao remoto.
+
+Cola no `respostas.md` a resposta do `git log --oneline --graph -4`. O `--graph` desenha à esquerda as linhas que ligam os commits: cada `*` é um commit, e o mais recente está em cima. Explica o desenho, comparado com o diagrama do commit de junção do guia.
+
+Rever: [Antes de começar, pull; no fim, push](../03-github-e-remotos.md#antes-de-começar-pull-no-fim-push).
 
 ## Critérios de conclusão
 
-- O `respostas.md` responde aos exercícios 1 a 7, cada resposta com o número e, quando a há, a letra.
-- A `filmes` e a `filmes-casa` têm o mesmo histórico, com o commit do filme que acrescentaste na `filmes-casa`, e a tag `v1.0`.
+- O `respostas.md` responde aos exercícios 1 a 9, cada resposta com o número e, quando a há, a letra.
+- A `filmes` e a `filmes-casa` têm o mesmo histórico e a tag `v1.0`. Têm também os dois filmes que acrescentaste na `filmes-casa` e a frase nova do README.
 - A `torneio`, a `torneio-casa` e a `torneio-remoto.git` estão na pasta da ficha, lado a lado, com o mesmo histórico e a tag `v1.0`.
-- O `respostas.md` tem o `git log --oneline` da `torneio` e da `torneio-casa`, como ficou no fim do exercício 8, e os comandos da tag. Se fizeste o desafio, tem também o desenho e a explicação.
+- O `respostas.md` tem o `git log --oneline` da `torneio` e da `torneio-casa`, como ficou no fim do exercício 8, e os comandos da tag. Do exercício 9, tem o desenho e a explicação.
 - Nenhum commit tem o teu email verdadeiro.
 
 ![Rodapé](../../imagens/rodape.png)

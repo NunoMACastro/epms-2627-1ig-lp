@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Decompor e documentar
 
-Praticas os dicionários, o `import`, a leitura da documentação e o menu, e treinas o plano e o contrato de dados. Os exercícios 1 a 8 são obrigatórios. Guarda os ficheiros na tua pasta `lp-python`; as respostas por palavras vão em comentários, no fim de cada ficheiro. Cada função que escreveres leva a sua docstring e as suas linhas de teste, desligadas com `#` quando batem certo. Para rever: o [guia do tema](../08-decompor-e-documentar.md) e o [laboratório](../laboratorios/08-decompor-e-documentar-laboratorio.md).
+Praticas os dicionários, o `import`, a leitura da documentação e o menu, e treinas o plano e o contrato de dados. Os exercícios 1 a 9 são obrigatórios. Guarda os ficheiros na tua pasta `lp-python`; as respostas por palavras vão em comentários, no fim de cada ficheiro. Cada função que escreveres leva a sua docstring e as suas linhas de teste, desligadas com `#` quando batem certo. Para rever: o [guia do tema](../08-decompor-e-documentar.md) e o [laboratório](../laboratorios/08-decompor-e-documentar-laboratorio.md).
 
 ## Exercício 1: A vida da equipa
 
@@ -146,7 +146,24 @@ Boa sorte no combate.
 
 Rever: [Perguntar se a chave existe, com `in`](../08-decompor-e-documentar.md#perguntar-se-a-chave-existe-com-in) e [Usar o que o Python já tem, com `import`](../08-decompor-e-documentar.md#usar-o-que-o-python-já-tem-com-import).
 
-## Exercício 8: O plano do treinador
+## Exercício 8: O plano das músicas
+
+Queremos um programa que guarda quantas vezes ouviste cada música, como `Estrelas` com 12 e `Verão` com 3. O nome não se repete, e o número de vezes nunca é negativo. As músicas são sempre as mesmas.
+
+Deves poder:
+
+- ver quantas vezes ouviste uma música;
+- somar 1 às vezes de uma música, quando a voltas a ouvir.
+
+O programa recusa, e nada muda:
+
+- uma música que não está guardada.
+
+No ficheiro `musicas.py`, escreve só o topo do programa: o comentário que diz o que ele faz, o plano e o contrato de dados. No plano, cada requisito tem quem o faz e um teste. Ainda não escreves código.
+
+Rever: [Um requisito, uma função: o plano](../08-decompor-e-documentar.md#um-requisito-uma-função-o-plano) e [O contrato de dados diz o que o programa guarda](../08-decompor-e-documentar.md#o-contrato-de-dados-diz-o-que-o-programa-guarda).
+
+## Exercício 9: O plano do treinador
 
 Lê o enunciado de um programa.
 
@@ -195,7 +212,7 @@ Conta primeiro os requisitos: cada coisa de "Deves poder" e cada recusa é um. D
 
 1. As evoluções. Evoluir é passar a outro Pokémon, mais forte. Este dicionário diz a que Pokémon passa cada um: `{"Charmander": "Charmeleon", "Charmeleon": "Charizard", "Pichu": "Pikachu", "Pikachu": "Raichu"}`. Um Pokémon que não é chave do dicionário já não evolui. Escreve a função `evolucoes_que_faltam(evolucoes, pokemon)`, que devolve quantas evoluções ainda pode ter. Com o dicionário do exemplo, o `Charmander` tem 2, o `Pikachu` tem 1, e o `Charizard` e o `Snorlax` têm 0. Num comentário, diz o que acontecia com o dicionário `{"a": "b", "b": "a"}`.
 
-2. O treinador a funcionar. Constrói o programa do treinador a partir do teu plano do exercício 8, com as funções, as linhas de teste e o menu. No fim, confirma que cada requisito do plano tem o seu teste a passar.
+2. O treinador a funcionar. Constrói o programa do treinador a partir do teu plano do exercício 9, com as funções, as linhas de teste e o menu. No fim, confirma que cada requisito do plano tem o seu teste a passar.
 
 ## Critérios de conclusão
 
@@ -204,6 +221,7 @@ Conta primeiro os requisitos: cada coisa de "Deves poder" e cada recusa é um. D
 - O `mensagens.py` escreve um grupo por linha e o total, também depois de juntares os primos.
 - O menu do `shiny.py` conta os encontros, recusa o `x` e acaba com `0`, também logo à primeira.
 - O `curar.py` junta 10 à vida em falta do Pokémon pedido, recusa o `Eevee` e mostra as poções certas de cada um.
+- O `musicas.py` tem o plano dos três requisitos, cada um com quem o faz e um teste, e o contrato de dados.
 - O `treinador.py` tem o plano, com um teste para cada requisito, e o contrato de dados.
 
 ![Rodapé](../../imagens/rodape.png)

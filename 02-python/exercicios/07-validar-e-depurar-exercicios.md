@@ -109,9 +109,9 @@ def volume_valido(texto):
         return False
 ```
 
-Copia a função para o ficheiro `definicoes.py`. A partir da docstring, escreve as linhas de teste: um caso normal, os três casos de cada limite e três inválidos de tipos diferentes. Corre-as, encontra o erro e corrige-o, até todas baterem certo. Num comentário no fim, diz que linha de teste deu pelo erro, e porque é que as linhas com números inteiros não davam por ele.
+Copia a função para o ficheiro `definicoes.py`. A partir da docstring, escreve as linhas de teste. São um caso normal, os três casos de cada limite e três textos diferentes que não são números inteiros. Corre-as, encontra o erro e corrige-o, até todas baterem certo. Num comentário no fim, escreve o registo de depuração, com as cinco linhas do guia. Na verificação, em vez do depurador, usa a última linha da mensagem de erro. Diz também porque é que as linhas de teste com números inteiros não davam pelo erro.
 
-Rever: [Os casos inválidos também se testam](../07-validar-e-depurar.md#os-casos-inválidos-também-se-testam).
+Rever: [Os casos inválidos também se testam](../07-validar-e-depurar.md#os-casos-inválidos-também-se-testam) e [O registo de depuração, no fim do ficheiro](../07-validar-e-depurar.md#o-registo-de-depuração-no-fim-do-ficheiro).
 
 ## Exercício 6: Os três defeitos do aquário
 
@@ -272,7 +272,7 @@ Com 2 fichas, pergunta-te que número a pessoa poderia escrever para o ciclo aca
 - O `gelados.py` diz o preço com um número inteiro, e avisa com `três`, com `2.5` e com o Enter sem nada.
 - O `laser_tag.py` começa com as vidas escritas, ou com 3 quando a resposta não é um número inteiro.
 - O `bowling.py` só aceita as pistas de 1 a 12, e volta a perguntar com `0`, com `13` e com `a última`.
-- O `definicoes.py` tem as linhas de teste dos três tipos, todas a bater certo, e o comentário diz que linha deu pelo erro.
+- O `definicoes.py` tem as linhas de teste dos três tipos, todas a bater certo, e o registo de depuração do erro.
 - O `aquario.py` dá o esperado nos cinco casos. O comentário do fim tem o registo de depuração do defeito de lógica.
 - O `tiro_com_arco.py` faz e recusa o que o enunciado diz, nos três treinos.
 - As tuas funções têm docstring, e as que devolvem um valor têm as suas linhas de teste, desligadas.

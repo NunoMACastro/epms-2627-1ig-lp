@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Ciclo while
 
-Praticas o `while`: as voltas de um ciclo, a validação repetida, a sentinela, o contador, o acumulador e a média. Os exercícios 1 a 7 são obrigatórios. Guarda os ficheiros na tua pasta `lp-python`, e escreve as respostas que se pedem em comentários, nos próprios ficheiros. Para rever: o [guia do tema](../04-ciclo-while.md) e o [laboratório](../laboratorios/04-ciclo-while-laboratorio.md).
+Praticas o `while`: as voltas de um ciclo, a validação repetida, a sentinela, o contador, o acumulador e a média. Os exercícios 1 a 10 são obrigatórios. Guarda os ficheiros na tua pasta `lp-python`, e escreve as respostas que se pedem em comentários, nos próprios ficheiros. Para rever: o [guia do tema](../04-ciclo-while.md) e o [laboratório](../laboratorios/04-ciclo-while-laboratorio.md).
 
 ## Exercício 1: As partilhas de um vídeo
 
@@ -56,7 +56,21 @@ O número de voltas fica numa constante. Experimenta-o também com 1 volta, e co
 
 Rever: [As três peças de um ciclo](../04-ciclo-while.md#as-três-peças-de-um-ciclo).
 
-## Exercício 3: O tipo do inicial
+## Exercício 3: A palavra mágica
+
+Uma arca só abre com a palavra mágica, `abracadabra`. Escreve o programa `arca.py`, que pergunta a palavra e volta a perguntar enquanto ela não estiver certa:
+
+```text
+Palavra mágica? abre-te
+Não é essa. Palavra mágica? abracadabra
+A arca abriu.
+```
+
+Experimenta-o também com a palavra certa à primeira.
+
+Rever: [A validação repetida pede o valor outra vez](../04-ciclo-while.md#a-validação-repetida-pede-o-valor-outra-vez).
+
+## Exercício 4: O tipo do inicial
 
 Num jogo de Pokémon, começas com um Pokémon, o inicial, que pode ser do tipo fogo, água ou planta. O tipo escolhe-se com uma letra maiúscula: `F`, `A` ou `P`. Escreve o programa `tipo_inicial.py`, que pergunta o tipo. Enquanto a resposta não for uma das três letras, escreve `Tipo desconhecido. Escreve F, A ou P:` e pergunta outra vez. No fim, escreve o tipo escolhido. Com `x` e depois `A`, o ecrã fica assim:
 
@@ -77,7 +91,7 @@ Escreve primeiro a condição de uma resposta válida, como no `guardar.py` do t
 
 </details>
 
-## Exercício 4: A paragem do autocarro
+## Exercício 5: A paragem do autocarro
 
 O autocarro da escola tem 8 paragens, numeradas de 1 a 8. Escreve o programa `paragens.py`, que pergunta em que paragem queres sair, e volta a perguntar enquanto ela não existir. Depois, escreve cada paragem por onde o autocarro passa, até à tua:
 
@@ -101,7 +115,30 @@ Faz primeiro só a pergunta, e confirma que o programa recusa o 0 e o 12. As par
 
 </details>
 
-## Exercício 5: A sala de espera
+## Exercício 6: As partidas de um dia
+
+Num dia de férias, escreves quantos minutos durou cada partida que jogaste, e 0 quando paras de jogar. Escreve o programa `partidas_do_dia.py`, que mostra cada partida numa frase:
+
+```text
+Minutos da partida (0 para terminar)? 12
+Jogaste 12 minutos.
+Minutos da partida (0 para terminar)? 30
+Jogaste 30 minutos.
+Minutos da partida (0 para terminar)? 0
+Acabou o dia de jogos.
+```
+
+Experimenta-o também com o 0 logo à primeira.
+
+Rever: [Ler até à sentinela](../04-ciclo-while.md#ler-até-à-sentinela).
+
+## Exercício 7: Os minutos de jogo
+
+Acrescenta ao `partidas_do_dia.py` o total de minutos que jogaste, numa última linha. Com 12, 30 e 0, a última linha é `Minutos: 42`. Com o 0 logo à primeira, é `Minutos: 0`.
+
+Rever: [O contador e o acumulador](../04-ciclo-while.md#o-contador-e-o-acumulador).
+
+## Exercício 8: A sala de espera
 
 Num jogo online, os jogadores esperam numa sala, e uma partida só começa com pelo menos 4 jogadores. Escreve o programa `sala_de_espera.py`, que lê o nome de cada jogador que entra, até se escrever `fim`. No fim, escreve quantos jogadores entraram. Com pelo menos 4, escreve `A partida pode começar.`; com menos, escreve quantos faltam, como `Jogadores em falta: 3`. Com cinco jogadores, o ecrã fica assim:
 
@@ -127,7 +164,7 @@ Se o programa parar com `ValueError`, lê na última linha o que o `int` recebeu
 
 </details>
 
-## Exercício 6: Subir de nível
+## Exercício 9: Subir de nível
 
 Para subir ao nível seguinte, o teu Pokémon precisa de 100 pontos de experiência, que ganha em combates. Cada combate dá pelo menos 1 ponto. Escreve o programa `experiencia.py`, que pergunta os pontos de cada combate e os soma, até a soma chegar aos 100. No fim, escreve `Subiu de nível.`, quantos combates fez e com quantos pontos ficou. Com 40, 35 e 30, o ecrã fica assim:
 
@@ -151,7 +188,7 @@ Aqui não há sentinela: ninguém escreve um valor para acabar. Pensa nas três 
 
 </details>
 
-## Exercício 7: A visita ao jardim zoológico
+## Exercício 10: A visita ao jardim zoológico
 
 No jardim zoológico, quem tem menos de 12 anos conta como criança. Escreve o programa `zoo.py`, que lê a idade de cada pessoa de um grupo, até se escrever -1. No fim, escreve quantas pessoas entraram, quantas são crianças e a média das idades:
 
@@ -265,8 +302,10 @@ Começa pelo erro que dá mensagem. Nos outros, compara o ecrã com o esperado, 
 
 - O `partilhas.py` tem a tabela prevista num comentário, igual à observada, e o segundo comentário diz o que acontece com 60 partilhas.
 - O `carrossel.py` escreve uma linha por volta, com 5, com 1 e com 0 voltas.
+- O `arca.py` volta a perguntar até a palavra estar certa.
 - O `tipo_inicial.py` aceita só `F`, `A` e `P`, e dá o ecrã certo nos três casos do enunciado.
 - O `paragens.py` só aceita uma paragem de 1 a 8, e escreve todas até à tua, nos quatro casos.
+- O `partidas_do_dia.py` escreve uma frase por partida e, no fim, o total de minutos, também com o 0 logo à primeira.
 - O `sala_de_espera.py` dá o resultado certo nos quatro casos, também com `fim` logo à primeira.
 - O `experiencia.py` dá o resultado certo nos quatro casos, e para assim que a soma chega aos 100.
 - O `zoo.py` dá o resultado certo nos três casos, também sem ninguém.
