@@ -18,19 +18,14 @@ Depois, escreve o contrato: as entradas, as saídas, as restrições e as condi�
 
 Responde a estas perguntas a lápis, na margem da folha:
 
-1. Qual é o menor e o maior número de rondas que o duelo pode ter? Quantos valores são lidos em cada ronda? Por que ordem?
-2. Que valores pode ter cada entrada? Pode aparecer um 0, um 7 ou um 2,5? Que palavras do enunciado te deixam responder a isto? O algoritmo não verifica estes números: que suposição escreves nas entradas?
-3. Que números do enunciado fixam os limites do jogo e nunca mudam? Como se escreve cada um desses valores no pseudocódigo?
-4. O que é que o algoritmo escreve em cada ronda jogada? E o que escreve uma vez, no fim do duelo?
-5. Que situações diferentes podem acontecer numa ronda? E no fim do duelo, quando se comparam as rondas que cada jogador ganhou?
+1. Que valores pode ter cada entrada? O algoritmo não os verifica: que suposição escreves nas entradas?
+2. Que números do enunciado fixam os limites do jogo e nunca mudam? Como escreves cada um no pseudocódigo?
 
 ### O que o enunciado não diz
 
-A pergunta 5 leva-te a uma situação de que o enunciado não fala. Pensa em todos os finais possíveis, contando as rondas ganhas de cada um. Há algum para o qual a última frase do enunciado não diga o que escrever? Rever: [Instruções ambíguas](../01-do-problema-ao-algoritmo.md#instruções-ambíguas).
+Pensa em todos os finais possíveis do duelo, contando as rondas ganhas de cada jogador. Para um deles, a última frase do enunciado não diz o que escrever. Rever: [Instruções ambíguas](../01-do-problema-ao-algoritmo.md#instruções-ambíguas).
 
-6. Que final é esse, e o que diz o enunciado sobre ele?
-7. Que decisões possíveis vês? Para cada uma, pensa em duas coisas: é justa para os dois jogadores? Obriga a mudar alguma coisa que o enunciado fixou, como o máximo de rondas?
-8. Porque é que esta decisão tem de ficar escrita já, no passo 1, e não depois de o algoritmo estar feito?
+3. Que final é esse, e o que decides que o algoritmo escreve? A decisão tem de ser justa para os dois jogadores. Não pode mudar o que o enunciado fixou, como o máximo de rondas.
 
 Antes de passares ao passo seguinte: o contrato tem as quatro partes, a suposição nas entradas e a decisão numa linha "Decisão:".
 
@@ -51,13 +46,9 @@ Cada caso diz o seu tipo: normal, de fronteira ou inválido. Rever: [Casos norma
 
 Responde antes de escreveres os casos:
 
-1. Numa ronda, que pares estão no limite entre ganhar e perder a ronda, e quais ficam a um ponto dele?
-2. No fim do duelo, que resultado em rondas ganhas está no limite entre um vencedor e o outro? Qual é a menor diferença de rondas ganhas com que um jogador ainda ganha o duelo?
-3. O duelo não pode acabar sem se jogar nenhuma ronda. Há algum duelo em que nenhum jogador chega a ganhar uma ronda? O que esperas que o algoritmo escreva nesse duelo?
-4. Consegues escrever o resultado esperado de um duelo em que os dois ganharam o mesmo número de rondas sem a decisão do passo 1? Porquê?
-5. Que pares preparados ficam por ler quando um jogador chega à terceira vitória? Como verificas que o algoritmo não joga uma ronda a mais?
-6. Se ninguém chegar a três vitórias nas cinco rondas, como se decide o vencedor? Pode alguém ganhar com menos de três?
-7. Cada mensagem do enunciado aparece no resultado esperado de pelo menos um caso? E a mensagem da decisão do passo 1, se ela criar uma?
+1. Numa ronda, que pares estão no limite entre ganhar e perder, e quais ficam a um ponto dele?
+2. Que casos mostram que o algoritmo para à terceira vitória, sem ler mais nenhum par?
+3. Se ninguém chegar a três vitórias nas cinco rondas, como se decide o duelo? Que casos escolhes para o mostrar?
 
 Antes de passares ao passo seguinte: a tabela tem paragens à terceira vitória para os dois jogadores e casos que chegam à quinta ronda.
 
@@ -75,15 +66,9 @@ As palavras que sublinhaste no passo 1 dizem o que vai para cada parte. Rever: [
 
 Antes de cada decisão, responde à pergunta que lhe diz respeito. Rever: [Escolher entre Enquanto e Para](../04-repeticao-e-padroes.md#escolher-entre-enquanto-e-para), [Um ciclo com duas maneiras de acabar](../04-repeticao-e-padroes.md#um-ciclo-com-duas-maneiras-de-acabar) e [O contrário de um intervalo](../03-decisoes-e-validacao.md#o-contrário-de-um-intervalo).
 
-1. `Enquanto` ou `Para`? Sabe-se o número exato de rondas ou apenas o máximo? Em que situações deve o ciclo continuar?
-2. O que acontece em cada ronda, e por que ordem? Que linha faz passar à ronda seguinte, e onde fica? Escreve as ações por palavras, antes de pensares em pseudocódigo.
-3. Para decidir, no fim, quem ganhou o duelo, o que é que o algoritmo tem de ir guardando ao longo das rondas? Que padrão do guia 04 é este?
-4. Além do número da ronda, quantas variáveis dessas são precisas? O enunciado manda escrever quantas rondas ficaram empatadas? Uma variável que é atualizada e nunca é usada faz falta? Decide e justifica.
-5. Onde nasce cada uma dessas variáveis, antes do ciclo ou dentro dele? A condição do ciclo precisa desses valores? E se eles voltarem a zero em cada ronda?
-6. Os números escolhidos aparecem pela primeira vez dentro do ciclo. Em que linha levam o tipo? Quantas vezes pode essa linha executar-se?
-7. Dentro do ciclo, a ronda tem três resultados possíveis. Por que ordem fazes as perguntas, e qual dos três fica no `Senão`? Precisas de escrever a condição desse último, ou o `Senão` chega? Porquê?
-8. Onde fica a decisão do duelo, dentro do ciclo ou depois dele? O que aparecia no ecrã se ficasse no sítio errado?
-9. Se a decisão do passo 1 criou uma mensagem nova, que ramo do `Se` do fim a escreve?
+1. `Enquanto` ou `Para`? Em que situações deve o ciclo continuar?
+2. Que variáveis guardam o que é preciso para decidir, no fim, quem ganhou? Nascem antes do ciclo ou dentro dele?
+3. Por que ordem perguntas pelos três resultados de uma ronda, e qual deles fica no `Senão`?
 
 Antes de passares ao passo seguinte, olha para o algoritmo, e não para a tabela. Há algum ramo de um `Se` por onde nenhum caso passa? É a pergunta da coluna "Com o algoritmo escrito", em [Duas maneiras de escolher casos](../05-testar-depurar-e-melhorar.md#duas-maneiras-de-escolher-casos). Se houver, acrescenta um caso que passe por ele, com o resultado esperado calculado pelo enunciado.
 
@@ -97,16 +82,12 @@ Faz, na tua folha, a tabela de iterações de um dos casos, com uma linha por ca
 
 Na condição, escreve os valores no lugar das variáveis e o resultado. Em "Durante a iteração", escreve o que é lido, que condição da ronda dá `true`, que mensagem aparece e que contador muda.
 
-Responde a estas perguntas à medida que a tabela avança:
+Responde antes de escreveres a primeira linha:
 
-1. Se só pudesses fazer a tabela de iterações de um dos casos, qual escolhias? Porquê esse?
-2. Para o caso escolhido, quantas rondas vão ser jogadas? Quantas linhas terá a tabela, contando o último teste, que dá `false`?
-3. Na primeira linha, que valores têm as colunas dos números escolhidos? Porquê?
-4. Depois de uma ronda empatada, que colunas mudam na linha seguinte, e quais ficam iguais?
-5. Na última linha, que parte da condição faz o ciclo parar? Quanto vale o número da ronda nesse momento?
-6. Depois da última linha, que instruções são executadas, e que mensagem aparece no fim? Bate certo com o resultado esperado que escreveste no passo 2?
+1. Que caso escolhes para esta tabela, e porquê esse?
+2. Quantas linhas vai ter a tabela, contando o último teste, que dá `false`?
 
-Antes de passares ao passo seguinte: a tabela tem a linha do último teste, o que dá `false` e faz sair do ciclo.
+Antes de passares ao passo seguinte: a tabela tem a linha do último teste, o que dá `false` e faz sair do ciclo. Compara a mensagem do fim com o resultado esperado do passo 2.
 
 ## Passo 5: executar os outros casos e completar a tabela
 
@@ -116,9 +97,8 @@ Preenche, caso a caso, as colunas "Resultado obtido" e "Passou?".
 
 Responde a estas perguntas:
 
-1. Se um caso falhar, onde pode estar o erro? Há dois sítios possíveis.
-2. Se descobrires que um resultado esperado estava mal calculado, podes corrigi-lo? De onde tem de vir o valor novo: do enunciado ou do resultado obtido?
-3. Todos os casos passarem prova que o algoritmo está certo? Qual dos teus casos apanharia mais erros, se o algoritmo os tivesse, e porquê?
+1. Se um caso falhar, o erro está no algoritmo ou no resultado esperado? Se for no esperado, de onde vem o valor novo?
+2. Qual dos teus casos apanharia mais erros, se o algoritmo os tivesse, e porquê?
 
 Antes de passares ao passo seguinte: todos os casos têm o resultado obtido e a coluna "Passou?" preenchida.
 
@@ -136,9 +116,8 @@ Depura o erro com o método do guia 05, e escreve o registo de depuração, uma 
 
 Antes da correção, pensa nisto:
 
-1. Dos erros de [Quatro erros que vais encontrar muitas vezes](../05-testar-depurar-e-melhorar.md#quatro-erros-que-vais-encontrar-muitas-vezes), qual te parece mais provável num algoritmo como este? Que caso da tabela o apanhava?
-2. Como simplificas um caso, até chegares ao caso mínimo, sem desrespeitar as regras de quando o duelo acaba?
-3. A correção que vais escrever explica porque é que o valor ficou errado, ou só o acerta no fim?
+1. Como simplificas o caso que falhou, até chegares ao caso mínimo, sem desrespeitar as regras de quando o duelo acaba?
+2. A correção que vais escrever tira a causa do erro, ou só acerta o valor no fim?
 
 ## Antes de terminares
 
