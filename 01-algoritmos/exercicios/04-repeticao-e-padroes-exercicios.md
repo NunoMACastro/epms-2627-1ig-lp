@@ -136,7 +136,7 @@ Enquanto nivel <= 3
     vida = vida + 10
 ```
 
-Explica porquê, numa frase, e corrige-o acrescentando uma só linha.
+Corrige-o, acrescentando uma só linha.
 
 Rever: [O Para com as três peças à vista](../04-repeticao-e-padroes.md#o-para-com-as-três-peças-à-vista) e [O ciclo que nunca acaba](../04-repeticao-e-padroes.md#o-ciclo-que-nunca-acaba).
 

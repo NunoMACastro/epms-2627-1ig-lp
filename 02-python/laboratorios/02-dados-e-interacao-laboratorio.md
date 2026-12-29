@@ -92,7 +92,7 @@ O `doces.py` mostra os Pidgey, as Poké Balls e as poções, com os valores guar
 
 Experimentas na consola do Python, sem criar ficheiros. Cada valor tem um tipo, e o tipo muda o resultado das contas. Rever: [Os tipos dos valores e as contas](../02-dados-e-interacao.md#os-tipos-dos-valores-e-as-contas).
 
-1. Entra na consola, onde experimentas uma linha de cada vez. No terminal, escreve só o teu comando, sem nome de ficheiro. O que deves ver: a versão do Python e, numa linha à parte, `>>>`.
+1. Entra na consola. O que deves ver: a versão do Python e, numa linha à parte, `>>>`.
 
 2. Confirma o tipo de três valores. Escreve cada linha a seguir ao `>>>`, sem o `>>>`, que é o Python que o põe. O que deves ver:
 
@@ -322,7 +322,7 @@ Corres o programa com quatro casos e comparas o resultado com o que calculaste a
    Doces que sobram: 0
    ```
 
-3. Se algum caso não der o que calculaste, depura com método. Num comentário no fim do `doces.py`, escreve o caso, o esperado, o obtido e a tua hipótese. Corrige só a causa e corre outra vez os quatro casos, e não só o que falhou.
+3. Se algum caso não der o que calculaste, depura com método. Rever: [Depurar com método, agora no computador](../01-do-algoritmo-ao-programa.md#depurar-com-método-agora-no-computador). Corrige só a causa e corre outra vez os quatro casos, e não só o que falhou. Num comentário no fim do `doces.py`, escreve as três linhas sobre o erro: o caso, a causa e o que mudaste.
 
 ### Paragem 5
 
@@ -332,7 +332,7 @@ Os quatro casos da tabela passaram.
 
 1. Guardaste o ficheiro? O Python corre o que está guardado no disco.
 2. Estás na pasta certa? O texto antes do cursor tem de acabar em `lp-python`. Se não acabar, abre um terminal novo.
-3. Estás na consola do Python sem quereres? Se a linha começa por `>>>`, escreve `exit()` e carrega em Enter.
+3. Estás na consola do Python sem quereres? Se a linha começa por `>>>`, escreve `exit()` e carrega em Enter. Não te lembras de como se entra? Vê a [fase 2 do laboratório 01](01-do-algoritmo-ao-programa-laboratorio.md#fase-2-a-consola-do-python).
 4. Não te lembras de como se cria o `doces.py` ou se abre o terminal? Vê a [fase 1 do laboratório 01](01-do-algoritmo-ao-programa-laboratorio.md#fase-1-correr-um-programa).
 5. O programa parou e não volta ao terminal? Está à espera que escrevas um valor, depois da pergunta.
 6. A mensagem é diferente da deste laboratório? As mensagens aqui são as do Python 3.14. Noutra versão, as palavras podem mudar, mas o nome do erro antes dos dois pontos é o mesmo. O caminho do ficheiro, na linha com `File`, é outro em cada computador.

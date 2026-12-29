@@ -36,7 +36,7 @@ Este laboratório começa um programa novo, e não precisa do `doces.py`.
 
 Experimentas comparações na consola, sem criar ficheiros. Uma comparação é uma pergunta de sim ou não, e responde `True` ou `False`. Rever: [As comparações dão `True` ou `False`](../03-selecao.md#as-comparações-dão-true-ou-false).
 
-1. Entra na consola: no terminal, escreve só o teu comando. O que deves ver: a versão do Python e `>>>`.
+1. Entra na consola. O que deves ver: a versão do Python e `>>>`.
 
 2. Guarda um valor e faz duas perguntas. Escreve cada linha a seguir ao `>>>`. O que deves ver:
 
@@ -346,7 +346,7 @@ O diagrama mostra as quatro zonas dos pedidos, e de onde vem cada limite.
 
    Um pedido do meio, como o 2, dava o resultado certo mesmo com os erros que provocaste nas fases 3 e 5. O `<` no lugar do `<=` só se nota com 3 Pidgey, e o `and` no lugar do `or` nota-se com 0 e com 6.
 
-3. Se um caso falhar, depura com método. Rever: [Depurar com método, agora no computador](../01-do-algoritmo-ao-programa.md#depurar-com-método-agora-no-computador). Num comentário no fim do `evoluir.py`, escreve o caso, o esperado, o obtido, o tipo de erro e a tua hipótese. Corrige só a causa e volta a correr os sete casos.
+3. Se um caso falhar, depura com método. Rever: [Depurar com método, agora no computador](../01-do-algoritmo-ao-programa.md#depurar-com-método-agora-no-computador). Corrige só a causa e volta a correr os sete casos. Num comentário no fim do `evoluir.py`, escreve as três linhas sobre o erro: o caso, a causa e o que mudaste.
 
 ### Paragem 6
 
@@ -356,7 +356,7 @@ Os sete casos da tabela passaram.
 
 1. Guardaste as alterações? Só o que está guardado corre.
 2. O terminal está em `lp-python`? O caminho antes do `>` ou do `%` tem de acabar nessa pasta.
-3. Aparece `>>>`? Estás na consola, e sais com `exit()`.
+3. Aparece `>>>`? Estás na consola, e sais com `exit()`. Para entrares, vê a [fase 2 do laboratório 01](01-do-algoritmo-ao-programa-laboratorio.md#fase-2-a-consola-do-python).
 4. O terminal não responde? O programa espera que escrevas um número, a seguir à pergunta.
 5. Falta-te criar o `evoluir.py`, e já não sabes como? Vê a [fase 1 do laboratório 01](01-do-algoritmo-ao-programa-laboratorio.md#fase-1-correr-um-programa).
 6. A tua mensagem tem outras palavras? As deste laboratório são as do Python 3.14. O nome do erro é o mesmo noutras versões, e o caminho do ficheiro muda.

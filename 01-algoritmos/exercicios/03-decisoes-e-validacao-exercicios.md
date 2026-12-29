@@ -2,9 +2,11 @@
 
 # Ficha de exercícios: Decisões e validação
 
-Praticas as condições e as seleções, desde o `Se` sozinho até um algoritmo que valida o que lê e decide. Os exercícios 1 a 13 são obrigatórios. Trabalhas em papel, e escreves os algoritmos em pseudocódigo ou em frases claras, que digam os limites e o que acontece em cada caso. Os limites podem ir em constantes ou escritos na condição. Até ao exercício 9, os valores lidos fazem sempre sentido, e não se validam. Seguir um algoritmo com vários valores é escrever uma linha por valor, com o que dá cada condição e o que aparece no ecrã. Para rever: o [guia do tema](../03-decisoes-e-validacao.md).
+Praticas as condições e as seleções, desde o `Se` sozinho até um algoritmo que valida o que lê e decide. Os exercícios 1 a 13 são obrigatórios. Trabalhas em papel, e escreves os algoritmos em pseudocódigo ou em frases claras, que digam os limites e o que acontece em cada caso. Para rever: o [guia do tema](../03-decisoes-e-validacao.md).
 
 ## Comparar e decidir
+
+Os limites podem ir em constantes ou escritos na condição. Até ao exercício 9, os valores lidos fazem sempre sentido, e não se validam.
 
 ### Exercício 1: Calcular comparações
 
@@ -33,7 +35,7 @@ Lê cada operador por palavras antes de calcular. O `<` lê-se "é menor do que"
 
 ### Exercício 2: O comboio
 
-Escreve um algoritmo que lê quantos minutos faltam para o comboio e escreve "Despacha-te" quando faltam menos de 10. Com 10 ou mais, não escreve nada. Segue-o com 9, 10 e 11.
+Escreve um algoritmo que lê quantos minutos faltam para o comboio e escreve "Despacha-te" quando faltam menos de 10. Com 10 ou mais, não escreve nada. Segue-o com 9, 10 e 11: escreve uma linha por valor, com o que dá cada condição e o que aparece no ecrã.
 
 Rever: [Seleção simples](../03-decisoes-e-validacao.md#seleção-simples).
 

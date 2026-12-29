@@ -828,7 +828,7 @@ O topo diz o que o programa faz e guarda, e o `import` e as constantes vêm logo
 
 Lês na consola do Python a documentação do `math.ceil` e, no editor, a das tuas funções. Rever: [Ler a documentação de uma função](../08-decompor-e-documentar.md#ler-a-documentação-de-uma-função).
 
-1. Abre a consola do Python: no terminal, escreve só `python`. O que deves ver: a versão do Python e, por baixo, o sinal `>>>`.
+1. Entra na consola do Python. O que deves ver: a versão do Python e, por baixo, o sinal `>>>`.
 
 2. Traz o módulo e pede a documentação do `ceil`. Escreve uma linha de cada vez:
 
@@ -901,11 +901,11 @@ A condição do `while` tem de ser `opcao != "0"`, com o 0 entre aspas. Se preci
 
 ### Aparecem linhas com `esperado` antes do menu
 
-Ficou uma linha de teste ligada. Desliga-a: seleciona as linhas com `esperado` e escolhe `Toggle Line Comment`, no menu Edit.
+Ficou uma linha de teste ligada. Desliga as linhas que têm `esperado`. Rever: [Testar cada função sozinha](../06-funcoes-e-procedimentos.md#testar-cada-função-sozinha).
 
 ### A consola mostra `>>>`, e o `python colecao.py` dá `SyntaxError`
 
-Estás dentro da consola do Python. Sai com `exit()` e escreve o comando outra vez.
+Estás dentro da consola do Python. Sai com `exit()` e escreve o comando outra vez. A consola explica-se na [fase 2 do laboratório 01](01-do-algoritmo-ao-programa-laboratorio.md#fase-2-a-consola-do-python).
 
 ## Desafios
 

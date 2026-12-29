@@ -231,9 +231,9 @@ Antes de pensares nos números, decide o que é uma resposta que serve. O `fim` 
 
 ## Desafios
 
-### Desafio 1: O tempo da volta
+### Desafio 1: Os 100 metros
 
-Num jogo de atletismo, o tempo de uma volta à pista escreve-se em segundos, com casas decimais, como `12.5`. O recorde é 12.5 segundos. Escreve o programa `volta.py`, que pergunta o tempo da volta até ele ser um número maior do que 0. Depois, escreve `Novo recorde!`, `Igualaste o recorde.` ou `Não bateste o recorde.`. Testa-o com `12,5`, `0`, `-3` e `doze`, que fazem perguntar outra vez, e com `12.4`, `12.5`, `13` e `0.1`, um em cada corrida.
+Num jogo de atletismo, o tempo de uma corrida de 100 metros escreve-se em segundos, com casas decimais, como `12.5`. O recorde é 12.5 segundos. Escreve o programa `cem_metros.py`, que pergunta o tempo da corrida até ele ser um número maior do que 0. Depois, escreve `Novo recorde!`, `Igualaste o recorde.` ou `Não bateste o recorde.`. Testa-o com `12,5`, `0`, `-3` e `doze`, que fazem perguntar outra vez, e com `12.4`, `12.5`, `13` e `0.1`, um de cada vez.
 
 Rever: [Converter um texto num número](../02-dados-e-interacao.md#converter-um-texto-num-número).
 

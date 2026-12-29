@@ -732,7 +732,7 @@ Quer dizer "o `None` não tem o método `append`". O `append` escreve-se sozinho
 
 ## O que vem a seguir
 
-No tema seguinte, Funções e procedimentos, dás um nome a partes do programa, como somar uma lista, para as usares sempre que precisares.
+No tema seguinte, [Funções e procedimentos](06-funcoes-e-procedimentos.md), dás um nome a partes do programa, como somar uma lista, para as usares sempre que precisares.
 
 ## Para saber mais
 

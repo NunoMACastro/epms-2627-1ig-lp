@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Ciclo for e listas simples
 
-Praticas as listas, o `for` pelo valor e pelo índice, o `range`, o `append` e a pesquisa com `break`. Praticas também as listas de listas, o `continue` e o `in`. Os exercícios 1 a 9 são obrigatórios. Guarda os ficheiros na tua pasta `lp-python`, e escreve as respostas por palavras em comentários, nos próprios ficheiros. Para rever: o [guia do tema](../05-ciclo-for-e-listas-simples.md) e o [laboratório](../laboratorios/05-ciclo-for-e-listas-simples-laboratorio.md).
+Praticas as listas, o `for` pelo valor e pelo índice, o `range`, o `append` e a pesquisa com `break`. Praticas também as listas de listas e, no desafio 3, o `continue` e o `in`. Os exercícios 1 a 9 são obrigatórios. Guarda os ficheiros na tua pasta `lp-python`, e escreve as respostas por palavras em comentários, nos próprios ficheiros. Para rever: o [guia do tema](../05-ciclo-for-e-listas-simples.md) e o [laboratório](../laboratorios/05-ciclo-for-e-listas-simples-laboratorio.md).
 
 ## Exercício 1: A equipa
 

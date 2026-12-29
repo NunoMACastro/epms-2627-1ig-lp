@@ -424,7 +424,7 @@ TypeError: '>=' not supported between instances of 'str' and 'int'
 
 ## O que vem a seguir
 
-No tema seguinte, Ciclo while, o programa passa a repetir instruções, por exemplo para voltar a pedir um valor até ele ser válido.
+No tema seguinte, [Ciclo while](04-ciclo-while.md), o programa passa a repetir instruções, por exemplo para voltar a pedir um valor até ele ser válido.
 
 ## Para saber mais
 

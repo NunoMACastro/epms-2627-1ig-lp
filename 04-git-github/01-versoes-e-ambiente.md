@@ -49,7 +49,7 @@ Pensa numa máquina fotográfica e num álbum partilhado na Internet. O Git é a
 
 ### O terminal recebe comandos
 
-O Git usa-se no terminal, como o Python: escreves um comando, carregas em Enter e lês a resposta. O terminal do VS Code abre-se no menu Terminal, com New Terminal, já dentro da pasta que tens aberta.
+O Git usa-se no terminal do VS Code, como o Python: escreves um comando, carregas em Enter e lês a resposta.
 
 Um comando do Git começa sempre pela palavra `git`, seguida do que queres que ele faça. Este pergunta-lhe a versão:
 

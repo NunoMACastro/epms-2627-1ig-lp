@@ -461,7 +461,7 @@ O `print` passou a fazer parte do corpo. Corrige-se encostando-o à margem, para
 
 ## O que vem a seguir
 
-No tema seguinte, Ciclo for e listas simples, guardas uma série de valores numa lista e percorre-la com o `for`.
+No tema seguinte, [Ciclo for e listas simples](05-ciclo-for-e-listas-simples.md), guardas uma série de valores numa lista e percorre-la com o `for`.
 
 ## Para saber mais
 

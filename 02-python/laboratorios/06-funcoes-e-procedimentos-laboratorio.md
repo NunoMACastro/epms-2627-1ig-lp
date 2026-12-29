@@ -800,7 +800,7 @@ O corpo da função não tem os quatro espaços. Todas as linhas do corpo, tamb�
 
 ### Aparecem as linhas de teste antes da lista
 
-Ficou uma linha de teste ligada. Seleciona as linhas que começam por `print(` e têm `esperado` e desliga-as com `Toggle Line Comment`, no menu Edit.
+Ficou uma linha de teste ligada. Desliga as linhas que têm `esperado`, como no passo 4 da [fase 3](#fase-3-testar-cada-função-sozinha).
 
 ### `TypeError: 'NoneType' object is not subscriptable` ou `None` no ecrã
 

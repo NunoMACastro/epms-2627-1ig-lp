@@ -697,7 +697,7 @@ Corre-se o programa com o botão de correr, o triângulo do canto de cima, e o d
 
 ## O que vem a seguir
 
-No tema seguinte, Decompor e documentar, planeias um programa pequeno em funções, antes de o escreveres, e guardas os dados num dicionário.
+No tema seguinte, [Decompor e documentar](08-decompor-e-documentar.md), planeias um programa pequeno em funções, antes de o escreveres, e guardas os dados num dicionário.
 
 ## Para saber mais
 

@@ -432,6 +432,37 @@ O **`UnboundLocalError`** é o erro de uma variável local usada antes de ter va
 
 Nas aulas, uma função não muda as variáveis da parte principal. Devolve um valor, e é a parte principal que o usa.
 
+### Uma lista recebida é a mesma lista
+
+Com um número, a mudança fica dentro da função. Com uma lista, não:
+
+```python
+# lista_recebida.py: o que muda na parte principal, com um número e com uma lista.
+
+
+def subir_nivel(nivel):
+    """Soma 1 ao nível que recebe, mas não o devolve."""
+    nivel += 1
+
+
+def subir_primeiro(niveis):
+    """Soma 1 ao primeiro nível da lista que recebe."""
+    niveis[0] += 1
+
+
+meu_nivel = 12
+subir_nivel(meu_nivel)
+print("O meu nível:", meu_nivel)
+
+equipa = [20, 35]
+subir_primeiro(equipa)
+print("A equipa:", equipa)
+```
+
+Aparecem `O meu nível: 12` e `A equipa: [21, 35]`. O parâmetro `nivel` é uma variável local, e a soma só muda essa. Já `niveis` não é uma cópia: é outro nome para a lista da parte principal. Quando a função muda um elemento, muda-o nessa lista. Rever: [Mudar um elemento pelo índice](05-ciclo-for-e-listas-simples.md#mudar-um-elemento-pelo-índice).
+
+Nas aulas, a regra é a mesma para as listas: a função calcula e devolve, e é a parte principal que muda a lista. Se uma lista mudar sem estares à espera, procura uma função que lhe mude um elemento.
+
 ### Uma função que devolve `True` ou `False`
 
 A função passa a responder a uma pergunta, "está abaixo do objetivo?", e é a parte principal que conta:
@@ -756,7 +787,7 @@ Com `print(total_apanhados)`, aparece uma coisa como `<function total_apanhados 
 
 ## O que vem a seguir
 
-No tema seguinte, Validar e depurar, os teus programas passam a aguentar entradas inválidas, como um texto onde se esperava um número.
+No tema seguinte, [Validar e depurar](07-validar-e-depurar.md), os teus programas passam a aguentar entradas inválidas, como um texto onde se esperava um número.
 
 ## Para saber mais
 

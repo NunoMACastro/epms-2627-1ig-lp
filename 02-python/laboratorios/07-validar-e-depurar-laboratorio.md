@@ -602,7 +602,7 @@ A função não está escrita, ou está depois da parte principal. As duas funç
 
 ### Aparecem linhas com `esperado` antes da pergunta
 
-Ficou uma linha de teste ligada. Seleciona as linhas que começam por `print(` e têm `esperado`, e desliga-as com `Toggle Line Comment`, no menu Edit.
+Ficou uma linha de teste ligada. Desliga as linhas que têm `esperado`. Rever: [Testar cada função sozinha](../06-funcoes-e-procedimentos.md#testar-cada-função-sozinha).
 
 ### O programa pede outra vez, mesmo com um número de 1 a 5
 

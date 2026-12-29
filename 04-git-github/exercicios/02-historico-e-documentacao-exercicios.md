@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Histórico e documentação
 
-Praticas a leitura do histórico, o README, as duas formas do `git diff`, o `--amend` e as tags. Os exercícios 1 a 9 são obrigatórios. Trabalha numa pasta `ficha-git-02`, em Documentos, com as respostas num ficheiro `respostas.md`, cada uma com o número e, quando a há, a letra. As respostas do Git ficam dentro de um bloco de código, para não perderem a forma. Para rever: o [guia do tema](../02-historico-e-documentacao.md) e o [laboratório](../laboratorios/02-historico-e-documentacao-laboratorio.md).
+Praticas a leitura do histórico, o README, as duas formas do `git diff`, o `--amend` e as tags. Os exercícios 1 a 9 são obrigatórios. Trabalha numa pasta `ficha-git-02`, em Documentos, com as respostas num ficheiro `respostas.md`, cada uma com o número e, quando a há, a letra. Para rever: o [guia do tema](../02-historico-e-documentacao.md) e o [laboratório](../laboratorios/02-historico-e-documentacao-laboratorio.md).
 
 ## Os dois projetos
 
@@ -112,7 +112,7 @@ Rever: [O README diz o que é o projeto e como se usa](../02-historico-e-documen
 
 Na `filmes`, acrescenta um filme ao `filmes.md` e prepara-o. A seguir, muda a frase do `README.md` e guarda o ficheiro, sem o preparares.
 
-Um comando mostra só a mudança do README, e outro só a do filme. Cola no `respostas.md` as duas respostas, cada uma com o comando por cima. Depois guarda cada alteração no seu commit.
+Um comando mostra só a mudança do README, e outro só a do filme. Cola no `respostas.md` as duas respostas, cada uma com o comando por cima e dentro de um bloco de código, para não perder a forma. Depois guarda cada alteração no seu commit.
 
 Rever: [O git diff mostra o que ainda não preparaste](../02-historico-e-documentacao.md#o-git-diff-mostra-o-que-ainda-não-preparaste).
 

@@ -352,7 +352,7 @@ graph LR
 
 O parâmetro é o nome que está no cabeçalho, e escreve-se uma vez. O argumento é o valor que esse nome recebe, e muda de chamada para chamada. Um argumento pode ser uma variável do algoritmo principal: em `mostraObjeto("Poké Balls", bolas)`, o parâmetro `quantidade` recebe o valor que `bolas` tiver nesse momento.
 
-Com a Parte 4, já podes fazer os [exercícios 9 a 11](exercicios/05-testar-depurar-e-melhorar-exercicios.md#escrever-e-usar-funções).
+Com a Parte 4, já podes fazer os [exercícios 9 e 10](exercicios/05-testar-depurar-e-melhorar-exercicios.md#escrever-e-usar-funções).
 
 ## Parte 5: Seguir e testar uma função
 
@@ -508,7 +508,7 @@ A explicação é que cada chamada executa as três linhas do bloco que substitu
 
 Esta melhoria não poupa passos ao algoritmo. Ganha-se outra coisa: a mensagem "Arranja mais" e a condição `quantidade < QUANTIDADE_MINIMA` ficam num só sítio. Uma mudança faz-se uma vez, e a tabela de casos da função testa-as para os três objetos.
 
-Com a Parte 5, já podes fazer os [exercícios 12 a 15](exercicios/05-testar-depurar-e-melhorar-exercicios.md#escrever-e-usar-funções).
+Com a Parte 5, já podes fazer os [exercícios 11 a 15](exercicios/05-testar-depurar-e-melhorar-exercicios.md#escrever-e-usar-funções).
 
 ## Exemplo guiado: as Poké Balls da mochila
 
