@@ -359,6 +359,8 @@ gh auth status
 
 O `gh auth logout` apaga do portátil o teu início de sessão. Se houver mais de uma conta no portátil, pergunta de qual sais: escolhe a tua. Depois, o `gh auth status` já não mostra a tua conta. Fecha também todas as janelas privadas do browser, para o browser esquecer o GitHub e o email.
 
+Se a rede falhar, o `gh auth logout` dá um erro, com a frase `Local credentials were kept.`. Quer dizer que a tua sessão continua no portátil. Corre `gh auth logout --no-revoke`, que sai sem precisar de rede, e confirma com o `gh auth status`.
+
 Fechar o terminal ou o VS Code não chega. Quem se esquece de sair deixa a sessão aberta a quem usar o portátil a seguir. Essa pessoa pode enviar commits para os teus repositórios, também os privados, e mudá-los. Se desconfiares que ficou aberta uma sessão tua, abre `github.com/settings/applications` numa janela privada e retira o acesso à GitHub CLI.
 
 Sair do GitHub não muda a identidade do tema 01. O nome e o email que ficam em cada commit configuraram-se na pasta do projeto. Não têm palavra-passe nem dão acesso à tua conta: só dizem quem escreveu o commit.

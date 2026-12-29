@@ -515,7 +515,7 @@ No fim do trabalho com o GitHub, sais da tua conta no terminal e confirmas que n
    gh auth logout
    ```
 
-   Se o `gh` perguntar de que conta sais, escolhe a tua.
+   Se o `gh` perguntar de que conta sais, escolhe a tua. Se aparecer um erro, vê [Se alguma coisa falhar](#se-alguma-coisa-falhar).
 
 2. Confirma que não ficou nenhuma sessão aberta:
 
@@ -585,6 +585,10 @@ O `gh` abriu o browser numa janela normal, e entraste lá na tua conta. Nessa ja
 ### O gh auth status mostra a conta de um colega
 
 Um colega esqueceu-se de sair do GitHub neste portátil, e a sessão dele ficou aberta. Chama o professor.
+
+### O gh auth logout dá um erro
+
+O `gh` não conseguiu falar com o GitHub, e a resposta tem a frase `Local credentials were kept.`: a tua sessão continua no portátil. Corre `gh auth logout --no-revoke`, que não precisa de rede. Depois confirma com o `gh auth status`: o teu nome de utilizador já não pode aparecer.
 
 ### O endereço do remoto começa por git@github.com:
 
