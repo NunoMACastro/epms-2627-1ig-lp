@@ -332,11 +332,7 @@ Se a tua mensagem de erro não for igual à de um colega, compara as versões an
 
 ## Exemplo guiado: as regras do pedra, papel, tesoura
 
-Um colega está a fazer um jogo de pedra, papel, tesoura. Pede-te o ecrã de abertura, com o nome do jogo e as regras de quem ganha.
-
-### Passo 1: Análise
-
-O programa não lê nada, e as saídas são as linhas do ecrã. O resultado esperado, escrito antes de qualquer código:
+Um colega está a fazer um jogo de pedra, papel, tesoura. Pede-te o ecrã de abertura, com o nome do jogo e as regras de quem ganha. O resultado esperado, escrito antes de qualquer código:
 
 ```text
 PEDRA, PAPEL, TESOURA
@@ -346,59 +342,18 @@ O papel embrulha a pedra.
 Se escolherem o mesmo, é empate.
 ```
 
-### Passo 2: Desenho
+O programa passou pelas cinco fases do ciclo de vida, com um erro para depurar durante os testes:
 
-Cada linha é um `Escreve:`, pela mesma ordem, numa sequência:
+| Fase | O que se fez |
+| --- | --- |
+| Análise | O programa não lê nada, e as saídas são as cinco linhas do resultado esperado |
+| Desenho | Uma sequência com um `Escreve:` por linha, pela mesma ordem |
+| Implementação | Aos bocados: primeiro o comentário e o `print` do título, que se testou logo. Depois, os `print` das regras, escritos à pressa |
+| Testes | Correu-se e comparou-se linha a linha com o esperado. Apareceram quatro linhas em vez de cinco: faltava "O papel embrulha a pedra." |
+| Testes: [depurar com método](#depurar-com-método-agora-no-computador) | Correu-se outra vez, e faltou a mesma linha, sem mensagem: é um erro de lógica. A hipótese era que faltava um `print`. Confirmou-se: o algoritmo tem cinco `Escreve:`, e o programa tinha quatro `print`. Corrigiu-se, e as cinco linhas bateram certo |
+| Manutenção | Uma semana depois, o colega mudou o jogo: ganha quem vencer duas de três jogadas. Voltou-se à análise, com mais uma linha no resultado esperado. Acrescentou-se um `print` no fim, e testaram-se outra vez as seis linhas |
 
-```text
-Escreve: "PEDRA, PAPEL, TESOURA"
-Escreve: "A pedra parte a tesoura."
-Escreve: "A tesoura corta o papel."
-Escreve: "O papel embrulha a pedra."
-Escreve: "Se escolherem o mesmo, é empate."
-```
-
-### Passo 3: Implementação
-
-Trabalha-se aos bocados. Primeiro, só o comentário e o título:
-
-```python
-# regras.py: o ecrã de abertura do pedra, papel, tesoura, com as regras de quem ganha.
-print("PEDRA, PAPEL, TESOURA")
-```
-
-Com `python regras.py`, aparece `PEDRA, PAPEL, TESOURA`, como o esperado. Depois acrescentam-se as regras, mas, escritas à pressa, ficaram assim:
-
-```python
-# regras.py: o ecrã de abertura do pedra, papel, tesoura, com as regras de quem ganha.
-print("PEDRA, PAPEL, TESOURA")
-print("A pedra parte a tesoura.")
-print("A tesoura corta o papel.")
-print("Se escolherem o mesmo, é empate.")
-```
-
-### Passo 4: Testes
-
-Corre-se outra vez, e aparece:
-
-```text
-PEDRA, PAPEL, TESOURA
-A pedra parte a tesoura.
-A tesoura corta o papel.
-Se escolherem o mesmo, é empate.
-```
-
-Não há mensagem de erro, mas, comparando linha a linha, o obtido tem quatro linhas e o esperado tem cinco. Falta "O papel embrulha a pedra.".
-
-### Passo 5: Depurar com método
-
-1. Observar e reproduzir. Corre-se outra vez, e falta a mesma linha. Não há mensagem, e o programa correu até ao fim: é um erro de lógica.
-2. Formular uma hipótese: "falta no programa o `print` da terceira regra".
-3. Verificar a hipótese. O algoritmo tem cinco `Escreve:`, e o programa tem quatro `print`. Confirma-se.
-4. Corrigir a causa. Acrescenta-se o `print` que falta, depois da regra da tesoura e antes do empate, porque o Python escreve pela ordem do ficheiro.
-5. Voltar a testar tudo. Corre-se e comparam-se as cinco linhas com o esperado.
-
-O programa corrigido, com as notas da depuração no fim:
+O programa, como ficou depois da manutenção, com as três linhas sobre o erro no fim:
 
 ```python
 # regras.py: o ecrã de abertura do pedra, papel, tesoura, com as regras de quem ganha.
@@ -407,17 +362,14 @@ print("A pedra parte a tesoura.")
 print("A tesoura corta o papel.")
 print("O papel embrulha a pedra.")
 print("Se escolherem o mesmo, é empate.")
+print("Ganha quem vencer duas de três jogadas.")
 
 # Caso: deviam aparecer cinco linhas, e faltou "O papel embrulha a pedra.".
 # Causa: o programa não tinha o print da terceira regra, um erro de lógica.
 # Mudei: acrescentei esse print, antes do print do empate.
 ```
 
-Agora o que aparece é igual, linha a linha, ao resultado esperado do passo 1.
-
-### Passo 6: Manutenção
-
-Uma semana depois, o colega muda o jogo: ganha quem vencer duas de três jogadas. Mudar um programa em uso é manutenção. Volta-se à análise e acrescenta-se ao resultado esperado a linha "Ganha quem vencer duas de três jogadas.". No programa, acrescenta-se um `print` a seguir ao último, e testam-se outra vez as seis linhas.
+O `print` que faltava entrou antes do `print` do empate, e não no fim, porque o Python escreve as linhas pela ordem do ficheiro.
 
 ## Erros frequentes
 
